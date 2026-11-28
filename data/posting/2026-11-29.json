@@ -6,16 +6,24 @@
   "metadataSha256": "455444e2a35a32178849a0eea315bc94849255216a1b0c2641b97d08c0f26500",
   "platforms": {
     "youtube": {
-      "status": "in_progress",
-      "phase": "uploading",
+      "status": "succeeded",
+      "phase": "published",
       "safeToRetry": false,
       "attemptId": "064fddd4-4f54-4ab9-9c60-1f266c7f6e8b",
       "attempts": 1,
-      "updatedAt": "2026-11-28T23:04:22.248Z"
+      "updatedAt": "2026-11-28T23:04:27.644Z",
+      "date": "2026-11-29",
+      "videoId": "D71VVQj6SH0",
+      "videoUrl": "https://youtube.com/shorts/D71VVQj6SH0",
+      "uploadedAt": "2026-11-28T23:04:27.644Z",
+      "title": "Claude-BugHunter — skill で配る 2026 年末の形｜GitHub Trending TOP5 11/29",
+      "titleTemplate": "top1",
+      "openingVariant": "top1",
+      "thumbnail": null
     },
     "instagram": {
       "status": "not_started"
     }
   },
-  "updatedAt": "2026-11-28T23:04:24.549Z"
+  "updatedAt": "2026-11-28T23:04:27.644Z"
 }
