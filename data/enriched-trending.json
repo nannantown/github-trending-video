@@ -1,8 +1,8 @@
 {
-  "date": "2026-11-28",
+  "date": "2026-11-29",
   "discovery": {
-    "method": "self-experiment",
-    "description": "7日連続同一TOP5を『自分で触って確かめた手触り』で切り直す。昨日のPDCA Plan 9が明示した柱③補充の follow-through、Claude-BugHunter は plugin install 2 行と英語指示で recon が走る手触り、superpowers は 1 行で入り頼めば brainstorming が自動発火、CLI-Anything は cli-hub install で既存ソフトが agent 化、minimind は RTX 3090 一枚と 3 元で pretrain から SFT まで通せる学習、cursor/plugins は marketplace.json と plugin.json の構造から選び方を掴める。昨日 use-case(立場軸) からの視座切替、Primary 層 CTO に『この人は手を動かす人』の信頼シグナルを蓄積。",
+    "method": "trend-pattern",
+    "description": "8日連続同一TOP5の最深点を『2026年末のマクロ業界読み解き』で切り直す。Claude-BugHunter は red team 作業の skill pack 化、superpowers は host を跨ぐ plugin 文化の定着、CLI-Anything は既存ソフトの CLI 被せ agent 化、minimind は個人 GPU で LLM を自前学習する年末ムーブメント、cursor/plugins は editor 戦国時代の自社 marketplace 戦略。5 本を貫く macro は『AI 能力を skill / plugin / CLI 単位で梱包し host を跨いで配る 2026 Q4』。昨日 self-experiment(手触り軸) からの視座切替、柱④ 業界読み解きを週 Day 7 で 1 本挿し、Primary 層 CTO/Secondary 層 PdM に『今 何が起きているか』の俯瞰を提供。",
     "sources": [
       "https://github.com/trending",
       "https://github.com/elementalsouls/Claude-BugHunter",
@@ -21,11 +21,11 @@
       "name": "Claude-BugHunter",
       "url": "https://github.com/elementalsouls/Claude-BugHunter",
       "language": "Python",
-      "stars": 25998,
-      "todayStars": 1615,
-      "description": "触って感じた recon の手触り",
-      "detail": "plugin marketplace add と plugin install の 2 行で 85 skill と 16 slash command が入ります。/hunt を使わずとも英語で的を伝えるだけで recon が走り出す手触り、MIT と CC BY 4.0。",
-      "narration": "plugin install 2 行で 85 skill が入ります。英語で頼むだけで recon が動く手触りでした。"
+      "stars": 27245,
+      "todayStars": 1372,
+      "description": "skill で配る 2026 年末の形",
+      "detail": "2026 年末は AI 能力を skill 単位で配る時代。Claude 向け 85 skill と 16 slash command の pack が 11 日で 27k スター、red team 作業も pack 化で市民権を得ました、MIT と CC BY 4.0。",
+      "narration": "2026 年末は skill 単位で能力を配る時代。red team も 85 skill の pack で届きます。"
     },
     {
       "rank": 2,
@@ -33,11 +33,11 @@
       "name": "superpowers",
       "url": "https://github.com/obra/superpowers",
       "language": "Shell",
-      "stars": 328265,
-      "todayStars": 916,
-      "description": "16 host を触って感じた軽さ",
-      "detail": "plugin install 一発で入り、Claude Code・Cursor・Gemini CLI など 16 host で同じ流れ。react todo と頼んだだけで brainstorming が勝手に始まる挙動を確認できました、MIT。",
-      "narration": "plugin install 一発で入り、頼めば brainstorm が自動で立ち上がる手触りでした。"
+      "stars": 329073,
+      "todayStars": 809,
+      "description": "host を跨ぐ plugin 時代",
+      "detail": "plugin は host を跨ぐ時代に。Claude Code・Cursor・Gemini CLI・Codex CLI 等 16 host で同じ流儀が動き、新人オンボーディングや AI エディタ間移行も一枚で揃う文化が定着、MIT。",
+      "narration": "plugin は host を跨ぐ時代です。16 host で同じ流儀が動く skill が市民権を得ました。"
     },
     {
       "rank": 3,
@@ -45,11 +45,11 @@
       "name": "CLI-Anything",
       "url": "https://github.com/HKUDS/CLI-Anything",
       "language": "Python",
-      "stars": 66962,
-      "todayStars": 668,
-      "description": "触って感じた既存ソフトの agent 化",
-      "detail": "pip install cli-anything-hub と cli-hub install gimp で既存ソフトが agent 化。Analyze から Publish までの 7 段 pipeline が自動で走り、既存資産に触れた手触り、Apache-2.0。",
-      "narration": "cli-hub install で GIMP が agent 化します。7 段 pipeline が自動で進む所感。"
+      "stars": 67497,
+      "todayStars": 561,
+      "description": "CLI で既存ソフトを agent 化",
+      "detail": "既存ソフトに CLI を被せて agent 化する流れが 2026 Q4 の軸。MCP 未対応アプリも Analyze から Publish まで 7 段 pipeline で包み込む cli-hub で、大手ソフトが次々 agent 化、Apache-2.0。",
+      "narration": "既存ソフトを CLI で agent 化する流れです。MCP 未対応アプリも全て包まれていきます。"
     },
     {
       "rank": 4,
@@ -57,11 +57,11 @@
       "name": "minimind",
       "url": "https://github.com/jingyaogong/minimind",
       "language": "Python",
-      "stars": 72191,
-      "todayStars": 667,
-      "description": "触って感じた 2 時間 3 元の LLM 学習",
-      "detail": "git clone と pip install、pretrain で約 1.21 時間、SFT で約 1.10 時間。合計 2 時間・3 元で LLM 原理を通して触れた手触り、eval_llm で出力も確認、Apache-2.0。",
-      "narration": "RTX 3090 一枚で 2 時間、3 元で pretrain から SFT まで通せる手触りです。"
+      "stars": 72549,
+      "todayStars": 391,
+      "description": "個人 GPU で LLM 自前学習",
+      "detail": "個人 GPU で LLM を自前学習する流れが年末に加速。RTX 3090 一枚と 3 元で 64M-param pretrain から RL まで通し、原理を触って掴む教材が中国発で定着、Apache-2.0。",
+      "narration": "個人 GPU で LLM を自前学習する年末です。RTX 3090 一枚と 3 元で pretrain が回ります。"
     },
     {
       "rank": 5,
@@ -69,11 +69,11 @@
       "name": "plugins",
       "url": "https://github.com/cursor/plugins",
       "language": "TypeScript",
-      "stars": 19998,
-      "todayStars": 242,
-      "description": "触って感じた plugin 市場の構造",
-      "detail": "marketplace.json と各 plugin.json を覗くと、5 カテゴリ約 150 plugin がどう並ぶか見えます。install 手順は README に書かれず、構造から選び方を掴めた所感、MIT。",
-      "narration": "plugin.json を覗くと構造が見えます。約 150 plugin から選べる市場の所感です。"
+      "stars": 20169,
+      "todayStars": 214,
+      "description": "editor 戦国時代の plugin 市場",
+      "detail": "editor 戦国時代が本格化、Cursor は plugin 市場で Copilot と Claude Code 勢に対抗。5 カテゴリ約 150 plugin を自社 marketplace に集め editor 単独で完結する方向、MIT。",
+      "narration": "editor 戦国時代が本格化です。Cursor は plugin 市場で Claude Code 勢に対抗します。"
     }
   ]
 }
