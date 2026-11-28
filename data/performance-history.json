@@ -10617,7 +10617,7 @@
           "safeToRetry": false,
           "attemptId": "064fddd4-4f54-4ab9-9c60-1f266c7f6e8b",
           "attempts": 1,
-          "updatedAt": "2026-11-28T23:04:27.644Z",
+          "updatedAt": "2026-11-28T23:04:29.715Z",
           "date": "2026-11-29",
           "videoId": "D71VVQj6SH0",
           "videoUrl": "https://youtube.com/shorts/D71VVQj6SH0",
@@ -10625,13 +10625,17 @@
           "title": "Claude-BugHunter — skill で配る 2026 年末の形｜GitHub Trending TOP5 11/29",
           "titleTemplate": "top1",
           "openingVariant": "top1",
-          "thumbnail": null
+          "thumbnail": {
+            "error": "The authenticated user doesn't have permissions to upload and set custom video thumbnails.",
+            "reasons": "forbidden"
+          }
         },
         "instagram": {
           "status": "not_started"
         }
       },
-      "ytOpening": "top1"
+      "ytOpening": "top1",
+      "ytThumbnail": "error:forbidden"
     }
   ],
   "optimizationLog": [
