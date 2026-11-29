@@ -11,7 +11,7 @@
       "safeToRetry": false,
       "attemptId": "a1c8fc8f-dc87-4e61-94fa-3c2b7996eeb1",
       "attempts": 1,
-      "updatedAt": "2026-11-29T23:04:14.936Z",
+      "updatedAt": "2026-11-29T23:04:16.641Z",
       "date": "2026-11-30",
       "videoId": "v8ruNv7FCMk",
       "videoUrl": "https://youtube.com/shorts/v8ruNv7FCMk",
@@ -19,11 +19,14 @@
       "title": "Claude-BugHunter — 受託ペンテストを圧縮する skill 束｜GitHub Trending TOP5 11/30",
       "titleTemplate": "top1",
       "openingVariant": "top1",
-      "thumbnail": null
+      "thumbnail": {
+        "error": "The authenticated user doesn't have permissions to upload and set custom video thumbnails.",
+        "reasons": "forbidden"
+      }
     },
     "instagram": {
       "status": "not_started"
     }
   },
-  "updatedAt": "2026-11-29T23:04:14.936Z"
+  "updatedAt": "2026-11-29T23:04:16.641Z"
 }
