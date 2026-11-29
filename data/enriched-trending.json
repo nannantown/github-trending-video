@@ -1,15 +1,18 @@
 {
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "discovery": {
-    "method": "trend-pattern",
-    "description": "8日連続同一TOP5の最深点を『2026年末のマクロ業界読み解き』で切り直す。Claude-BugHunter は red team 作業の skill pack 化、superpowers は host を跨ぐ plugin 文化の定着、CLI-Anything は既存ソフトの CLI 被せ agent 化、minimind は個人 GPU で LLM を自前学習する年末ムーブメント、cursor/plugins は editor 戦国時代の自社 marketplace 戦略。5 本を貫く macro は『AI 能力を skill / plugin / CLI 単位で梱包し host を跨いで配る 2026 Q4』。昨日 self-experiment(手触り軸) からの視座切替、柱④ 業界読み解きを週 Day 7 で 1 本挿し、Primary 層 CTO/Secondary 層 PdM に『今 何が起きているか』の俯瞰を提供。",
+    "method": "business-angle",
+    "description": "9 日連続同一 TOP5 を受託・スタートアップの事業視点で料理し、Primary ペルソナ (CTO / 技術選定判断者) に投資判断の言語で届ける",
     "sources": [
       "https://github.com/trending",
       "https://github.com/elementalsouls/Claude-BugHunter",
       "https://github.com/obra/superpowers",
       "https://github.com/HKUDS/CLI-Anything",
       "https://github.com/jingyaogong/minimind",
-      "https://github.com/cursor/plugins"
+      "https://github.com/cursor/plugins",
+      "https://aitoolly.com/ai-news/article/2026-11-18-claude-bughunter-a-comprehensive-red-teaming-skill-bundle-for-claude-code",
+      "https://www.kunalganglani.com/blog/superpowers-agentic-skills-framework",
+      "https://blog.marcnuri.com/superpowers-claude-code-skills-framework"
     ],
     "query": "",
     "freshness_hours": 1
@@ -21,11 +24,11 @@
       "name": "Claude-BugHunter",
       "url": "https://github.com/elementalsouls/Claude-BugHunter",
       "language": "Python",
-      "stars": 27245,
-      "todayStars": 1372,
-      "description": "skill で配る 2026 年末の形",
-      "detail": "2026 年末は AI 能力を skill 単位で配る時代。Claude 向け 85 skill と 16 slash command の pack が 11 日で 27k スター、red team 作業も pack 化で市民権を得ました、MIT と CC BY 4.0。",
-      "narration": "2026 年末は skill 単位で能力を配る時代。red team も 85 skill の pack で届きます。"
+      "stars": 28497,
+      "todayStars": 1219,
+      "description": "受託ペンテストを圧縮する skill 束",
+      "detail": "Claude Code 向けの red team skill 束で、85 skill と 681 件の脆弱性レポートパターンを梱包します。ペンテスト・セキュリティ監査案件の前工程を自動化し、受託の工数構造を見直せます。",
+      "narration": "受託ペンテストの前工程を圧縮します。85 skill と 681 脆弱性レポート素案で監査を自動化します。"
     },
     {
       "rank": 2,
@@ -33,11 +36,11 @@
       "name": "superpowers",
       "url": "https://github.com/obra/superpowers",
       "language": "Shell",
-      "stars": 329073,
-      "todayStars": 809,
-      "description": "host を跨ぐ plugin 時代",
-      "detail": "plugin は host を跨ぐ時代に。Claude Code・Cursor・Gemini CLI・Codex CLI 等 16 host で同じ流儀が動き、新人オンボーディングや AI エディタ間移行も一枚で揃う文化が定着、MIT。",
-      "narration": "plugin は host を跨ぐ時代です。16 host で同じ流儀が動く skill が市民権を得ました。"
+      "stars": 329838,
+      "todayStars": 825,
+      "description": "AI 受託の品質を底上げする方法論",
+      "detail": "brainstorm・spec・TDD・subagent review を agent に強制する skill の方法論で、16 host 対応です。受託案件の設計段階での手戻りを減らし、見積の予測可能性を高めます。",
+      "narration": "AI 受託の設計品質を底上げします。TDD と subagent review を強制する skill の方法論です。"
     },
     {
       "rank": 3,
@@ -45,11 +48,11 @@
       "name": "CLI-Anything",
       "url": "https://github.com/HKUDS/CLI-Anything",
       "language": "Python",
-      "stars": 67497,
-      "todayStars": 561,
-      "description": "CLI で既存ソフトを agent 化",
-      "detail": "既存ソフトに CLI を被せて agent 化する流れが 2026 Q4 の軸。MCP 未対応アプリも Analyze から Publish まで 7 段 pipeline で包み込む cli-hub で、大手ソフトが次々 agent 化、Apache-2.0。",
-      "narration": "既存ソフトを CLI で agent 化する流れです。MCP 未対応アプリも全て包まれていきます。"
+      "stars": 68130,
+      "todayStars": 617,
+      "description": "既存 SaaS を agent 化する CLI 束",
+      "detail": "任意のソフトウェアに CLI を被せ、agent から呼び出せるようにする枠組みです。MCP 未対応の legacy SaaS を AI 連携に組み込む受託案件で、工数短縮と提案価値を同時に出せます。",
+      "narration": "受託で SaaS を agent 化できます。CLI-Hub で legacy ツールも AI から呼び出せます。"
     },
     {
       "rank": 4,
@@ -57,11 +60,11 @@
       "name": "minimind",
       "url": "https://github.com/jingyaogong/minimind",
       "language": "Python",
-      "stars": 72549,
-      "todayStars": 391,
-      "description": "個人 GPU で LLM 自前学習",
-      "detail": "個人 GPU で LLM を自前学習する流れが年末に加速。RTX 3090 一枚と 3 元で 64M-param pretrain から RL まで通し、原理を触って掴む教材が中国発で定着、Apache-2.0。",
-      "narration": "個人 GPU で LLM を自前学習する年末です。RTX 3090 一枚と 3 元で pretrain が回ります。"
+      "stars": 72950,
+      "todayStars": 355,
+      "description": "GPU 1 枚で LLM を 0 から学習",
+      "detail": "64M-param の LLM を RTX 3090 一枚・約 2 時間・3 ドル相当で pretrain まで回せる学習コードです。社内 LLM 教育や小規模 PoC の初期投資を大きく抑えたいスタートアップに向きます。",
+      "narration": "社内 LLM 教育の初期投資を抑えます。GPU 1 枚と 2 時間で 64M-param を自前学習できます。"
     },
     {
       "rank": 5,
@@ -69,11 +72,11 @@
       "name": "plugins",
       "url": "https://github.com/cursor/plugins",
       "language": "TypeScript",
-      "stars": 20169,
-      "todayStars": 214,
-      "description": "editor 戦国時代の plugin 市場",
-      "detail": "editor 戦国時代が本格化、Cursor は plugin 市場で Copilot と Claude Code 勢に対抗。5 カテゴリ約 150 plugin を自社 marketplace に集め editor 単独で完結する方向、MIT。",
-      "narration": "editor 戦国時代が本格化です。Cursor は plugin 市場で Claude Code 勢に対抗します。"
+      "stars": 20369,
+      "todayStars": 177,
+      "description": "Cursor 公式 plugin 仕様",
+      "detail": "Cursor の plugin API 仕様と公式 plugin 群を公開するリポです。受託案件のエディタ選定時、vendor lock-in や拡張性のリスクを事前に評価する材料として使えます。",
+      "narration": "エディタ選定のリスクを下げます。Cursor 公式 plugin 仕様で vendor lock-in を見極めます。"
     }
   ]
 }

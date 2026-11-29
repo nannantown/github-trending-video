@@ -132,9 +132,11 @@
     ]
   },
   "todayRecommendations": {
-    "date": "2026-11-08",
-    "dayOfWeek": "Sun",
+    "date": "2026-11-30",
+    "dayOfWeek": "Mon",
     "recommendedTemplate": "standard",
+    "method": "business-angle",
+    "methodReason": "直近 14 日 Meta-PDCA (11-16..11-29, n=11 IG 有効) で TOP 3 は trend-pattern 1906 n=2 / business-angle 1752 n=2 / comparison 1464 n=2。直近 2 日 (11-29 trend-pattern / 11-28 self-experiment) 連投 NG で trend-pattern と self-experiment 除外。eligible TOP は business-angle / comparison / 以下に。新週 Mon 開始で柱② を Day 1 で即日投入し週次 70:15:10:5 ターゲット (柱② 15%) を早期確保。11-25 以来 5 日 cooldown で連投制約クリア。saved=18 (14 日窓最高) で Primary ペルソナ (CTO/技術選定) の保存シグナル獲得効果が最大。",
     "suggestedExtraHashtags": [
       "OSS",
       "AI",
