@@ -10717,7 +10717,12 @@
       "instagram": null,
       "posting": {
         "youtube": {
-          "status": "not_started"
+          "status": "in_progress",
+          "phase": "uploading",
+          "safeToRetry": false,
+          "attemptId": "a1c8fc8f-dc87-4e61-94fa-3c2b7996eeb1",
+          "attempts": 1,
+          "updatedAt": "2026-11-29T23:04:10.014Z"
         },
         "instagram": {
           "status": "not_started"
