@@ -10660,8 +10660,8 @@
     },
     {
       "date": "2026-11-30",
-      "videoId": null,
-      "videoUrl": null,
+      "videoId": "v8ruNv7FCMk",
+      "videoUrl": "https://youtube.com/shorts/v8ruNv7FCMk",
       "title": "Claude-BugHunter — 受託ペンテストを圧縮する skill 束｜GitHub Trending TOP5 11/30",
       "titleTemplate": "top1",
       "hashtags": [
@@ -10717,17 +10717,26 @@
       "instagram": null,
       "posting": {
         "youtube": {
-          "status": "in_progress",
-          "phase": "uploading",
+          "status": "succeeded",
+          "phase": "published",
           "safeToRetry": false,
           "attemptId": "a1c8fc8f-dc87-4e61-94fa-3c2b7996eeb1",
           "attempts": 1,
-          "updatedAt": "2026-11-29T23:04:10.014Z"
+          "updatedAt": "2026-11-29T23:04:14.936Z",
+          "date": "2026-11-30",
+          "videoId": "v8ruNv7FCMk",
+          "videoUrl": "https://youtube.com/shorts/v8ruNv7FCMk",
+          "uploadedAt": "2026-11-29T23:04:14.935Z",
+          "title": "Claude-BugHunter — 受託ペンテストを圧縮する skill 束｜GitHub Trending TOP5 11/30",
+          "titleTemplate": "top1",
+          "openingVariant": "top1",
+          "thumbnail": null
         },
         "instagram": {
           "status": "not_started"
         }
-      }
+      },
+      "ytOpening": "top1"
     }
   ],
   "optimizationLog": [
