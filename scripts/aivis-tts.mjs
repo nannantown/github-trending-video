@@ -31,17 +31,18 @@ const KANA_PIECE = 4;
 const SILENCE = 0.02 * 32768; // |sample| below this (≈ -34 dBFS) counts as silence
 
 const TOKEN =
-  /[A-Za-z0-9０-９Ａ-Ｚａ-ｚ][A-Za-z0-9０-９Ａ-Ｚａ-ｚ.'+&\-]*|[\p{Script=Han}々〆ヶ]+|[\p{Script=Hiragana}ー]+|[\p{Script=Katakana}ー]+|\s+|./gsu;
+  /[A-Za-z0-9０-９Ａ-Ｚａ-ｚ](?:[A-Za-z0-9０-９Ａ-Ｚａ-ｚ.'+&\-]*[A-Za-z0-9０-９Ａ-Ｚａ-ｚ+])?|[\p{Script=Han}々〆ヶ]+|[\p{Script=Hiragana}ー]+|[\p{Script=Katakana}ー]+|\s+|./gsu;
 
-/** Spoken text -> [{ text } | { pause }] in order. Symbols that are neither words nor pauses are dropped. */
+/** Spoken text -> [{ text } | { pause }] in order. Brackets and quotes are dropped (Edge dropped them too);
+ * other symbols (%, #, ＋, 〜, / …) stay words so the subtitles keep them. */
 export function chunkSpoken(text) {
   const out = [];
   for (const t of text.match(TOKEN) ?? []) {
     if (/^\s+$/.test(t)) out.push({ pause: PAUSE.space });
-    else if (/^[。．！？!?]$/.test(t)) out.push({ pause: PAUSE.sentence });
+    else if (/^[。．.！？!?]$/.test(t)) out.push({ pause: PAUSE.sentence });
     else if (/^[、，,・：:；;]$/.test(t)) out.push({ pause: PAUSE.comma });
     else if (/^[\p{Script=Hiragana}ー]+$/u.test(t)) for (const piece of t.match(new RegExp(`.{1,${KANA_PIECE}}`, "gsu"))) out.push({ text: piece });
-    else if (/^[\p{L}\p{N}]/u.test(t)) out.push({ text: t });
+    else if (!/^[「」『』（）()［］\[\]【】〈〉《》"'“”‘’]$/.test(t)) out.push({ text: t });
   }
   return out;
 }
@@ -88,15 +89,18 @@ export function readWav(wav) {
 
 const round3 = (n) => Math.round(n * 1000) / 1000;
 
-async function call(path, init, timeoutMs) {
+// One request, body included, within min(timeoutMs, time left before `deadline`). Resolves the parsed body.
+async function call(path, init, { timeoutMs, deadline }, read = "json") {
+  const ms = Math.min(timeoutMs, deadline - Date.now());
+  if (ms <= 0) throw new Error(`AivisSpeech Engine: out of time before ${path.split("?")[0]}`);
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  const timer = setTimeout(() => ctrl.abort(), ms);
   try {
     const res = await fetch(`${ENGINE_URL}${path}`, { ...init, signal: ctrl.signal });
     if (!res.ok) throw new Error(`AivisSpeech Engine ${path.split("?")[0]} -> HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`);
-    return res;
+    return read === "json" ? await res.json() : Buffer.from(await res.arrayBuffer());
   } catch (err) {
-    if (err.name === "AbortError") throw new Error(`AivisSpeech Engine did not answer within ${timeoutMs / 1000}s (${path.split("?")[0]})`);
+    if (err.name === "AbortError") throw new Error(`AivisSpeech Engine did not answer within ${ms / 1000}s (${path.split("?")[0]})`);
     if (/fetch failed/.test(err.message)) throw new Error(`AivisSpeech Engine unreachable at ${ENGINE_URL}: ${err.cause?.code ?? err.message}`);
     throw err;
   } finally {
@@ -105,10 +109,10 @@ async function call(path, init, timeoutMs) {
 }
 
 let styleIds = new Map();
-async function styleId(speakerName, styleName, timeoutMs) {
+async function styleId(speakerName, styleName, limits) {
   const key = `${speakerName}/${styleName}`;
   if (!styleIds.has(key)) {
-    const speakers = await (await call("/speakers", {}, timeoutMs)).json();
+    const speakers = await call("/speakers", {}, limits);
     const speaker = speakers.find((s) => s.name === speakerName);
     if (!speaker) throw new Error(`speaker "${speakerName}" is not installed in AivisSpeech Engine (installed: ${speakers.map((s) => s.name).join(", ")})`);
     const style = speaker.styles.find((s) => s.name === styleName) ?? speaker.styles[0];
@@ -117,8 +121,7 @@ async function styleId(speakerName, styleName, timeoutMs) {
   return styleIds.get(key);
 }
 
-const query = async (text, id, timeoutMs) =>
-  (await call(`/audio_query?text=${encodeURIComponent(text)}&speaker=${id}`, { method: "POST" }, timeoutMs)).json();
+const query = (text, id, limits) => call(`/audio_query?text=${encodeURIComponent(text)}&speaker=${id}`, { method: "POST" }, limits);
 
 const moraCount = (q) => (q.accent_phrases ?? []).reduce((n, p) => n + (p.moras?.length ?? 0), 0);
 
@@ -133,15 +136,19 @@ function wavToMp3(wav) {
   }
 }
 
-export async function synthesizeOnce(text, { speakerName = "morioki", styleName = "ノーマル", speedScale = 1.3, timeoutMs = 60_000 } = {}) {
-  const id = await styleId(speakerName, styleName, timeoutMs);
-  const q = await query(text, id, timeoutMs);
+/** Every request (and its body) ends within timeoutMs, and all of them before `deadline` (epoch ms). */
+export async function synthesizeOnce(
+  text,
+  { speakerName = "morioki", styleName = "ノーマル", speedScale = 1.3, timeoutMs = 60_000, deadline = Date.now() + 5 * 60_000 } = {},
+) {
+  const limits = { timeoutMs, deadline };
+  const id = await styleId(speakerName, styleName, limits);
+  const q = await query(text, id, limits);
   q.speedScale = speedScale;
-  const res = await call(`/synthesis?speaker=${id}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(q) }, timeoutMs);
-  const wav = Buffer.from(await res.arrayBuffer());
+  const wav = await call(`/synthesis?speaker=${id}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(q) }, limits, "buffer");
   const { start, end } = readWav(wav);
   const chunks = chunkSpoken(text);
   const moras = [];
-  for (const c of chunks) moras.push(c.text ? moraCount(await query(c.text, id, timeoutMs)) : 0);
+  for (const c of chunks) moras.push(c.text ? moraCount(await query(c.text, id, limits)) : 0);
   return { audio: wavToMp3(wav), words: allocateWords(chunks, moras, start, end) };
 }

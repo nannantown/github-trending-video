@@ -71,7 +71,7 @@ jobs:
     # scripts/pipeline.mjs time-boxes that step against this value
     # (YOUTUBE_VARIANT_DEADLINE_MS, 10 min after the pipeline starts) so the Instagram
     # post always fits — keep in sync. +4 min (2026-11-30) for "Wait for AivisSpeech
-    # Engine" below, which is capped at 4 min: 2 setup + 4 + 10 + 7 posting = 23.
+    # Engine" below, which is capped at 4 min: 2 setup (+ <1 cache restore) + 4 + 10 + 7 posting = 23.
     timeout-minutes: 24
     env:
       # Narration voice morioki (AivisSpeech Engine, official CPU image, pinned — never latest).
@@ -111,16 +111,22 @@ jobs:
           mkdir -p ~/aivis-data/Models
           nohup bash -c '
             set -x
+            img="ghcr.io/aivis-project/aivisspeech-engine:$AIVIS_VERSION"
+            docker pull -q "$img" &
             m=~/aivis-data/Models/$AIVIS_MORIOKI_UUID.aivmx
             if [ ! -s "$m" ]; then
-              curl -fsSL --retry 2 --max-time 180 -o "$m.part" \
+              curl -fsSL --retry 2 --max-time 120 -o "$m.part" \
                 "https://api.aivis-project.com/v1/aivm-models/$AIVIS_MORIOKI_UUID/download?model_type=AIVMX" && mv "$m.part" "$m"
+              rm -f "$m.part"
             fi
+            wait
             # the engine runs as uid 1000 inside the image and writes to this folder
             sudo chown -R 1000:1000 ~/aivis-data
-            docker run -d --name aivis -p 10101:10101 \
+            # 1 core when the wait step already gave up (see "Slow down AivisSpeech Engine")
+            cpus=4; [ -e /tmp/aivis-slow ] && cpus=1
+            docker run -d --name aivis --cpus "$cpus" -p 10101:10101 \
               -v "$HOME/aivis-data:/home/user/.local/share/AivisSpeech-Engine-Dev" \
-              "ghcr.io/aivis-project/aivisspeech-engine:$AIVIS_VERSION"
+              "$img"
           ' > /tmp/aivis-start.log 2>&1 &
           echo "started at $(date -u +%T)"
 
@@ -220,9 +226,6 @@ jobs:
             sleep 2
           done
           echo "engine $(curl -s localhost:10101/version) ready after $((SECONDS - t0)) s of waiting"
-          # BERT and the voices are complete once the port is open: the cache may be saved
-          # (the files are the engine's, uid 1000; the cache save runs as the runner user)
-          sudo chmod -R a+rX ~/aivis-data && echo "up=true" >> "$GITHUB_OUTPUT"
           id=$(curl -sf -m 10 localhost:10101/speakers | jq -r '.[] | select(.name == "morioki") | .styles[0].id')
           if [ -z "$id" ]; then
             echo "::warning::morioki is not installed in the engine — today's narration will use the previous voice"
@@ -231,6 +234,15 @@ jobs:
           t1=$SECONDS
           curl -sf -m $((230 - (SECONDS - t0))) -X POST "localhost:10101/initialize_speaker?speaker=$id"
           echo "morioki (style $id) loaded in $((SECONDS - t1)) s; total wait $((SECONDS - t0)) s"
+
+      # The engine was not ready in time (today: previous voice). It keeps loading at 1 core so
+      # the render and the posting keep the rest, and the cache can still be saved at the end
+      # (otherwise a slow first start would never be cached and every day would stay cold).
+      - name: Slow down AivisSpeech Engine
+        if: env.TTS_VOICE != 'edge' && steps.aivis-wait.outcome != 'success'
+        continue-on-error: true
+        timeout-minutes: 1
+        run: touch /tmp/aivis-slow; docker update --cpus 1 aivis || echo "container not created yet; it will start at 1 core"
 
       - name: Require main for live posting
         if: ${{ !inputs.dry_run && github.ref != 'refs/heads/main' }}
@@ -244,6 +256,8 @@ jobs:
           TZ: Asia/Tokyo
           # inputs.dry_run is '' on schedule/push runs (falsy) → the secret is used as before.
           SNS_POST_ENABLED: ${{ inputs.dry_run && 'false' || secrets.SNS_POST_ENABLED }}
+          # "success" = morioki loaded; anything else = previous voice without trying (scripts/generate-audio.mjs)
+          AIVIS_READY: ${{ steps.aivis-wait.outcome }}
           # YouTube
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
@@ -289,9 +303,19 @@ jobs:
             data/performance-history.json
           retention-days: 30
 
-      # Only after a cache miss, and only when the engine came up (BERT and voices complete).
+      # Only after a cache miss, and only when the engine is up with morioki installed (BERT and
+      # the voices complete). The files are the engine's (uid 1000); the save runs as the runner.
+      - name: Check AivisSpeech models for the cache
+        id: aivis-final
+        if: always() && env.TTS_VOICE != 'edge' && steps.aivis-cache.outputs.cache-hit != 'true'
+        timeout-minutes: 1
+        continue-on-error: true
+        run: |
+          curl -sf -m 10 localhost:10101/speakers | jq -e 'any(.[]; .name == "morioki")' >/dev/null
+          sudo chmod -R a+rX ~/aivis-data
+          echo "ok=true" >> "$GITHUB_OUTPUT"
       - name: Save AivisSpeech models cache
-        if: always() && steps.aivis-wait.outputs.up == 'true' && steps.aivis-cache.outputs.cache-hit != 'true'
+        if: always() && steps.aivis-final.outputs.ok == 'true'
         timeout-minutes: 3
         continue-on-error: true
         uses: actions/cache/save@v5

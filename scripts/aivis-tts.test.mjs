@@ -17,6 +17,19 @@ test("chunkSpoken: script runs are words, punctuation and spaces are pauses, kan
   ]);
 });
 
+test("chunkSpoken keeps symbols the voice reads, drops brackets, leaves a sentence-end period out of a word", () => {
+  assert.deepEqual(chunkSpoken("精度95%（Node.js.）CI/CD"), [
+    { text: "精度" },
+    { text: "95" },
+    { text: "%" },
+    { text: "Node.js" },
+    { pause: 4 },
+    { text: "CI" },
+    { text: "/" },
+    { text: "CD" },
+  ]);
+});
+
 test("allocateWords shares the speech span by mora weight; pauses take time but are not words", () => {
   const words = allocateWords([{ text: "あ" }, { pause: 2 }, { text: "いう" }], [1, 0, 2], 0.5, 1.0);
   assert.deepEqual(words, [

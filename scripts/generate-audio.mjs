@@ -30,7 +30,14 @@ const voiceName =
   voiceArg?.split("=")[1] === "keita"
     ? "ja-JP-KeitaNeural"
     : "ja-JP-NanamiNeural";
-const useMorioki = !voiceArg && (process.env.TTS_VOICE || "morioki").trim().toLowerCase() !== "edge";
+// AIVIS_READY: outcome of the workflow's "Wait for AivisSpeech Engine" step ("success" when morioki is
+// loaded). Unset (local runs) = just try the engine.
+const aivisReady = process.env.AIVIS_READY;
+const moriokiOff =
+  voiceArg ? voiceArg
+  : (process.env.TTS_VOICE || "").trim().toLowerCase() === "edge" ? "TTS_VOICE=edge"
+  : aivisReady && aivisReady !== "success" ? `AivisSpeech Engine not ready (wait step: ${aivisReady})`
+  : null;
 
 // morioki: speedScale 1.3 is a little faster than Edge "+30%" (2026-11-30 narration: 41.7 s vs ~48 s).
 // If the main video would pass 59 s (Instagram rejects Reels over 60 s) it is made once more at
@@ -119,7 +126,7 @@ function moriokiVoice(speedScale, deadline) {
     once: (spoken) => {
       const left = deadline - Date.now();
       if (left <= 0) return Promise.reject(new Error(`morioki took longer than ${MORIOKI_BUDGET_MS / 1000}s`));
-      return aivisSynthesizeOnce(spoken, { speakerName: "morioki", styleName: "ノーマル", speedScale, timeoutMs: Math.min(60_000, left) });
+      return aivisSynthesizeOnce(spoken, { speakerName: "morioki", styleName: "ノーマル", speedScale, timeoutMs: 60_000, deadline });
     },
   };
 }
@@ -182,16 +189,19 @@ async function main() {
 
   const narrations = loadNarrations();
 
+  // ::warning:: shows on the run page; the day's post goes out with the previous voice.
+  const fellBack = (why) => console.log(`\n::warning::前の声 (Edge ${voiceName}) で出した — morioki が使えなかった: ${why}\n`);
   let out = null;
-  if (useMorioki) {
+  if (moriokiOff === null) {
     try {
       out = await renderMorioki(narrations);
     } catch (err) {
-      // ::warning:: shows on the run page; the day's post goes out with the previous voice.
-      console.log(`\n::warning::前の声 (Edge ${voiceName}) で出した — morioki が使えなかった: ${err.message}\n`);
+      fellBack(err.message);
     }
+  } else if (moriokiOff.startsWith("AivisSpeech")) {
+    fellBack(moriokiOff);
   } else {
-    console.log(`morioki is off (${voiceArg ? voiceArg : "TTS_VOICE=edge"}) — previous voice`);
+    console.log(`morioki is off (${moriokiOff}) — previous voice`);
   }
   out ??= await renderAll(narrations, edgeVoice);
   const { durations, subtitles } = out;
