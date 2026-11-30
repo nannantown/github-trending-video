@@ -15,10 +15,31 @@
 import { readFileSync, writeFileSync, existsSync } from "fs";
 import { join, dirname } from "path";
 import { fileURLToPath, pathToFileURL } from "url";
-import { buildYouTubeMetadata, resolveTitleTemplate } from "./youtube-caption.mjs";
+import { buildYouTubeMetadata, resolveTitleTemplate, YT_DESCRIPTION_MAX_BYTES } from "./youtube-caption.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const outputDir = join(__dirname, "..", "output");
+
+// Muse invite (2026-11-30 owner order). Same code as src/components/EndCard.tsx.
+export const MUSE_INVITE_CODE = "EDIHFA";
+export const MUSE_INVITE_BLOCK = [
+  "🎁 Museの招待コード",
+  "僕が毎日使っているAIアシスタント「Muse」、試してみてください。",
+  "アプリの設定 →「トークンを使う」から、このコードを入力すると特典が受けられます。",
+  `コード: ${MUSE_INVITE_CODE}`,
+  "※新規登録から48時間以内が対象です。これは私にも特典が入る招待コードです。",
+].join("\n");
+
+const IG_CAPTION_MAX_CHARS = 2200;
+
+/** Appends the invite block unless that would break the platform limit (the post must not fail). */
+export function withMuseInvite(text, fits) {
+  const out = `${text}\n\n${MUSE_INVITE_BLOCK}`;
+  return fits(out) ? out : text;
+}
+
+const fitsYouTube = (s) => Buffer.byteLength(s, "utf8") <= YT_DESCRIPTION_MAX_BYTES;
+const fitsInstagram = (s) => [...s].length <= IG_CAPTION_MAX_CHARS;
 
 function getDateStr() {
   const d = new Date();
@@ -102,10 +123,12 @@ export function generateYouTubeCaption(
   return {
     title,
     titleTemplate,
-    description,
+    description: withMuseInvite(description, fitsYouTube),
     tags: hashtags.map((h) => h.replace("#", "")),
     categoryId: "28", // Science & Technology
-    ...(fallback ? { fallback } : {}),
+    ...(fallback
+      ? { fallback: { ...fallback, description: withMuseInvite(fallback.description, fitsYouTube) } }
+      : {}),
   };
 }
 
@@ -134,7 +157,7 @@ export function generateInstagramCaption(data, dateStr, hints) {
   lines.push("");
   lines.push(hashtags.join(" "));
 
-  return lines.join("\n");
+  return withMuseInvite(lines.join("\n"), fitsInstagram);
 }
 
 function main() {
