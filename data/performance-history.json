@@ -10765,8 +10765,8 @@
     },
     {
       "date": "2026-12-01",
-      "videoId": null,
-      "videoUrl": null,
+      "videoId": "YBcB48XL_Qs",
+      "videoUrl": "https://youtube.com/shorts/YBcB48XL_Qs",
       "title": "Claude-BugHunter — Nuclei 系と違い内蔵で動く｜GitHub Trending TOP5 12/1",
       "titleTemplate": "top1",
       "hashtags": [
@@ -10822,17 +10822,26 @@
       "instagram": null,
       "posting": {
         "youtube": {
-          "status": "in_progress",
-          "phase": "uploading",
+          "status": "succeeded",
+          "phase": "published",
           "safeToRetry": false,
           "attemptId": "bf7df235-e3b9-47ba-9c18-876a352d3039",
           "attempts": 1,
-          "updatedAt": "2026-11-30T23:04:55.875Z"
+          "updatedAt": "2026-11-30T23:05:00.859Z",
+          "date": "2026-12-01",
+          "videoId": "YBcB48XL_Qs",
+          "videoUrl": "https://youtube.com/shorts/YBcB48XL_Qs",
+          "uploadedAt": "2026-11-30T23:05:00.859Z",
+          "title": "Claude-BugHunter — Nuclei 系と違い内蔵で動く｜GitHub Trending TOP5 12/1",
+          "titleTemplate": "top1",
+          "openingVariant": "top1",
+          "thumbnail": null
         },
         "instagram": {
           "status": "not_started"
         }
-      }
+      },
+      "ytOpening": "top1"
     }
   ],
   "optimizationLog": [
