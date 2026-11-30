@@ -1,8 +1,8 @@
 {
-  "date": "2026-11-30",
+  "date": "2026-12-01",
   "discovery": {
-    "method": "business-angle",
-    "description": "9 日連続同一 TOP5 を受託・スタートアップの事業視点で料理し、Primary ペルソナ (CTO / 技術選定判断者) に投資判断の言語で届ける",
+    "method": "comparison",
+    "description": "10 日連続同一 TOP5 を類似 OSS との差異軸で料理し、Primary ペルソナ (CTO / 技術選定判断者) に選定ガイドとして届ける",
     "sources": [
       "https://github.com/trending",
       "https://github.com/elementalsouls/Claude-BugHunter",
@@ -10,9 +10,9 @@
       "https://github.com/HKUDS/CLI-Anything",
       "https://github.com/jingyaogong/minimind",
       "https://github.com/cursor/plugins",
-      "https://aitoolly.com/ai-news/article/2026-11-18-claude-bughunter-a-comprehensive-red-teaming-skill-bundle-for-claude-code",
-      "https://www.kunalganglani.com/blog/superpowers-agentic-skills-framework",
-      "https://blog.marcnuri.com/superpowers-claude-code-skills-framework"
+      "https://github.com/karpathy/nanoGPT",
+      "https://github.com/projectdiscovery/nuclei",
+      "https://modelcontextprotocol.io/introduction"
     ],
     "query": "",
     "freshness_hours": 1
@@ -24,11 +24,11 @@
       "name": "Claude-BugHunter",
       "url": "https://github.com/elementalsouls/Claude-BugHunter",
       "language": "Python",
-      "stars": 28497,
-      "todayStars": 1219,
-      "description": "受託ペンテストを圧縮する skill 束",
-      "detail": "Claude Code 向けの red team skill 束で、85 skill と 681 件の脆弱性レポートパターンを梱包します。ペンテスト・セキュリティ監査案件の前工程を自動化し、受託の工数構造を見直せます。",
-      "narration": "受託ペンテストの前工程を圧縮します。85 skill と 681 脆弱性レポート素案で監査を自動化します。"
+      "stars": 30081,
+      "todayStars": 1514,
+      "description": "Nuclei 系と違い内蔵で動く",
+      "detail": "Nuclei などの単体スキャナと違い、Claude Code から直接呼べる skill 束です。85 skill と 16 スラッシュコマンドで偵察から脆弱性レポート素案まで一気通貫で任せられるため、既存の単機能スキャナを補完します。",
+      "narration": "Nuclei 系と違い、Claude Code 内蔵で動きます。85 skill で脆弱性レポートまで任せられます。"
     },
     {
       "rank": 2,
@@ -36,11 +36,11 @@
       "name": "superpowers",
       "url": "https://github.com/obra/superpowers",
       "language": "Shell",
-      "stars": 329838,
-      "todayStars": 825,
-      "description": "AI 受託の品質を底上げする方法論",
-      "detail": "brainstorm・spec・TDD・subagent review を agent に強制する skill の方法論で、16 host 対応です。受託案件の設計段階での手戻りを減らし、見積の予測可能性を高めます。",
-      "narration": "AI 受託の設計品質を底上げします。TDD と subagent review を強制する skill の方法論です。"
+      "stars": 330733,
+      "todayStars": 910,
+      "description": "公式 skill と違い 16 host 中立",
+      "detail": "Anthropic 公式の skill と違い、Claude Code や Cursor など 16 host で共通に動く中立設計です。brainstorm・TDD・subagent review を強制する方法論で、ベンダー非依存の agent 運用に向きます。",
+      "narration": "公式 skill と違い、16 host で動く中立設計です。TDD 強制の skill で設計品質を底上げできます。"
     },
     {
       "rank": 3,
@@ -48,11 +48,11 @@
       "name": "CLI-Anything",
       "url": "https://github.com/HKUDS/CLI-Anything",
       "language": "Python",
-      "stars": 68130,
-      "todayStars": 617,
-      "description": "既存 SaaS を agent 化する CLI 束",
-      "detail": "任意のソフトウェアに CLI を被せ、agent から呼び出せるようにする枠組みです。MCP 未対応の legacy SaaS を AI 連携に組み込む受託案件で、工数短縮と提案価値を同時に出せます。",
-      "narration": "受託で SaaS を agent 化できます。CLI-Hub で legacy ツールも AI から呼び出せます。"
+      "stars": 68780,
+      "todayStars": 724,
+      "description": "MCP と違い既存 CLI を包む",
+      "detail": "MCP サーバを自作する方式と違い、既存の CLI ソフトをそのまま包んで agent から呼べる枠組みです。改修なしで GIMP や ffmpeg を AI から操作できる設計で、MCP 未対応アプリの空白を埋めます。",
+      "narration": "MCP と違い、既存 CLI をそのまま包めます。改修なしで GIMP や ffmpeg を AI から呼べる設計です。"
     },
     {
       "rank": 4,
@@ -60,11 +60,11 @@
       "name": "minimind",
       "url": "https://github.com/jingyaogong/minimind",
       "language": "Python",
-      "stars": 72950,
-      "todayStars": 355,
-      "description": "GPU 1 枚で LLM を 0 から学習",
-      "detail": "64M-param の LLM を RTX 3090 一枚・約 2 時間・3 ドル相当で pretrain まで回せる学習コードです。社内 LLM 教育や小規模 PoC の初期投資を大きく抑えたいスタートアップに向きます。",
-      "narration": "社内 LLM 教育の初期投資を抑えます。GPU 1 枚と 2 時間で 64M-param を自前学習できます。"
+      "stars": 73640,
+      "todayStars": 683,
+      "description": "nanoGPT と違い教育用途特化",
+      "detail": "karpathy の nanoGPT と違い、中国語教育と再現性に振り切った学習コードです。RTX 3090 1 枚と 3 ドル・2 時間で 64M-param の LLM を pretrain から SFT まで通せ、LLM の原理を理解する教材として選べます。",
+      "narration": "nanoGPT と違い、教育用途に特化しています。GPU 1 枚と 2 時間で 64M モデルを自前学習できます。"
     },
     {
       "rank": 5,
@@ -72,11 +72,11 @@
       "name": "plugins",
       "url": "https://github.com/cursor/plugins",
       "language": "TypeScript",
-      "stars": 20369,
-      "todayStars": 177,
-      "description": "Cursor 公式 plugin 仕様",
-      "detail": "Cursor の plugin API 仕様と公式 plugin 群を公開するリポです。受託案件のエディタ選定時、vendor lock-in や拡張性のリスクを事前に評価する材料として使えます。",
-      "narration": "エディタ選定のリスクを下げます。Cursor 公式 plugin 仕様で vendor lock-in を見極めます。"
+      "stars": 20606,
+      "todayStars": 249,
+      "description": "VS Code 拡張と違う AI 前提",
+      "detail": "VS Code の拡張機能仕様と違い、エディタ本体が AI 前提で作られた plugin API 仕様です。plugin.json と marketplace.json を読み解けば、選定時の vendor lock-in や拡張性リスクを事前に評価できます。",
+      "narration": "VS Code 拡張と違い、エディタ側が AI 前提の設計です。plugin.json から選定リスクが読み取れます。"
     }
   ]
 }
