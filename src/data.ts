@@ -142,6 +142,19 @@ export function calculateFrameDurations(d: AudioDurations) {
     Math.ceil(d["project-5"] * FPS) + PADDING,
   ];
   const ending = Math.ceil(d.ending * FPS) + ENDING_EXTRA;
-  const total = opening + projects.reduce((a, b) => a + b, 0) + ending;
-  return { opening, projects, ending, total };
+  const main = opening + projects.reduce((a, b) => a + b, 0) + ending;
+  const endcard = endcardFrames(main);
+  return { opening, projects, ending, endcard, total: main + endcard };
+}
+
+// Muse invite end card (2026-11-30). Appended after the main video, never
+// shortening it. Instagram rejects Reels over 60 s (ProcessingFailedError),
+// so the card shrinks to fit 59 s and is dropped if under 1.5 s would remain.
+export const ENDCARD_FRAMES = 90; // 3 s
+export const MAX_TOTAL_FRAMES = 59 * FPS;
+const ENDCARD_MIN_FRAMES = 45;
+
+export function endcardFrames(mainFrames: number): number {
+  const room = Math.min(ENDCARD_FRAMES, MAX_TOTAL_FRAMES - mainFrames);
+  return room >= ENDCARD_MIN_FRAMES ? room : 0;
 }

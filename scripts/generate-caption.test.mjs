@@ -1,7 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "fs";
-import { generateInstagramCaption, generateYouTubeCaption } from "./generate-caption.mjs";
+import { generateInstagramCaption, generateYouTubeCaption, MUSE_INVITE_BLOCK, MUSE_INVITE_CODE, withMuseInvite } from "./generate-caption.mjs";
+import { calculateFrameDurations, endcardFrames, MAX_TOTAL_FRAMES } from "../src/data.ts";
 
 // Inputs and expected output captured on 2026-09-14 by running origin/main's
 // (a6e9ffe) scripts/generate-caption.mjs on the day's real data.
@@ -9,10 +10,16 @@ const fixture = (name) =>
   JSON.parse(readFileSync(new URL(`./fixtures/captions-2026-09-14/${name}`, import.meta.url), "utf-8"));
 const data = fixture("trending-data.json");
 const hints = fixture("optimization-hints.json");
-const expected = fixture("expected-origin-main.json");
+const legacy = fixture("expected-origin-main.json");
+// 2026-11-30: the only change since the capture is the Muse invite block at the very end.
+const invite = (s) => `${s}\n\n${MUSE_INVITE_BLOCK}`;
+const expected = {
+  instagram: invite(legacy.instagram),
+  youtube: { ...legacy.youtube, description: invite(legacy.youtube.description) },
+};
 const dateStr = { full: "2026/09/14", compact: "20260914" };
 
-test("Instagram caption is identical to origin/main for the same input (IG must not change)", () => {
+test("Instagram caption = origin/main capture + Muse invite block at the end (nothing else changes)", () => {
   assert.equal(generateInstagramCaption(data, dateStr, hints), expected.instagram);
 });
 
@@ -37,4 +44,23 @@ test("YouTube experiment arm (top1) is individualized and carries the legacy met
     description: expected.youtube.description,
     titleTemplate: "standard",
   });
+});
+
+test("Muse invite: caption and end card carry the same code; an over-limit caption is left as is", () => {
+  const endCard = readFileSync(new URL("../src/components/EndCard.tsx", import.meta.url), "utf-8");
+  assert.match(endCard, new RegExp(`MUSE_INVITE_CODE = "${MUSE_INVITE_CODE}"`));
+  assert.ok(MUSE_INVITE_BLOCK.includes(`コード: ${MUSE_INVITE_CODE}`));
+  assert.equal(withMuseInvite("x", () => false), "x");
+});
+
+test("End card: 3 s after the main video, shrunk/dropped so the total stays within 59 s, main untouched", () => {
+  assert.equal(endcardFrames(1500), 90);
+  assert.equal(endcardFrames(MAX_TOTAL_FRAMES - 60), 60);
+  assert.equal(endcardFrames(MAX_TOTAL_FRAMES - 44), 0);
+  assert.equal(endcardFrames(MAX_TOTAL_FRAMES + 100), 0);
+  const d = { opening: 5, "project-1": 9, "project-2": 9, "project-3": 9, "project-4": 9, "project-5": 9, ending: 5 };
+  const f = calculateFrameDurations(d);
+  assert.equal(f.ending, 5 * 30 + 30);
+  assert.equal(f.total, f.opening + f.projects.reduce((a, b) => a + b, 0) + f.ending + f.endcard);
+  assert.ok(f.total <= MAX_TOTAL_FRAMES);
 });

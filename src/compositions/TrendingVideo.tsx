@@ -10,6 +10,7 @@ import { Opening } from "../components/Opening";
 import { OpeningTop1 } from "../components/OpeningTop1";
 import { ProjectCard } from "../components/ProjectCard";
 import { Ending } from "../components/Ending";
+import { EndCard } from "../components/EndCard";
 import { Subtitle, SubtitleData } from "../components/Subtitle";
 import {
   Project,
@@ -79,6 +80,12 @@ export const TrendingVideo: React.FC<Props> = ({
           <SubtitleWrapper data={sub("ending")} />
           <Audio src={staticFile("audio/ending.mp3")} volume={1} />
         </Series.Sequence>
+
+        {frames.endcard > 0 && (
+          <Series.Sequence durationInFrames={frames.endcard}>
+            <EndCard />
+          </Series.Sequence>
+        )}
       </Series>
     </AbsoluteFill>
   );
