@@ -10944,12 +10944,16 @@
         },
         "instagram": {
           "status": "in_progress",
-          "phase": "preparing",
+          "phase": "uploading",
           "safeToRetry": false,
           "reason": null,
           "attemptId": "54e1b482-09e9-405e-8f13-477541f0dfdb",
           "attempts": 1,
-          "updatedAt": "2026-12-01T23:05:40.436Z"
+          "updatedAt": "2026-12-01T23:05:43.001Z",
+          "containerId": "18101651810460294",
+          "containerIds": [
+            "18101651810460294"
+          ]
         }
       },
       "ytOpening": "top1",
