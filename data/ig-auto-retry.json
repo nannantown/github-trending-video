@@ -86,5 +86,10 @@
     "attempts": 1,
     "failures": [],
     "lastAttemptAt": "2026-11-28T03:07:33.457Z"
+  },
+  "20261201": {
+    "attempts": 1,
+    "failures": [],
+    "lastAttemptAt": "2026-12-01T00:19:34.590Z"
   }
 }
