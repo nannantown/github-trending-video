@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "discovery": {
-    "method": "comparison",
-    "description": "10 日連続同一 TOP5 を類似 OSS との差異軸で料理し、Primary ペルソナ (CTO / 技術選定判断者) に選定ガイドとして届ける",
+    "method": "trend-pattern",
+    "description": "11 日連続同一 TOP5 の最深点を『既存作業・既存ソフトを AI エージェント前提で再設計する 2026 Q4』のマクロ軸で切り直し、Primary ペルソナ (CTO / 技術選定判断者) と Secondary ペルソナ (PdM) に業界俯瞰を届ける",
     "sources": [
       "https://github.com/trending",
       "https://github.com/elementalsouls/Claude-BugHunter",
@@ -10,9 +10,9 @@
       "https://github.com/HKUDS/CLI-Anything",
       "https://github.com/jingyaogong/minimind",
       "https://github.com/cursor/plugins",
-      "https://github.com/karpathy/nanoGPT",
-      "https://github.com/projectdiscovery/nuclei",
-      "https://modelcontextprotocol.io/introduction"
+      "https://news.ycombinator.com/front?day=2026-12-02",
+      "https://cursor.com/blog",
+      "https://docs.anthropic.com/en/docs/build-with-claude/skills"
     ],
     "query": "",
     "freshness_hours": 1
@@ -24,11 +24,11 @@
       "name": "Claude-BugHunter",
       "url": "https://github.com/elementalsouls/Claude-BugHunter",
       "language": "Python",
-      "stars": 30081,
-      "todayStars": 1514,
-      "description": "Nuclei 系と違い内蔵で動く",
-      "detail": "Nuclei などの単体スキャナと違い、Claude Code から直接呼べる skill 束です。85 skill と 16 スラッシュコマンドで偵察から脆弱性レポート素案まで一気通貫で任せられるため、既存の単機能スキャナを補完します。",
-      "narration": "Nuclei 系と違い、Claude Code 内蔵で動きます。85 skill で脆弱性レポートまで任せられます。"
+      "stars": 31635,
+      "todayStars": 1590,
+      "description": "red-team 設計を AI 側へ寄せる潮流",
+      "detail": "red-team 作業を AI エージェント前提で再設計する流れの最前線です。85 skill と 16 スラッシュコマンドで偵察から脆弱性レポート素案まで Claude Code の職務に組み替え、外注工程を内製化する動きを加速させます。",
+      "narration": "red-team 作業を AI 側で再設計する年です。85 skill 束で診断を Claude Code に移します。"
     },
     {
       "rank": 2,
@@ -36,11 +36,11 @@
       "name": "superpowers",
       "url": "https://github.com/obra/superpowers",
       "language": "Shell",
-      "stars": 330733,
-      "todayStars": 910,
-      "description": "公式 skill と違い 16 host 中立",
-      "detail": "Anthropic 公式の skill と違い、Claude Code や Cursor など 16 host で共通に動く中立設計です。brainstorm・TDD・subagent review を強制する方法論で、ベンダー非依存の agent 運用に向きます。",
-      "narration": "公式 skill と違い、16 host で動く中立設計です。TDD 強制の skill で設計品質を底上げできます。"
+      "stars": 330525,
+      "todayStars": 1020,
+      "description": "開発方法論を agent 前提に書き直す",
+      "detail": "開発方法論そのものを agent 向けに書き直す動きの代表例です。16 host 対応の skill 束で TDD や brainstorming の手順を host 共通言語に昇格させ、どの agent でも同じ作法で開発できる基盤を広げます。",
+      "narration": "開発方法論を agent 前提で書き直す波です。16 host 共通 skill 束で手順が移植可能になります。"
     },
     {
       "rank": 3,
@@ -48,11 +48,11 @@
       "name": "CLI-Anything",
       "url": "https://github.com/HKUDS/CLI-Anything",
       "language": "Python",
-      "stars": 68780,
-      "todayStars": 724,
-      "description": "MCP と違い既存 CLI を包む",
-      "detail": "MCP サーバを自作する方式と違い、既存の CLI ソフトをそのまま包んで agent から呼べる枠組みです。改修なしで GIMP や ffmpeg を AI から操作できる設計で、MCP 未対応アプリの空白を埋めます。",
-      "narration": "MCP と違い、既存 CLI をそのまま包めます。改修なしで GIMP や ffmpeg を AI から呼べる設計です。"
+      "stars": 69389,
+      "todayStars": 617,
+      "description": "既存 CLI を agent で包む潮流",
+      "detail": "既存ソフトを AI から操作する形に包み直す潮流の中核です。CLI-Hub を通じて GIMP や ffmpeg を改修なしで agent 操作対応化し、人間向け UI しかなかったソフトを agent エコシステムに引き入れます。",
+      "narration": "既存ソフトを AI から操作する形に包む潮流です。CLI-Hub で GIMP も改修なしで agent から動きます。"
     },
     {
       "rank": 4,
@@ -60,11 +60,11 @@
       "name": "minimind",
       "url": "https://github.com/jingyaogong/minimind",
       "language": "Python",
-      "stars": 73640,
-      "todayStars": 683,
-      "description": "nanoGPT と違い教育用途特化",
-      "detail": "karpathy の nanoGPT と違い、中国語教育と再現性に振り切った学習コードです。RTX 3090 1 枚と 3 ドル・2 時間で 64M-param の LLM を pretrain から SFT まで通せ、LLM の原理を理解する教材として選べます。",
-      "narration": "nanoGPT と違い、教育用途に特化しています。GPU 1 枚と 2 時間で 64M モデルを自前学習できます。"
+      "stars": 74256,
+      "todayStars": 696,
+      "description": "LLM を個人で作り直す教育 OSS",
+      "detail": "LLM を『使う側』から『作る側』へ個人を押し上げる教育 OSS です。GPU 1 枚と 2 時間で 64M パラメーターの自作モデルを pretrain から SFT まで通せる構成で、2026 Q4 のブラックボックス卒業ムーブメントを支えます。",
+      "narration": "LLM を自前で作り直す教育 OSS が伸びます。GPU 1 枚 2 時間で 64M の自作モデルまで到達します。"
     },
     {
       "rank": 5,
@@ -72,11 +72,11 @@
       "name": "plugins",
       "url": "https://github.com/cursor/plugins",
       "language": "TypeScript",
-      "stars": 20606,
-      "todayStars": 249,
-      "description": "VS Code 拡張と違う AI 前提",
-      "detail": "VS Code の拡張機能仕様と違い、エディタ本体が AI 前提で作られた plugin API 仕様です。plugin.json と marketplace.json を読み解けば、選定時の vendor lock-in や拡張性リスクを事前に評価できます。",
-      "narration": "VS Code 拡張と違い、エディタ側が AI 前提の設計です。plugin.json から選定リスクが読み取れます。"
+      "stars": 20838,
+      "todayStars": 231,
+      "description": "エディタを AI 前提で作り直す",
+      "detail": "エディタ自体を AI 前提で作り直す流れの公式カタログです。plugin.json で選定可能な公式 plugin 群を cursor 標準として整え、editor 戦国時代に『公式集積地があるエディタ』という差別化軸を確立します。",
+      "narration": "エディタが AI 前提で設計し直される時代です。plugin.json で選定できる公式 plugin が揃います。"
     }
   ]
 }
