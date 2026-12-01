@@ -6,16 +6,24 @@
   "metadataSha256": "cce6069b15f880cec877b0098e40ccd3c780f040e1e9929632e0bdebf37264e5",
   "platforms": {
     "youtube": {
-      "status": "in_progress",
-      "phase": "uploading",
+      "status": "succeeded",
+      "phase": "published",
       "safeToRetry": false,
       "attemptId": "671d5a13-e292-47dc-b9e2-de59b91ab0dc",
       "attempts": 1,
-      "updatedAt": "2026-12-01T23:05:31.091Z"
+      "updatedAt": "2026-12-01T23:05:36.140Z",
+      "date": "2026-12-02",
+      "videoId": "zatoDcngRMQ",
+      "videoUrl": "https://youtube.com/shorts/zatoDcngRMQ",
+      "uploadedAt": "2026-12-01T23:05:36.140Z",
+      "title": "Claude-BugHunter — red-team 設計を AI 側へ寄せる潮流｜GitHub Trending TOP5 12/2",
+      "titleTemplate": "top1",
+      "openingVariant": "top1",
+      "thumbnail": null
     },
     "instagram": {
       "status": "not_started"
     }
   },
-  "updatedAt": "2026-12-01T23:05:32.929Z"
+  "updatedAt": "2026-12-01T23:05:36.140Z"
 }
