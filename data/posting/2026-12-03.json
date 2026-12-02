@@ -11,7 +11,7 @@
       "safeToRetry": false,
       "attemptId": "949657a0-0c7d-49e4-9a06-93f6ad6ebfc8",
       "attempts": 1,
-      "updatedAt": "2026-12-02T18:44:09.311Z",
+      "updatedAt": "2026-12-02T18:44:10.901Z",
       "date": "2026-12-03",
       "videoId": "R8vbRWGF8hA",
       "videoUrl": "https://youtube.com/shorts/R8vbRWGF8hA",
@@ -19,11 +19,14 @@
       "title": "Claude-BugHunter — red-team 設計を AI 側へ寄せる潮流｜GitHub Trending TOP5 12/3",
       "titleTemplate": "top1",
       "openingVariant": "brand",
-      "thumbnail": null
+      "thumbnail": {
+        "error": "The authenticated user doesn't have permissions to upload and set custom video thumbnails.",
+        "reasons": "forbidden"
+      }
     },
     "instagram": {
       "status": "not_started"
     }
   },
-  "updatedAt": "2026-12-02T18:44:09.311Z"
+  "updatedAt": "2026-12-02T18:44:10.901Z"
 }
