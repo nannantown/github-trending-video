@@ -11054,12 +11054,16 @@
         },
         "instagram": {
           "status": "in_progress",
-          "phase": "preparing",
+          "phase": "uploading",
           "safeToRetry": false,
           "reason": null,
           "attemptId": "644d29fb-5e3b-4433-bb75-678b6eb63440",
           "attempts": 1,
-          "updatedAt": "2026-12-02T18:44:13.646Z"
+          "updatedAt": "2026-12-02T18:44:16.657Z",
+          "containerId": "18101748791460294",
+          "containerIds": [
+            "18101748791460294"
+          ]
         }
       },
       "ytOpening": "brand",
