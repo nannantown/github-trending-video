@@ -10977,8 +10977,8 @@
     },
     {
       "date": "2026-12-03",
-      "videoId": null,
-      "videoUrl": null,
+      "videoId": "R8vbRWGF8hA",
+      "videoUrl": "https://youtube.com/shorts/R8vbRWGF8hA",
       "title": "Claude-BugHunter — red-team 設計を AI 側へ寄せる潮流｜GitHub Trending TOP5 12/3",
       "titleTemplate": "top1",
       "hashtags": [
@@ -11034,17 +11034,26 @@
       "instagram": null,
       "posting": {
         "youtube": {
-          "status": "in_progress",
-          "phase": "uploading",
+          "status": "succeeded",
+          "phase": "published",
           "safeToRetry": false,
           "attemptId": "949657a0-0c7d-49e4-9a06-93f6ad6ebfc8",
           "attempts": 1,
-          "updatedAt": "2026-12-02T18:44:04.506Z"
+          "updatedAt": "2026-12-02T18:44:09.311Z",
+          "date": "2026-12-03",
+          "videoId": "R8vbRWGF8hA",
+          "videoUrl": "https://youtube.com/shorts/R8vbRWGF8hA",
+          "uploadedAt": "2026-12-02T18:44:09.311Z",
+          "title": "Claude-BugHunter — red-team 設計を AI 側へ寄せる潮流｜GitHub Trending TOP5 12/3",
+          "titleTemplate": "top1",
+          "openingVariant": "brand",
+          "thumbnail": null
         },
         "instagram": {
           "status": "not_started"
         }
-      }
+      },
+      "ytOpening": "brand"
     }
   ],
   "optimizationLog": [
