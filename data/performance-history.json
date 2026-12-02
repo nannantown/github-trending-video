@@ -11054,12 +11054,12 @@
         },
         "instagram": {
           "status": "in_progress",
-          "phase": "uploading",
+          "phase": "publishing",
           "safeToRetry": false,
           "reason": null,
           "attemptId": "644d29fb-5e3b-4433-bb75-678b6eb63440",
           "attempts": 1,
-          "updatedAt": "2026-12-02T18:45:20.731Z",
+          "updatedAt": "2026-12-02T18:45:52.350Z",
           "containerId": "18101748821460294",
           "containerIds": [
             "18101748791460294",
