@@ -11053,7 +11053,13 @@
           }
         },
         "instagram": {
-          "status": "not_started"
+          "status": "in_progress",
+          "phase": "preparing",
+          "safeToRetry": false,
+          "reason": null,
+          "attemptId": "644d29fb-5e3b-4433-bb75-678b6eb63440",
+          "attempts": 1,
+          "updatedAt": "2026-12-02T18:44:13.646Z"
         }
       },
       "ytOpening": "brand",
