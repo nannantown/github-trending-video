@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "discovery": {
-    "method": "business-angle",
-    "description": "12 日連続同一 TOP5 の最深点を『受託・スタートアップが見積のどこを削れるか』の事業視点で切り直し、Primary ペルソナ (CTO / 技術選定判断者) と Secondary (PdM) に外注費圧縮・初期工程短縮・環境構築短縮の具体像を届ける",
+    "method": "comparison",
+    "description": "13 日連続同一 TOP5 の深点を『従来方式 vs 2026 Q4 新方式』の workflow 比較軸で切り直し、Primary ペルソナ (CTO / 技術選定判断者) に 5 本すべて代替対象を明示した選定ガイドを届ける。12-01 comparison の『製品 vs 製品』軸と差別化し、既存の運用方法そのものとの比較で新鮮度を確保する",
     "sources": [
       "https://github.com/trending",
       "https://github.com/elementalsouls/Claude-BugHunter",
@@ -10,7 +10,7 @@
       "https://github.com/HKUDS/CLI-Anything",
       "https://github.com/jingyaogong/minimind",
       "https://github.com/cursor/plugins",
-      "https://news.ycombinator.com/front?day=2026-12-03",
+      "https://news.ycombinator.com/front?day=2026-12-04",
       "https://docs.anthropic.com/en/docs/build-with-claude/skills",
       "https://cursor.com/blog"
     ],
@@ -24,11 +24,11 @@
       "name": "Claude-BugHunter",
       "url": "https://github.com/elementalsouls/Claude-BugHunter",
       "language": "Python",
-      "stars": 33081,
-      "todayStars": 1593,
-      "description": "外注 red-team 費を削る skill 束",
-      "detail": "外部 red-team へ丸投げしていた偵察・一次診断を Claude Code に内製化する起点に使えます。85 skill と 16 コマンドで初期工程を固定費化し、外注は確認フェーズに絞って見積が数十万円単位で下がります。",
-      "narration": "外注 red-team 費の見積が下がります。85 skill 束で偵察を Claude Code に内製化できます。"
+      "stars": 34380,
+      "todayStars": 1418,
+      "description": "商用スキャナ要らずの red-team",
+      "detail": "商用スキャナを並べる代わりに、Claude Code から 85 の skill 束で red-team ワークフローを一本化する構成です。偵察・列挙・一次診断・報告素案まで AI エージェント側で回し、外注依頼の工数を内製で圧縮できます。",
+      "narration": "商用スキャナと違い、Claude Code から直接呼べます。85 skill で偵察から報告まで一括化できます。"
     },
     {
       "rank": 2,
@@ -36,11 +36,11 @@
       "name": "superpowers",
       "url": "https://github.com/obra/superpowers",
       "language": "Shell",
-      "stars": 331384,
-      "todayStars": 975,
-      "description": "受託の方法論を資産化する skill 束",
-      "detail": "TDD や brainstorming などの開発方法論を 16 host 共通の skill 束として納品できる形に落とせます。案件ごとに書き起こしていた前工程を再利用資産に昇格させ、受託の初期見積を圧縮できます。",
-      "narration": "受託の初期設計が短くなります。16 host 共通の skill 束で、方法論を案件ごとに書き直さずに済みます。"
+      "stars": 332226,
+      "todayStars": 906,
+      "description": "方法論を 16 host で資産化する",
+      "detail": "開発手順を個人や案件ごとに書き直す代わりに、16 host 共通の skill 束として配布する基盤です。TDD やコードレビューの型を資産として積み上げられ、受託側の初期設計コストを削減できます。",
+      "narration": "個人の手順書と違い、16 host 共通の skill 束で配れます。方法論を資産として積み上げられます。"
     },
     {
       "rank": 3,
@@ -48,11 +48,11 @@
       "name": "CLI-Anything",
       "url": "https://github.com/HKUDS/CLI-Anything",
       "language": "Python",
-      "stars": 69933,
-      "todayStars": 578,
-      "description": "GUI ツールの AI 統合費を削る hub",
-      "detail": "GIMP や ffmpeg など既存 GUI ソフトを改修せずに agent から呼べる形に CLI-Hub で包めます。受託で見積っていた『既存ツール AI 連携のため』の統合開発工数が丸ごと削れ、着手が数ヶ月前倒しできます。",
-      "narration": "AI 連携の統合費が削れます。CLI-Hub で既存 GUI ツールを包めば、改修見積がまるごと消えます。"
+      "stars": 70498,
+      "todayStars": 588,
+      "description": "GUI 改修なしで AI 操作可能化",
+      "detail": "MCP サーバを 1 本 1 本自作する代わりに、既存 GUI ツールを CLI-Hub で包む設計です。GIMP や LibreOffice を改修せずに AI エージェントから直接操作でき、統合開発の工数を丸ごと圧縮できます。",
+      "narration": "MCP 自作と違い、既存 GUI ツールをそのまま包めます。改修なしで AI エージェントから操作できます。"
     },
     {
       "rank": 4,
@@ -60,11 +60,11 @@
       "name": "minimind",
       "url": "https://github.com/jingyaogong/minimind",
       "language": "Python",
-      "stars": 74784,
-      "todayStars": 557,
-      "description": "自前 LLM の見積を詰められる教材",
-      "detail": "API 発注前に自前 LLM 構築の現実感を社内で測るための教材として使えます。GPU 1 枚 2 時間で pretrain から SFT まで通せる 64M パラメーターの OSS で、見積段階で内製 vs 外注の判断材料を作れます。",
-      "narration": "自社 LLM 検討のたたき台に使えます。GPU 1 枚 2 時間で 64M まで通せ、見積段階で実現性を詰められます。"
+      "stars": 75268,
+      "todayStars": 512,
+      "description": "自前 LLM を 2 時間で動かせる教材",
+      "detail": "API を外部に委ねる代わりに、RTX 3090 と約 2 時間で 64M パラメーターの LLM を自前学習する教材です。LLM の内部構造と事前学習プロセスが実験レベルで追え、内製検討の意思決定材料になります。",
+      "narration": "API 利用と違い、自前 LLM を 2 時間で動かせます。64M パラメーターで内部構造が見通せます。"
     },
     {
       "rank": 5,
@@ -72,11 +72,11 @@
       "name": "plugins",
       "url": "https://github.com/cursor/plugins",
       "language": "TypeScript",
-      "stars": 21065,
-      "todayStars": 232,
-      "description": "受託の開発環境を一式で配れる仕様",
-      "detail": "クライアント企業の新人エンジニア向け開発環境を plugin.json で一括配布できる規格です。受託側が標準パッケージを用意しておけば、立ち上げの作業が日単位から時間単位に縮み、初週の工数が丸ごと浮きます。",
-      "narration": "受託の環境構築が短くなります。plugin.json で公式 plugin を一式配り、新人立ち上げを時間単位にします。"
+      "stars": 21356,
+      "todayStars": 287,
+      "description": "AI 前提のエディタ plugin 規格",
+      "detail": "VS Code 拡張を増築する代わりに、エディタ本体が AI 操作を前提に設計された plugin 規格です。plugin.json から公式 plugin を一括取り込めるので、受託案件の初期セットアップが時間単位に縮みます。",
+      "narration": "VS Code 拡張と違い、エディタ本体が AI 前提設計です。plugin.json から公式配布を取り込めます。"
     }
   ]
 }
