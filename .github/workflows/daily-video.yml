@@ -32,35 +32,26 @@ concurrency:
 
 jobs:
   # GitHub starts `schedule` runs hours late at busy times (2026-11-01: 2–3 h), so the posting
-  # clock starts this workflow on time and the cron above is only a backup, set 30+ min after
-  # the clock. The backup must not post a second time (coffee / figma would post YouTube twice):
-  # it stops here when an on-time run started in the last 12 hours, whatever that run's result
-  # (a failed Instagram is re-posted by the retry workflow, never by a second daily run).
+  # A late schedule run checks its broadcast day, including after midnight. Never
+  # turn yesterday's delayed backup into an early post of the next day's episode.
   backup-gate:
     if: github.event_name == 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 3
     permissions:
       actions: read
+      contents: read
     outputs:
       skip: ${{ steps.check.outputs.skip }}
     steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
       - id: check
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          since=$(date -u -d '12 hours ago' +%Y-%m-%dT%H:%M:%SZ)
-          n=$(gh api -X GET "repos/$GITHUB_REPOSITORY/actions/workflows/daily-video.yml/runs" \
-            -f event=workflow_dispatch -f branch=main -f created=">=$since" -F per_page=100 \
-            --jq '[.workflow_runs[] | select(.display_title | endswith(" (on time)"))] | length')
-          echo "on-time runs since $since: $n"
-          if [ "$n" -gt 0 ]; then
-            echo "skip=true" >> "$GITHUB_OUTPUT"
-            echo "::notice::The posting clock already started today's run on time — this late backup does nothing."
-          else
-            echo "skip=false" >> "$GITHUB_OUTPUT"
-            echo "::warning::No on-time run in the last 12 hours — the posting clock missed it, so this backup posts."
-          fi
+        run: node scripts/backup-gate.mjs
 
   generate-video:
     needs: backup-gate
@@ -70,29 +61,25 @@ jobs:
     # 24 (was 20, 15): the pipeline also renders the YouTube-only video (~2 min) and
     # scripts/pipeline.mjs time-boxes that step against this value
     # (YOUTUBE_VARIANT_DEADLINE_MS, 10 min after the pipeline starts) so the Instagram
-    # post always fits — keep in sync. +4 min (2026-11-30) for "Wait for AivisSpeech
-    # Engine" below, which is capped at 4 min: 2 setup (+ <1 cache restore) + 4 + 10 + 7 posting = 23.
+    # post fits — keep in sync. Engine startup overlaps apt/npm and has a shared
+    # five-minute cap, followed by at most four minutes for morioki synthesis.
     timeout-minutes: 24
     env:
       # Narration voice morioki (AivisSpeech Engine, official CPU image, pinned — never latest).
-      # Rollback: repo Variable TTS_VOICE=edge (no engine is started, previous voice).
+      # morioki is required: failure stops before rendering/posting; no old-voice fallback.
       # Notes: sns-hub docs/operations/2026-11-30-morioki-voice-switch.md
       AIVIS_VERSION: cpu-1.3.0 # ghcr.io/aivis-project/aivisspeech-engine:<this>
       AIVIS_MORIOKI_UUID: baaae3c0-7b22-4605-8ba5-80c959b41a48
-      TTS_VOICE: ${{ vars.TTS_VOICE }}
+      TTS_VOICE: morioki
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      # morioki (AivisSpeech Engine in Docker). Nothing here may stop the post: every step
-      # carries on when it fails, and scripts/generate-audio.mjs makes the narration with the
-      # previous voice (Edge NanamiNeural) when the engine is not there, slow or failing.
-      # The engine downloads BERT (~650 MB) and its default voices (~250 MB) on a first
-      # start; with morioki (~240 MB) they are kept in actions/cache.
+      # The voice is required. Cache failure can be retried by downloading, while
+      # startup/readiness failure stops the pipeline before any video is published.
       - name: Restore AivisSpeech models cache
         id: aivis-cache
-        if: env.TTS_VOICE != 'edge'
         timeout-minutes: 3
         continue-on-error: true
         uses: actions/cache/restore@v5
@@ -102,33 +89,11 @@ jobs:
             ~/aivis-data/BertModelCaches
           key: aivis-${{ env.AIVIS_VERSION }}-${{ env.AIVIS_MORIOKI_UUID }}
 
-      # Starts in the background so the engine loads while apt and npm run.
+      # Start in parallel with apt/npm; the wait step validates the child result
+      # and morioki readiness within the shared five-minute startup budget.
       - name: Start AivisSpeech Engine (background)
-        if: env.TTS_VOICE != 'edge'
         timeout-minutes: 1
-        continue-on-error: true
-        run: |
-          mkdir -p ~/aivis-data/Models
-          nohup bash -c '
-            set -x
-            img="ghcr.io/aivis-project/aivisspeech-engine:$AIVIS_VERSION"
-            docker pull -q "$img" &
-            m=~/aivis-data/Models/$AIVIS_MORIOKI_UUID.aivmx
-            if [ ! -s "$m" ]; then
-              curl -fsSL --retry 2 --max-time 120 -o "$m.part" \
-                "https://api.aivis-project.com/v1/aivm-models/$AIVIS_MORIOKI_UUID/download?model_type=AIVMX" && mv "$m.part" "$m"
-              rm -f "$m.part"
-            fi
-            wait
-            # the engine runs as uid 1000 inside the image and writes to this folder
-            sudo chown -R 1000:1000 ~/aivis-data
-            # 1 core when the wait step already gave up (see "Slow down AivisSpeech Engine")
-            cpus=4; [ -e /tmp/aivis-slow ] && cpus=1
-            docker run -d --name aivis --cpus "$cpus" -p 10101:10101 \
-              -v "$HOME/aivis-data:/home/user/.local/share/AivisSpeech-Engine-Dev" \
-              "$img"
-          ' > /tmp/aivis-start.log 2>&1 &
-          echo "started at $(date -u +%T)"
+        run: node scripts/aivis-engine.mjs start
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -208,41 +173,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      # Readiness = the port answers (the engine opens it only after BERT and the voices are
-      # loaded), then morioki is loaded once. Capped at 4 min (see timeout-minutes of the job).
       - name: Wait for AivisSpeech Engine (morioki)
         id: aivis-wait
-        if: env.TTS_VOICE != 'edge'
-        timeout-minutes: 4
-        continue-on-error: true
-        run: |
-          t0=$SECONDS
-          until curl -sf -m 2 localhost:10101/version >/dev/null; do
-            if [ $((SECONDS - t0)) -ge 200 ]; then
-              echo "::warning::AivisSpeech Engine not ready after 200 s — today's narration will use the previous voice"
-              cat /tmp/aivis-start.log; docker logs --tail 40 aivis 2>&1 || true
-              exit 1
-            fi
-            sleep 2
-          done
-          echo "engine $(curl -s localhost:10101/version) ready after $((SECONDS - t0)) s of waiting"
-          id=$(curl -sf -m 10 localhost:10101/speakers | jq -r '.[] | select(.name == "morioki") | .styles[0].id')
-          if [ -z "$id" ]; then
-            echo "::warning::morioki is not installed in the engine — today's narration will use the previous voice"
-            cat /tmp/aivis-start.log; exit 1
-          fi
-          t1=$SECONDS
-          curl -sf -m $((230 - (SECONDS - t0))) -X POST "localhost:10101/initialize_speaker?speaker=$id"
-          echo "morioki (style $id) loaded in $((SECONDS - t1)) s; total wait $((SECONDS - t0)) s"
-
-      # The engine was not ready in time (today: previous voice). It keeps loading at 1 core so
-      # the render and the posting keep the rest, and the cache can still be saved at the end
-      # (otherwise a slow first start would never be cached and every day would stay cold).
-      - name: Slow down AivisSpeech Engine
-        if: env.TTS_VOICE != 'edge' && steps.aivis-wait.outcome != 'success'
-        continue-on-error: true
-        timeout-minutes: 1
-        run: touch /tmp/aivis-slow; docker update --cpus 1 aivis || echo "container not created yet; it will start at 1 core"
+        timeout-minutes: 5
+        run: node scripts/aivis-engine.mjs wait
 
       - name: Require main for live posting
         if: ${{ !inputs.dry_run && github.ref != 'refs/heads/main' }}
@@ -256,7 +190,7 @@ jobs:
           TZ: Asia/Tokyo
           # inputs.dry_run is '' on schedule/push runs (falsy) → the secret is used as before.
           SNS_POST_ENABLED: ${{ inputs.dry_run && 'false' || secrets.SNS_POST_ENABLED }}
-          # "success" = morioki loaded; anything else = previous voice without trying (scripts/generate-audio.mjs)
+          # Anything except success is rejected before narration/rendering/posting.
           AIVIS_READY: ${{ steps.aivis-wait.outcome }}
           # YouTube
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
@@ -307,7 +241,7 @@ jobs:
       # the voices complete). The files are the engine's (uid 1000); the save runs as the runner.
       - name: Check AivisSpeech models for the cache
         id: aivis-final
-        if: always() && env.TTS_VOICE != 'edge' && steps.aivis-cache.outputs.cache-hit != 'true'
+        if: always() && steps.aivis-wait.outcome == 'success' && steps.aivis-cache.outputs.cache-hit != 'true'
         timeout-minutes: 1
         continue-on-error: true
         run: |

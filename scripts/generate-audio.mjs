@@ -1,24 +1,20 @@
 /**
  * Generate TTS narration.
  * Voice: morioki (AivisSpeech Engine, scripts/aivis-tts.mjs; the engine runs in the daily-video job).
- * When the engine is unreachable, too slow or fails, the whole narration is made with the previous
- * voice instead (Edge TTS ja-JP-NanamiNeural, scripts/edge-tts.mjs) so the post always goes out —
- * never a mix of the two voices. Repo Variable TTS_VOICE=edge switches morioki off (rollback).
+ * morioki is required. If the engine cannot produce it within the bounded retries, fail before
+ * rendering or publishing; never silently replace the voice.
  * Output: public/audio/*.mp3 + output/audio-durations.json
  *
  * Usage:
  *   node scripts/generate-audio.mjs                         # use hardcoded defaults
  *   node scripts/generate-audio.mjs --data=output/trending-data.json  # from data file
- *   node scripts/generate-audio.mjs --voice=keita           # Edge male voice (no morioki)
  */
 
-import { synthesizeOnce } from "./edge-tts.mjs";
 import { synthesizeOnce as aivisSynthesizeOnce } from "./aivis-tts.mjs";
 import { forSpeech } from "./tts-reading.mjs";
-import { readFileSync, writeFileSync, mkdirSync, statSync } from "fs";
+import { readFileSync, writeFileSync, mkdirSync, statSync, rmSync } from "fs";
 import { dirname, join } from "path";
 import { fileURLToPath } from "url";
-import { execSync } from "child_process";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const rootDir = join(__dirname, "..");
@@ -26,22 +22,12 @@ const audioDir = join(rootDir, "public", "audio");
 const outputDir = join(rootDir, "output");
 
 const voiceArg = process.argv.find((a) => a.startsWith("--voice="));
-const voiceName =
-  voiceArg?.split("=")[1] === "keita"
-    ? "ja-JP-KeitaNeural"
-    : "ja-JP-NanamiNeural";
-// AIVIS_READY: outcome of the workflow's "Wait for AivisSpeech Engine" step ("success" when morioki is
-// loaded). Unset (local runs) = just try the engine.
+const requestedVoice = voiceArg?.slice("--voice=".length) || process.env.TTS_VOICE || "morioki";
 const aivisReady = process.env.AIVIS_READY;
-const moriokiOff =
-  voiceArg ? voiceArg
-  : (process.env.TTS_VOICE || "").trim().toLowerCase() === "edge" ? "TTS_VOICE=edge"
-  : aivisReady && aivisReady !== "success" ? `AivisSpeech Engine not ready (wait step: ${aivisReady})`
-  : null;
 
 // morioki: speedScale 1.3 is a little faster than Edge "+30%" (2026-11-30 narration: 41.7 s vs ~48 s).
 // If the main video would pass 59 s (Instagram rejects Reels over 60 s) it is made once more at
-// MORIOKI_FAST. The whole morioki attempt must finish within MORIOKI_BUDGET_MS, else Edge.
+// MORIOKI_FAST. The whole morioki attempt must finish within MORIOKI_BUDGET_MS, otherwise generation fails.
 const MORIOKI_SPEED = 1.3;
 const MORIOKI_FAST = 1.45;
 const MORIOKI_BUDGET_MS = 4 * 60 * 1000;
@@ -107,22 +93,11 @@ function getAudioDuration(filePath) {
   return Math.round((size / 6000) * 100) / 100;
 }
 
-// Each attempt gets TTS_TIMEOUT_MS; after TTS_ATTEMPTS failures the script
-// exits 1 saying how long it waited and how often it tried (it must never
-// exit 0 without writing audio-durations.json, as it did on 2026-10-13).
-const TTS_TIMEOUT_MS = 30_000;
-const TTS_ATTEMPTS = 4;
-
-const edgeVoice = {
-  label: voiceName,
-  attempts: TTS_ATTEMPTS,
-  once: (spoken) => synthesizeOnce(spoken, { voice: voiceName, rate: "+30%", timeoutMs: TTS_TIMEOUT_MS }),
-};
-
 function moriokiVoice(speedScale, deadline) {
   return {
     label: `morioki (AivisSpeech, speedScale ${speedScale})`,
     attempts: 2,
+    deadline,
     once: (spoken) => {
       const left = deadline - Date.now();
       if (left <= 0) return Promise.reject(new Error(`morioki took longer than ${MORIOKI_BUDGET_MS / 1000}s`));
@@ -143,7 +118,9 @@ async function synthesize(text, outputPath, voice) {
     } catch (err) {
       errors.push(err.message);
       console.error(`\n  TTS attempt ${attempt}/${voice.attempts} failed: ${err.message}`);
-      if (attempt < voice.attempts) await new Promise((r) => setTimeout(r, 2000 * attempt));
+      const left = voice.deadline - Date.now();
+      if (left <= 0) break;
+      if (attempt < voice.attempts) await new Promise((r) => setTimeout(r, Math.min(2000 * attempt, left)));
     }
   }
   throw new Error(
@@ -187,24 +164,16 @@ async function main() {
   mkdirSync(audioDir, { recursive: true });
   mkdirSync(outputDir, { recursive: true });
 
-  const narrations = loadNarrations();
-
-  // ::warning:: shows on the run page; the day's post goes out with the previous voice.
-  const fellBack = (why) => console.log(`\n::warning::前の声 (Edge ${voiceName}) で出した — morioki が使えなかった: ${why}\n`);
-  let out = null;
-  if (moriokiOff === null) {
-    try {
-      out = await renderMorioki(narrations);
-    } catch (err) {
-      fellBack(err.message);
-    }
-  } else if (moriokiOff.startsWith("AivisSpeech")) {
-    fellBack(moriokiOff);
-  } else {
-    console.log(`morioki is off (${moriokiOff}) — previous voice`);
+  // An unsuccessful attempt must not leave an earlier success manifest for a later run to use.
+  for (const name of ["audio-durations.json", "subtitles.json"]) rmSync(join(outputDir, name), { force: true });
+  if (requestedVoice.trim().toLowerCase() !== "morioki") {
+    throw new Error(`Voice must be morioki; refusing override ${requestedVoice}`);
   }
-  out ??= await renderAll(narrations, edgeVoice);
-  const { durations, subtitles } = out;
+  if (aivisReady && aivisReady !== "success") {
+    throw new Error(`morioki is required: AivisSpeech Engine not ready (${aivisReady}); nothing will be posted`);
+  }
+  const narrations = loadNarrations();
+  const { durations, subtitles } = await renderMorioki(narrations);
 
   // Write durations for Remotion composition
   const durationsPath = join(outputDir, "audio-durations.json");

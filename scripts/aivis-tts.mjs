@@ -125,11 +125,15 @@ const query = (text, id, limits) => call(`/audio_query?text=${encodeURIComponent
 
 const moraCount = (q) => (q.accent_phrases ?? []).reduce((n, p) => n + (p.moras?.length ?? 0), 0);
 
-function wavToMp3(wav) {
+function wavToMp3(wav, deadline) {
+  const left = deadline - Date.now();
+  if (left <= 0) throw new Error("AivisSpeech Engine: out of time before MP3 encoding");
   try {
     return execFileSync("ffmpeg", ["-v", "error", "-f", "wav", "-i", "pipe:0", "-codec:a", "libmp3lame", "-b:a", "48k", "-f", "mp3", "pipe:1"], {
       input: wav,
       maxBuffer: 64 * 1024 * 1024,
+      timeout: Math.min(30_000, left),
+      killSignal: "SIGKILL",
     });
   } catch (err) {
     throw new Error(`ffmpeg WAV->MP3 failed: ${err.stderr?.toString() || err.message}`);
@@ -150,5 +154,5 @@ export async function synthesizeOnce(
   const chunks = chunkSpoken(text);
   const moras = [];
   for (const c of chunks) moras.push(c.text ? moraCount(await query(c.text, id, limits)) : 0);
-  return { audio: wavToMp3(wav), words: allocateWords(chunks, moras, start, end) };
+  return { audio: wavToMp3(wav, deadline), words: allocateWords(chunks, moras, start, end) };
 }
