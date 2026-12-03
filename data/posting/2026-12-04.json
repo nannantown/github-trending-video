@@ -11,7 +11,7 @@
       "safeToRetry": false,
       "attemptId": "c4e145f1-905b-418d-ade9-273a534c6e2a",
       "attempts": 1,
-      "updatedAt": "2026-12-03T23:05:50.688Z",
+      "updatedAt": "2026-12-03T23:05:53.295Z",
       "date": "2026-12-04",
       "videoId": "vlC3Kbf5QtI",
       "videoUrl": "https://youtube.com/shorts/vlC3Kbf5QtI",
@@ -19,11 +19,14 @@
       "title": "Claude-BugHunter — 商用スキャナ要らずの red-team｜GitHub Trending TOP5 12/4",
       "titleTemplate": "top1",
       "openingVariant": "top1",
-      "thumbnail": null
+      "thumbnail": {
+        "error": "The authenticated user doesn't have permissions to upload and set custom video thumbnails.",
+        "reasons": "forbidden"
+      }
     },
     "instagram": {
       "status": "not_started"
     }
   },
-  "updatedAt": "2026-12-03T23:05:50.688Z"
+  "updatedAt": "2026-12-03T23:05:53.295Z"
 }
