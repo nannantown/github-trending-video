@@ -6,16 +6,24 @@
   "metadataSha256": "c43beaf56e2957ab959ccad645eaacd8f8e39a03e3cdaab3ef8e935ed52b70ee",
   "platforms": {
     "youtube": {
-      "status": "in_progress",
-      "phase": "uploading",
+      "status": "succeeded",
+      "phase": "published",
       "safeToRetry": false,
       "attemptId": "cbec9559-0e30-4ac2-9885-b116e01ee678",
       "attempts": 1,
-      "updatedAt": "2026-12-04T23:06:00.002Z"
+      "updatedAt": "2026-12-04T23:06:04.988Z",
+      "date": "2026-12-05",
+      "videoId": "5-6MJ_tpzn8",
+      "videoUrl": "https://youtube.com/shorts/5-6MJ_tpzn8",
+      "uploadedAt": "2026-12-04T23:06:04.988Z",
+      "title": "skills — 受託向け AI agent skills 束｜GitHub Trending TOP5 12/5",
+      "titleTemplate": "top1",
+      "openingVariant": "top1",
+      "thumbnail": null
     },
     "instagram": {
       "status": "not_started"
     }
   },
-  "updatedAt": "2026-12-04T23:06:02.157Z"
+  "updatedAt": "2026-12-04T23:06:04.988Z"
 }
