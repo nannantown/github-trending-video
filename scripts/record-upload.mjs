@@ -27,6 +27,7 @@ export function recordUpload({ rootDir, metadata, state }) {
     history.videos.push(entry);
   }
   // Partial runs (including IG-only runs) never clear known IDs or analytics.
+  if (metadata.instagramThumbOffsetMs !== undefined) entry.instagramThumbOffsetMs = metadata.instagramThumbOffsetMs;
   entry.posting = structuredClone(state.platforms);
   const yt = state.platforms.youtube;
   if (yt?.videoId) {

@@ -18,6 +18,7 @@
  */
 import { execFileSync } from "node:child_process";
 import { existsSync, rmSync, statSync } from "node:fs";
+import { coverOffsetForDurations, FPS } from "./video-timing.mjs";
 
 const FFMPEG_TIMEOUT_MS = 60_000;
 
@@ -25,6 +26,18 @@ const FFMPEG_TIMEOUT_MS = 60_000;
 export function instagramThumbOffset(env = process.env) {
   return String(env.INSTAGRAM_THUMB_OFFSET_MS ?? 7000);
 }
+
+/** New videos: measured Muse scene + 2s of regular intro. An explicit operator
+ * offset wins at creation. Retries use the exact hash-bound archived choice;
+ * true legacy bundles retain their previous env/default-7000 behavior. */
+export function videoCoverEnv({ env = process.env, audioDurations, metadata } = {}) {
+  const archived = metadata?.instagramThumbOffsetMs;
+  const offset = archived ?? env.INSTAGRAM_THUMB_OFFSET_MS ?? coverOffsetForDurations(audioDurations);
+  const numeric = Number(offset);
+  if (!Number.isFinite(numeric) || numeric < 0 || String(offset).trim() === "") throw new Error(`Invalid archived/video cover offset: ${offset}`);
+  return { ...env, INSTAGRAM_THUMB_OFFSET_MS: String(numeric) };
+}
+export const coverStillFrame = (options) => Math.round(Number(videoCoverEnv(options).INSTAGRAM_THUMB_OFFSET_MS) * FPS / 1000);
 
 /**
  * Cut the frame at offsetMs out of video into out (JPEG). Returns its size in bytes.

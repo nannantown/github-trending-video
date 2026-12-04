@@ -49,12 +49,18 @@ export function validateBundle({ rootDir, date, state }) {
       sha256(readFileSync(video)) !== state.videoSha256) {
     throw new Error("Saved video/metadata does not match this date's posting journal");
   }
+  const hasCover = Object.hasOwn(metadata, "instagramThumbOffsetMs");
+  if ((hasCover && (typeof metadata.instagramThumbOffsetMs !== "number" || !Number.isFinite(metadata.instagramThumbOffsetMs) || metadata.instagramThumbOffsetMs < 0)) ||
+      (Object.hasOwn(metadata.audioDurations || {}, "muse-invite") && !hasCover)) {
+    throw new Error("Saved video cover offset missing or invalid");
+  }
   return { video, metadata };
 }
 
-export function saveBundle({ rootDir, date, video, captions, trendingData, audioDurations, discovery }) {
+export function saveBundle({ rootDir, date, video, captions, trendingData, audioDurations, discovery, instagramThumbOffsetMs }) {
   const metadata = { schemaVersion: 1, date: validateDate(date), videoFile: basename(video),
-    videoSha256: sha256(readFileSync(video)), captions, trendingData, audioDurations, discovery };
+    videoSha256: sha256(readFileSync(video)), captions, trendingData, audioDurations, discovery,
+    ...(instagramThumbOffsetMs === undefined ? {} : { instagramThumbOffsetMs }) };
   const path = join(rootDir, "output", metadataName(date));
   const bytes = JSON.stringify(metadata, null, 2);
   writeFileSync(path, bytes);

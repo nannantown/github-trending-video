@@ -2,13 +2,12 @@
  * YouTube-only video variant — 2026-09-14 distribution experiment B.
  *
  * The daily video used to be one file shared by Instagram and YouTube.
- * Instagram performs well (median ~900–1,300 views) and is the control for
- * this experiment, so it must not change. The "day-specific first frame" for
- * YouTube therefore lives in a second render of the same props with
+ * The day-specific regular intro for YouTube lives after the shared first Muse
+ * scene (owner decision 2026-12-04), in a second render of the same props with
  * openingVariant="top1":
  *
- *   output/trending-YYYYMMDD.mp4                shared render → Instagram (unchanged)
- *   output/trending-YYYYMMDD-cover.jpg          shared cover  → GitHub Release (unchanged)
+ *   output/trending-YYYYMMDD.mp4                shared render → Instagram
+ *   output/trending-YYYYMMDD-cover.jpg          regular intro cover → GitHub Release
  *   output/trending-YYYYMMDD-youtube.mp4        TOP1 opening  → YouTube
  *   output/trending-YYYYMMDD-ig-cover.jpg       the Instagram cover frame → thumbnails.set
  *

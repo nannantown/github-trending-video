@@ -5,7 +5,8 @@ import { mkdtempSync, rmSync, writeFileSync, readFileSync, existsSync } from "no
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { extractCoverFrame, igCoverPathFor, instagramCoverForYouTube, instagramThumbOffset } from "./ig-cover.mjs";
+import { extractCoverFrame, igCoverPathFor, instagramCoverForYouTube, instagramThumbOffset, videoCoverEnv, coverStillFrame } from "./ig-cover.mjs";
+import { coverFrameForDurations } from "./video-timing.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const noFfmpeg = spawnSync("ffmpeg", ["-version"]).status === 0 ? false : "ffmpeg is not installed";
@@ -36,6 +37,16 @@ test("Instagram's thumb_offset is unchanged (7000 ms unless INSTAGRAM_THUMB_OFFS
   assert.equal(instagramThumbOffset({ INSTAGRAM_THUMB_OFFSET_MS: "2500" }), "2500");
   const ig = readFileSync(join(here, "upload-instagram.mjs"), "utf8");
   assert.match(ig, /const thumbOffset = instagramThumbOffset\(env\);/, "one rule for both platforms");
+});
+
+test("the preview still and actual cover share the measured cue, including an explicit zero override", () => {
+  const audioDurations = { "muse-invite": 3.93 };
+  assert.equal(coverStillFrame({ env: {}, audioDurations }), coverFrameForDurations(audioDurations));
+  for (const offset of ["0", "3000", "8000"]) {
+    const options = { env: { INSTAGRAM_THUMB_OFFSET_MS: offset }, audioDurations };
+    assert.equal(coverStillFrame(options), Math.round(Number(offset) * 30 / 1000));
+    assert.equal(instagramThumbOffset(videoCoverEnv(options)), offset);
+  }
 });
 
 test("the YouTube thumbnail is the frame Instagram takes from the shared video", { skip: noFfmpeg }, (t) => {
