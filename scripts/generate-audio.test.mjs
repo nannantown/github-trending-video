@@ -5,7 +5,7 @@ import { copyFileSync, existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync,
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { MUSE_INVITE_TEASER } from "./muse-invite.mjs";
+import { MUSE_INVITE_NARRATION, LEGACY_MUSE_INVITE_TEASERS } from "./muse-invite.mjs";
 import { mainNarrationFrames, MAX_MAIN_FRAMES, ENDCARD_FRAMES, MAX_TOTAL_FRAMES } from "./video-timing.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -56,24 +56,31 @@ test("successful morioki narration keeps reading substitutions and original subt
   const result = run();
   assert.equal(result.status, 0, result.stdout + result.stderr);
   assert.match(result.stdout, /Voice: morioki \(AivisSpeech, speedScale 1.3\)/);
-  assert.deepEqual(JSON.parse(readFileSync(join(dir, "output/audio-durations.json"))), { opening: 1, "project-1": 1, ending: 1 });
+  assert.deepEqual(JSON.parse(readFileSync(join(dir, "output/audio-durations.json"))), { "muse-invite": 1, opening: 1, "project-1": 1, ending: 1 });
   const subtitles = JSON.parse(readFileSync(join(dir, "output/subtitles.json")));
-  assert.equal(subtitles.opening.text, `${MUSE_INVITE_TEASER}Claudeを確認。`);
-  assert.equal(subtitles.opening.words[0].text, `${MUSE_INVITE_TEASER}Claudeを確認。`);
+  assert.equal(subtitles["muse-invite"].text, MUSE_INVITE_NARRATION);
+  assert.equal(subtitles["muse-invite"].words[0].text, MUSE_INVITE_NARRATION);
+  assert.equal(subtitles.opening.text, "Claudeを確認。");
+  assert.equal(subtitles.opening.words[0].text, "Claudeを確認。");
   const calls = readFileSync(join(dir, "calls.jsonl"), "utf-8").trim().split("\n").map(JSON.parse);
-  assert.ok(calls[0].text.startsWith(MUSE_INVITE_TEASER.replace("Muse", "ミューズ")));
-  assert.ok(calls[0].text.endsWith("クロードを確認。"));
+  assert.equal(calls[0].text, MUSE_INVITE_NARRATION.replace("Muse", "ミューズ"));
+  assert.equal(calls[1].text, "クロードを確認。");
 });
 
-test("the opening teaser is not repeated for data that already carries it; project narration stays unchanged", (t) => {
+test("old data loses every embedded last-card teaser and gets one dedicated first clip; body stays unchanged", (t) => {
   const { dir, run } = fixture(t);
   const input = JSON.parse(readFileSync(join(dir, "output/input.json")));
-  input.openingNarration = `${MUSE_INVITE_TEASER}${input.openingNarration}`;
+  const originalOpening = input.openingNarration;
+  input.openingNarration = `${LEGACY_MUSE_INVITE_TEASERS[0]}${LEGACY_MUSE_INVITE_TEASERS[0]}${input.openingNarration}`;
   writeFileSync(join(dir, "output/input.json"), JSON.stringify(input));
   const result = run();
   assert.equal(result.status, 0, result.stdout + result.stderr);
   const subtitles = JSON.parse(readFileSync(join(dir, "output/subtitles.json")));
-  assert.equal(subtitles.opening.text, input.openingNarration);
+  assert.equal(subtitles.opening.text, originalOpening);
+  assert.equal(subtitles["muse-invite"].text, MUSE_INVITE_NARRATION);
+  const calls = readFileSync(join(dir, "calls.jsonl"), "utf-8").trim().split("\n").map(JSON.parse);
+  assert.equal(calls.filter((call) => call.text.includes("ミューズ")).length, 1);
+  assert.ok(calls.every((call) => !call.text.includes("動画の最後に")));
   assert.equal(subtitles["project-1"].text, input.projects[0].narration);
   assert.equal(subtitles.ending.text, input.endingNarration);
 });
@@ -82,10 +89,10 @@ function longFixture(t, recover) {
   const f = fixture(t);
   const input = { openingNarration: "冒頭。", projects: Array.from({ length: 5 }, (_, i) => ({ narration: `紹介${i + 1}。` })), endingNarration: "末尾。" };
   writeFileSync(join(f.dir, "output/input.json"), JSON.stringify(input));
-  // 54 s of audio + 4 s of padding: the old 59 s main-only check accepted it
+  // 54 s of audio + 4.5 s of padding: an old main-only check accepted it
   // while dropping the promised end card. A fast retry can optionally shorten it.
   writeFileSync(join(f.dir, "scripts/aivis-tts.mjs"), `export async function synthesizeOnce(text, options) {
-    const seconds = ${recover ? 'options.speedScale === 1.45 ? 6 : 54 / 7' : '54 / 7'};
+    const seconds = ${recover ? 'options.speedScale === 1.45 ? 6 : 54 / 8' : '54 / 8'};
     return { audio: Buffer.alloc(Math.round(6000 * seconds)), words: [{ text, offset: 0, duration: seconds }] };
   }`);
   return f;

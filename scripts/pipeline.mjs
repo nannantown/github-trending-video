@@ -10,6 +10,7 @@ import { fileURLToPath } from "url";
 import { switchOn } from "./yt-experiment-switches.mjs";
 import { renderYouTubeVariant } from "./youtube-variant.mjs";
 import { runInProcessGroup } from "./process-group.mjs";
+import { coverStillFrame } from "./ig-cover.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const rootDir = join(__dirname, "..");
@@ -95,24 +96,23 @@ async function main() {
   );
   run(`rm -f "${rawFile}"`);
 
-  // Step 4c: Render cover image (frame 60 = ~2s into opening, all fade-ins
+  // Step 4c: Render cover image (~2s into the regular opening after the measured Muse scene, all fade-ins
   //          complete: date + brand title + divider + subtitle all visible).
-  //          Uploaded to GitHub Release and passed as cover_url to IG so the
-  //          profile-grid thumbnail shows branded content, not a black frame.
-  //          Non-blocking: if still render fails, pipeline continues and IG
-  //          falls back to thumb_offset=7000ms.
+  //          Same cue as the actual IG cover and YouTube thumbnail, including
+  //          an explicit operator offset. The still is kept in Release/artifacts;
+  //          the uploader independently extracts this frame from the shared video.
   const coverFile = `output/trending-${dateStr}-cover.jpg`;
-  console.log(`\n=== Step 4c: Render Cover Image → ${coverFile} ===`);
+  const coverFrame = coverStillFrame({ env: process.env, audioDurations });
+  console.log(`\n=== Step 4c: Render Cover Image → ${coverFile} (frame ${coverFrame}) ===`);
   runSafe(
-    `npx remotion still TrendingVideo "${coverFile}" --frame=60 --props="${propsPath}"`,
+    `npx remotion still TrendingVideo "${coverFile}" --frame=${coverFrame} --props="${propsPath}"`,
     "render-cover"
   );
 
   // Step 4d: YouTube-only render (2026-09-14 distribution experiment B).
   //          Same props + openingVariant="top1": the day's TOP1 repo is on
-  //          screen from frame 0, so YouTube no longer receives a first second
-  //          (and auto-thumbnail) that is identical every day. The shared
-  //          render above stays exactly as it was and goes to Instagram.
+  //          screen when the regular intro starts, after the shared Muse scene.
+  //          The shared render above goes to Instagram.
   //          (The YouTube thumbnail is the Instagram cover — post-sns.mjs, ig-cover.mjs.)
   //          Non-blocking and time-boxed (YOUTUBE_VARIANT_DEADLINE_MS): on any
   //          failure or timeout YouTube falls back to the shared video, so the

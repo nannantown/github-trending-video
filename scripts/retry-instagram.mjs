@@ -4,6 +4,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { validateDate, loadState, assertRetryable, validateBundle, createStore, attemptInstagram, withDateLock } from "./posting-state.mjs";
 import { uploadInstagram } from "./upload-instagram.mjs";
+import { videoCoverEnv } from "./ig-cover.mjs";
 
 export function preflight({ rootDir, date, platform }) {
   validateDate(date);
@@ -20,7 +21,8 @@ export async function retryInstagram({ rootDir, date, platform, env = process.en
     const { state, metadata, video } = preflight({ rootDir, date, platform });
     // No caption generation, stats fetch, release creation, YouTube import, or rendering.
     const store = createStore({ rootDir, date, metadata, state, checkpoint });
-    return attemptInstagram({ store, video, caption: metadata.captions.instagram, env, upload });
+    return attemptInstagram({ store, video, caption: metadata.captions.instagram,
+      env: videoCoverEnv({ env, metadata }), upload });
   });
 }
 

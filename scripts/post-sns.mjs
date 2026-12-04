@@ -6,7 +6,7 @@ import { join, dirname, basename } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { argPath, resolveYouTubeUpload } from "./youtube-variant.mjs";
 import { uploadInstagram } from "./upload-instagram.mjs";
-import { instagramCoverForYouTube } from "./ig-cover.mjs";
+import { instagramCoverForYouTube, videoCoverEnv } from "./ig-cover.mjs";
 import { validateDate, statePath, loadState, saveBundle, validateBundle, metadataName, createStore, attemptInstagram, withDateLock } from "./posting-state.mjs";
 
 export function dateFromVideo(video) {
@@ -45,7 +45,9 @@ export async function postDaily({ rootDir, date, video, captions, trendingData, 
     if (existsSync(statePath(rootDir, date))) throw new Error("Posting journal already exists; use the guarded Instagram retry");
     const history = existsSync(join(rootDir, "data/performance-history.json")) ? readJSON(join(rootDir, "data/performance-history.json")) : { videos: [] };
     if (history.videos.some((v) => v.date === date && (v.videoId || v.instagram?.mediaId))) throw new Error("Date already has a known post; refusing duplicate");
-    const { metadata, metadataSha256 } = saveBundle({ rootDir, date, video, captions, trendingData, audioDurations, discovery });
+    env = videoCoverEnv({ env, audioDurations });
+    const { metadata, metadataSha256 } = saveBundle({ rootDir, date, video, captions, trendingData, audioDurations, discovery,
+      instagramThumbOffsetMs: Number(env.INSTAGRAM_THUMB_OFFSET_MS) });
     const state = { schemaVersion: 1, journalId: randomUUID(), date, videoSha256: metadata.videoSha256, metadataSha256,
       platforms: { youtube: { status: "not_started" }, instagram: { status: "not_started" } } };
     validateBundle({ rootDir, date, state });

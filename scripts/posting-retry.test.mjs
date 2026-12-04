@@ -8,6 +8,7 @@ import { retryInstagram, preflight, parseRetryArgs, recordFoundInstagram } from 
 import { uploadInstagram } from "./upload-instagram.mjs";
 import { loadState, statePath, createStore, saveBundle, metadataName, validateDate, gitCheckpoint } from "./posting-state.mjs";
 import { recordUpload } from "./record-upload.mjs";
+import { coverOffsetForDurations } from "./video-timing.mjs";
 
 const date = "2030-01-02";
 const env = { INSTAGRAM_ACCESS_TOKEN: "fake-user-token", INSTAGRAM_USER_ID: "fake-ig", FACEBOOK_PAGE_ID: "fake-page",
@@ -146,6 +147,52 @@ test("YouTube's thumbnail is the Instagram cover of the shared video, on the TOP
   assert.equal(seen.youtube.video, youtubeVideo);
   assert.equal(seen.youtube.openingVariant, "top1");
   assert.equal(seen.youtube.thumbnail, "/x/trending-20300102-ig-cover.jpg");
+});
+
+for (const override of [undefined, "8000"]) {
+  test(`Muse cover cue is shared and archived through retry (${override ? "operator override" : "measured default"})`, async (t) => {
+    const f = fixture(t);
+    f.args.audioDurations = { "muse-invite": 3.93, opening: 3 };
+    f.args.env = { ...env, ...(override ? { INSTAGRAM_THUMB_OFFSET_MS: override } : {}) };
+    const expected = Number(override || coverOffsetForDurations(f.args.audioDurations));
+    let ytOffset;
+    f.args.igCover = ({ env: cueEnv }) => { ytOffset = Number(cueEnv.INSTAGRAM_THUMB_OFFSET_MS); return null; };
+    const failed = await failIG(f);
+    assert.equal(ytOffset, expected);
+    assert.ok(failed.calls.filter((c) => c.path.endsWith("/media")).every((c) => Number(c.options.body.get("thumb_offset")) === expected));
+    assert.equal(read(join(f.rootDir, "output", metadataName(date))).instagramThumbOffsetMs, expected);
+    assert.equal(read(join(f.rootDir, "data/performance-history.json")).videos[0].instagramThumbOffsetMs, expected);
+    const retry = graphMock();
+    await retryInstagram({ ...f.retry, env: { ...env, INSTAGRAM_THUMB_OFFSET_MS: "19999" }, upload: retry.upload });
+    assert.equal(Number(retry.calls.find((c) => c.path.endsWith("/media")).options.body.get("thumb_offset")), expected, "the immutable saved cue wins over a changed current retry environment");
+  });
+}
+
+test("true legacy bundles retain 7000 ms or their explicit manual override", async (t) => {
+  for (const override of [undefined, "3000"]) {
+    const f = fixture(t);
+    await failIG(f);
+    // Recreate the real old schema, with a matching journal hash and no new cue.
+    const bundle = saveBundle(f.args);
+    const state = loadState(f.rootDir, date);
+    state.metadataSha256 = bundle.metadataSha256;
+    write(statePath(f.rootDir, date), state);
+    const retry = graphMock();
+    await retryInstagram({ ...f.retry, env: { ...env, ...(override ? { INSTAGRAM_THUMB_OFFSET_MS: override } : {}) }, upload: retry.upload });
+    assert.equal(retry.calls.find((c) => c.path.endsWith("/media")).options.body.get("thumb_offset"), override || "7000");
+  }
+});
+
+test("a Muse bundle missing its cue or containing a malformed cue fails preflight before posting", async (t) => {
+  for (const bad of [undefined, "6000", -1, null]) {
+    const f = fixture(t);
+    await failIG(f);
+    const bundle = saveBundle({ ...f.args, audioDurations: { "muse-invite": 3.93, opening: 3 }, instagramThumbOffsetMs: bad });
+    const state = loadState(f.rootDir, date);
+    state.metadataSha256 = bundle.metadataSha256;
+    write(statePath(f.rootDir, date), state);
+    assert.throws(() => preflight(f.retry), /cover offset missing or invalid/);
+  }
 });
 
 test("missing credentials are explicit skips; missing archive prevents all SNS calls", async (t) => {

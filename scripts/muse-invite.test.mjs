@@ -5,12 +5,13 @@ import { copyFileSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSy
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { DEFAULT_OPENING_NARRATION, MUSE_INVITE_TEASER, withMuseInviteTeaser } from "./muse-invite.mjs";
-import { openingNarration } from "../src/data.ts";
+import { BASE_OPENING_NARRATION, MUSE_INVITE_NARRATION, LEGACY_MUSE_INVITE_TEASERS, withoutMuseInviteTeaser } from "./muse-invite.mjs";
+import { openingNarration, museInviteNarration, defaultDurations, calculateFrameDurations } from "../src/data.ts";
+import { clipFrames, mainNarrationFrames, coverFrameForDurations, coverOffsetForDurations } from "./video-timing.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 
-test("the daily data CLI adds the teaser before the existing opening and preserves all five projects", (t) => {
+test("the daily data CLI supplies a distinct first scene and preserves the original opening and all five projects", (t) => {
   const root = mkdtempSync(join(tmpdir(), "muse-opening-data-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   for (const dir of ["scripts", "data", "output"]) mkdirSync(join(root, dir));
@@ -22,13 +23,30 @@ test("the daily data CLI adds the teaser before the existing opening and preserv
   const result = spawnSync(process.execPath, [join(root, "scripts/generate-data.mjs")], { encoding: "utf-8", timeout: 10_000 });
   assert.equal(result.status, 0, result.stdout + result.stderr);
   const generated = JSON.parse(readFileSync(join(root, "output/trending-data.json")));
-  assert.equal(generated.openingNarration, DEFAULT_OPENING_NARRATION);
-  assert.ok(generated.openingNarration.startsWith(MUSE_INVITE_TEASER));
+  assert.equal(generated.museInviteNarration, MUSE_INVITE_NARRATION);
+  assert.equal(generated.openingNarration, BASE_OPENING_NARRATION);
   assert.deepEqual(generated.projects, projects);
 });
 
-test("daily/default/Studio opening use one teaser, including data that already carries it", () => {
-  assert.equal(openingNarration, DEFAULT_OPENING_NARRATION);
-  assert.equal(withMuseInviteTeaser(DEFAULT_OPENING_NARRATION), DEFAULT_OPENING_NARRATION);
-  assert.equal(DEFAULT_OPENING_NARRATION.split(MUSE_INVITE_TEASER).length - 1, 1);
+test("Studio and old data migration use the same copy without embedded last-card promises", () => {
+  assert.equal(openingNarration, BASE_OPENING_NARRATION);
+  assert.equal(museInviteNarration, MUSE_INVITE_NARRATION);
+  for (const prefix of [MUSE_INVITE_NARRATION, ...LEGACY_MUSE_INVITE_TEASERS]) {
+    assert.equal(withoutMuseInviteTeaser(prefix + prefix + BASE_OPENING_NARRATION), BASE_OPENING_NARRATION);
+  }
+  const measured = JSON.parse(readFileSync(new URL("../data/muse-invite-timing.json", import.meta.url)));
+  assert.equal(defaultDurations["muse-invite"], measured.durationSeconds, "Studio uses actual measured preview audio, not a guessed scene length");
+});
+
+test("the first scene is at least three seconds, follows the measured audio, and moves the topic cover", () => {
+  const durations = { "muse-invite": 3.93, opening: 2, "project-1": 3, "project-2": 3, "project-3": 3, "project-4": 3, "project-5": 3, ending: 2 };
+  const frames = calculateFrameDurations(durations);
+  assert.equal(clipFrames("muse-invite", 0.4), 90);
+  assert.equal(frames.museInvite, Math.ceil(3.93 * 30) + 15);
+  assert.equal(frames.total - frames.endcard, mainNarrationFrames(durations));
+  assert.equal(coverFrameForDurations(durations), frames.museInvite + 60);
+  assert.equal(coverOffsetForDurations(durations), Math.round((frames.museInvite + 60) * 1000 / 30));
+  const { ["muse-invite"]: absent, ...legacy } = durations;
+  assert.equal(calculateFrameDurations(legacy).museInvite, 0);
+  assert.equal(coverOffsetForDurations(legacy), 7000);
 });
