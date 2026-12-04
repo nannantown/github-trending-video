@@ -53,14 +53,14 @@ test("Muse invite: caption and end card carry the same code; an over-limit capti
   assert.equal(withMuseInvite("x", () => false), "x");
 });
 
-test("End card: 3 s after the main video, shrunk/dropped so the total stays within 59 s, main untouched", () => {
+test("End card: the code promised by the opening always gets its full 3 seconds", () => {
   assert.equal(endcardFrames(1500), 90);
-  assert.equal(endcardFrames(MAX_TOTAL_FRAMES - 60), 60);
-  assert.equal(endcardFrames(MAX_TOTAL_FRAMES - 44), 0);
-  assert.equal(endcardFrames(MAX_TOTAL_FRAMES + 100), 0);
-  const d = { opening: 5, "project-1": 9, "project-2": 9, "project-3": 9, "project-4": 9, "project-5": 9, ending: 5 };
+  assert.equal(endcardFrames(MAX_TOTAL_FRAMES - 60), 90);
+  assert.equal(endcardFrames(MAX_TOTAL_FRAMES - 44), 90);
+  const d = { opening: 5, "project-1": 8.4, "project-2": 8.4, "project-3": 8.4, "project-4": 8.4, "project-5": 8.4, ending: 5 };
   const f = calculateFrameDurations(d);
   assert.equal(f.ending, 5 * 30 + 30);
   assert.equal(f.total, f.opening + f.projects.reduce((a, b) => a + b, 0) + f.ending + f.endcard);
-  assert.ok(f.total <= MAX_TOTAL_FRAMES);
+  assert.equal(f.endcard, 90);
+  assert.equal(f.total, MAX_TOTAL_FRAMES, "56 s of main + the full 3 s invite card at the boundary");
 });

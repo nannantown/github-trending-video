@@ -12,6 +12,8 @@
 
 import { synthesizeOnce as aivisSynthesizeOnce } from "./aivis-tts.mjs";
 import { forSpeech } from "./tts-reading.mjs";
+import { DEFAULT_OPENING_NARRATION, withMuseInviteTeaser } from "./muse-invite.mjs";
+import { FPS, MAX_MAIN_FRAMES, mainNarrationFrames } from "./video-timing.mjs";
 import { readFileSync, writeFileSync, mkdirSync, statSync, rmSync } from "fs";
 import { dirname, join } from "path";
 import { fileURLToPath } from "url";
@@ -26,22 +28,18 @@ const requestedVoice = voiceArg?.slice("--voice=".length) || process.env.TTS_VOI
 const aivisReady = process.env.AIVIS_READY;
 
 // morioki: speedScale 1.3 is a little faster than Edge "+30%" (2026-11-30 narration: 41.7 s vs ~48 s).
-// If the main video would pass 59 s (Instagram rejects Reels over 60 s) it is made once more at
+// If narration plus padding would leave less than three seconds for the promised code card,
+// it is made once more at
 // MORIOKI_FAST. The whole morioki attempt must finish within MORIOKI_BUDGET_MS, otherwise generation fails.
 const MORIOKI_SPEED = 1.3;
 const MORIOKI_FAST = 1.45;
 const MORIOKI_BUDGET_MS = 4 * 60 * 1000;
-// Same arithmetic as calculateFrameDurations in src/data.ts (keep in sync): 0.5 s after each clip, 1 s more after the ending.
-const FPS = 30;
-const MAX_MAIN_FRAMES = 59 * FPS;
-const mainFrames = (d) =>
-  Object.entries(d).reduce((n, [k, s]) => n + Math.ceil(s * FPS) + (k === "ending" ? 30 : 15), 0);
 
 // Default narrations (fallback when no --data is provided)
 const defaultNarrations = [
   {
     filename: "opening",
-    text: "今日のGitHub Trending。注目リポジトリトップ5を紹介します。",
+    text: DEFAULT_OPENING_NARRATION,
   },
   {
     filename: "project-1",
@@ -77,7 +75,7 @@ function loadNarrations() {
   const data = JSON.parse(readFileSync(dataPath, "utf-8"));
 
   const narrations = [
-    { filename: "opening", text: data.openingNarration },
+    { filename: "opening", text: withMuseInviteTeaser(data.openingNarration) },
   ];
   data.projects.forEach((p, i) => {
     narrations.push({ filename: `project-${i + 1}`, text: p.narration });
@@ -146,15 +144,15 @@ async function renderAll(narrations, voice) {
   return { durations, subtitles };
 }
 
-// morioki, made once more faster if the main video would pass 59 s. Throws when it cannot be used.
+// Reserve the full invite card within 59 s, including all clip padding. Never cut project narration.
 async function renderMorioki(narrations) {
   const started = Date.now();
   const deadline = started + MORIOKI_BUDGET_MS;
   let out = await renderAll(narrations, moriokiVoice(MORIOKI_SPEED, deadline));
-  if (mainFrames(out.durations) > MAX_MAIN_FRAMES) {
-    console.log(`\nmorioki: main video ${(mainFrames(out.durations) / FPS).toFixed(1)}s > 59s — once more at speedScale ${MORIOKI_FAST}`);
+  if (mainNarrationFrames(out.durations) > MAX_MAIN_FRAMES) {
+    console.log(`\nmorioki: narration ${(mainNarrationFrames(out.durations) / FPS).toFixed(1)}s leaves less than 3s for the invite card within 59s — once more at speedScale ${MORIOKI_FAST}`);
     out = await renderAll(narrations, moriokiVoice(MORIOKI_FAST, deadline));
-    if (mainFrames(out.durations) > MAX_MAIN_FRAMES) throw new Error(`main video still ${(mainFrames(out.durations) / FPS).toFixed(1)}s at speedScale ${MORIOKI_FAST}`);
+    if (mainNarrationFrames(out.durations) > MAX_MAIN_FRAMES) throw new Error(`narration still ${(mainNarrationFrames(out.durations) / FPS).toFixed(1)}s at speedScale ${MORIOKI_FAST}; cannot keep the full 3s invite card within 59s — nothing will be posted`);
   }
   console.log(`\nmorioki: narration made in ${((Date.now() - started) / 1000).toFixed(1)}s`);
   return out;

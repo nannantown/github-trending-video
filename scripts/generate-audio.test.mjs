@@ -5,19 +5,23 @@ import { copyFileSync, existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync,
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { MUSE_INVITE_TEASER } from "./muse-invite.mjs";
+import { mainNarrationFrames, MAX_MAIN_FRAMES, ENDCARD_FRAMES, MAX_TOTAL_FRAMES } from "./video-timing.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 function fixture(t, failing = false) {
   const dir = mkdtempSync(join(tmpdir(), "morioki-narration-test-"));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   for (const sub of ["scripts", "data", "output"]) mkdirSync(join(dir, sub));
-  for (const file of ["generate-audio.mjs", "tts-reading.mjs"]) copyFileSync(join(here, file), join(dir, "scripts", file));
-  writeFileSync(join(dir, "data/tts-readings.json"), JSON.stringify({ Claude: "クロード" }));
+  for (const file of ["generate-audio.mjs", "tts-reading.mjs", "muse-invite.mjs", "video-timing.mjs"]) copyFileSync(join(here, file), join(dir, "scripts", file));
+  writeFileSync(join(dir, "data/tts-readings.json"), JSON.stringify({ Claude: "クロード", Muse: "ミューズ" }));
   writeFileSync(join(dir, "output/input.json"), JSON.stringify({ openingNarration: "Claudeを確認。", projects: [{ narration: "声を確認。" }], endingNarration: "おしまい。" }));
   // These are deliberately local substitutes. On the old implementation a morioki failure
   // falls through to this successful Edge substitute and incorrectly exits zero.
   writeFileSync(join(dir, "scripts/edge-tts.mjs"), 'export async function synthesizeOnce() { return { audio: Buffer.alloc(6000), words: [] }; }');
-  writeFileSync(join(dir, "scripts/aivis-tts.mjs"), `export async function synthesizeOnce(text, options) {
+  writeFileSync(join(dir, "scripts/aivis-tts.mjs"), `import { appendFileSync } from "node:fs";
+  export async function synthesizeOnce(text, options) {
+    appendFileSync(${JSON.stringify(join(dir, "calls.jsonl"))}, JSON.stringify({ text, ...options }) + "\\n");
     if (options.speakerName !== "morioki" || options.styleName !== "ノーマル") throw new Error("wrong voice");
     ${failing ? 'throw new Error("registry engine unavailable");' : 'return { audio: Buffer.alloc(6000), words: [{ offset: 0, duration: 1, text }] };'}
   }`);
@@ -54,6 +58,54 @@ test("successful morioki narration keeps reading substitutions and original subt
   assert.match(result.stdout, /Voice: morioki \(AivisSpeech, speedScale 1.3\)/);
   assert.deepEqual(JSON.parse(readFileSync(join(dir, "output/audio-durations.json"))), { opening: 1, "project-1": 1, ending: 1 });
   const subtitles = JSON.parse(readFileSync(join(dir, "output/subtitles.json")));
-  assert.equal(subtitles.opening.text, "Claudeを確認。");
-  assert.equal(subtitles.opening.words[0].text, "Claudeを確認。");
+  assert.equal(subtitles.opening.text, `${MUSE_INVITE_TEASER}Claudeを確認。`);
+  assert.equal(subtitles.opening.words[0].text, `${MUSE_INVITE_TEASER}Claudeを確認。`);
+  const calls = readFileSync(join(dir, "calls.jsonl"), "utf-8").trim().split("\n").map(JSON.parse);
+  assert.ok(calls[0].text.startsWith(MUSE_INVITE_TEASER.replace("Muse", "ミューズ")));
+  assert.ok(calls[0].text.endsWith("クロードを確認。"));
+});
+
+test("the opening teaser is not repeated for data that already carries it; project narration stays unchanged", (t) => {
+  const { dir, run } = fixture(t);
+  const input = JSON.parse(readFileSync(join(dir, "output/input.json")));
+  input.openingNarration = `${MUSE_INVITE_TEASER}${input.openingNarration}`;
+  writeFileSync(join(dir, "output/input.json"), JSON.stringify(input));
+  const result = run();
+  assert.equal(result.status, 0, result.stdout + result.stderr);
+  const subtitles = JSON.parse(readFileSync(join(dir, "output/subtitles.json")));
+  assert.equal(subtitles.opening.text, input.openingNarration);
+  assert.equal(subtitles["project-1"].text, input.projects[0].narration);
+  assert.equal(subtitles.ending.text, input.endingNarration);
+});
+
+function longFixture(t, recover) {
+  const f = fixture(t);
+  const input = { openingNarration: "冒頭。", projects: Array.from({ length: 5 }, (_, i) => ({ narration: `紹介${i + 1}。` })), endingNarration: "末尾。" };
+  writeFileSync(join(f.dir, "output/input.json"), JSON.stringify(input));
+  // 54 s of audio + 4 s of padding: the old 59 s main-only check accepted it
+  // while dropping the promised end card. A fast retry can optionally shorten it.
+  writeFileSync(join(f.dir, "scripts/aivis-tts.mjs"), `export async function synthesizeOnce(text, options) {
+    const seconds = ${recover ? 'options.speedScale === 1.45 ? 6 : 54 / 7' : '54 / 7'};
+    return { audio: Buffer.alloc(Math.round(6000 * seconds)), words: [{ text, offset: 0, duration: seconds }] };
+  }`);
+  return f;
+}
+
+test("a long day retries morioki faster to keep all three seconds of the promised code within 59 s", (t) => {
+  const { dir, run } = longFixture(t, true);
+  const result = run();
+  assert.equal(result.status, 0, result.stdout + result.stderr);
+  assert.match(result.stdout, /once more at speedScale 1.45/);
+  const frames = mainNarrationFrames(JSON.parse(readFileSync(join(dir, "output/audio-durations.json"))));
+  assert.ok(frames <= MAX_MAIN_FRAMES);
+  assert.ok(frames + ENDCARD_FRAMES <= MAX_TOTAL_FRAMES);
+});
+
+test("a day still too long at 1.45 fails before a render can use manifests and drop the code", (t) => {
+  const { dir, run } = longFixture(t, false);
+  const result = run();
+  assert.equal(result.status, 1, result.stdout + result.stderr);
+  assert.match(result.stderr, /cannot keep the full 3s invite card within 59s/);
+  assert.equal(existsSync(join(dir, "output/audio-durations.json")), false);
+  assert.equal(existsSync(join(dir, "output/subtitles.json")), false);
 });

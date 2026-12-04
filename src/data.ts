@@ -1,3 +1,6 @@
+import { DEFAULT_OPENING_NARRATION } from "../scripts/muse-invite.mjs";
+import { clipFrames, ENDCARD_FRAMES, MAX_TOTAL_FRAMES } from "../scripts/video-timing.mjs";
+
 export interface Project {
   rank: number;
   name: string;
@@ -86,7 +89,7 @@ export const defaultProjects: Project[] = [
 
 // Narrations for opening and ending
 export const openingNarration =
-  "今日のGitHub Trending。注目リポジトリトップ5を紹介します。";
+  DEFAULT_OPENING_NARRATION;
 export const endingNarration =
   "以上、今日のGitHub Trendingでした。フォローといいねで、毎朝のトレンドをチェックしましょう。";
 
@@ -128,33 +131,25 @@ export const defaultDurations: AudioDurations = {
   ending: 6.5,
 };
 
-const FPS = 30;
-const PADDING = 15; // 0.5s padding after audio
-const ENDING_EXTRA = 30; // 1s extra for ending
-
 export function calculateFrameDurations(d: AudioDurations) {
-  const opening = Math.ceil(d.opening * FPS) + PADDING;
+  const opening = clipFrames("opening", d.opening);
   const projects = [
-    Math.ceil(d["project-1"] * FPS) + PADDING,
-    Math.ceil(d["project-2"] * FPS) + PADDING,
-    Math.ceil(d["project-3"] * FPS) + PADDING,
-    Math.ceil(d["project-4"] * FPS) + PADDING,
-    Math.ceil(d["project-5"] * FPS) + PADDING,
+    clipFrames("project-1", d["project-1"]),
+    clipFrames("project-2", d["project-2"]),
+    clipFrames("project-3", d["project-3"]),
+    clipFrames("project-4", d["project-4"]),
+    clipFrames("project-5", d["project-5"]),
   ];
-  const ending = Math.ceil(d.ending * FPS) + ENDING_EXTRA;
+  const ending = clipFrames("ending", d.ending);
   const main = opening + projects.reduce((a, b) => a + b, 0) + ending;
   const endcard = endcardFrames(main);
   return { opening, projects, ending, endcard, total: main + endcard };
 }
 
-// Muse invite end card (2026-11-30). Appended after the main video, never
-// shortening it. Instagram rejects Reels over 60 s (ProcessingFailedError),
-// so the card shrinks to fit 59 s and is dropped if under 1.5 s would remain.
-export const ENDCARD_FRAMES = 90; // 3 s
-export const MAX_TOTAL_FRAMES = 59 * FPS;
-const ENDCARD_MIN_FRAMES = 45;
+// The opening promises this code, so the full card always plays. Audio generation
+// reserves its three seconds before rendering; a long narration fails explicitly.
+export { ENDCARD_FRAMES, MAX_TOTAL_FRAMES };
 
-export function endcardFrames(mainFrames: number): number {
-  const room = Math.min(ENDCARD_FRAMES, MAX_TOTAL_FRAMES - mainFrames);
-  return room >= ENDCARD_MIN_FRAMES ? room : 0;
+export function endcardFrames(_mainFrames: number): number {
+  return ENDCARD_FRAMES;
 }

@@ -12,6 +12,7 @@
 import { readFileSync, writeFileSync, existsSync } from "fs";
 import { join, dirname } from "path";
 import { fileURLToPath } from "url";
+import { DEFAULT_OPENING_NARRATION } from "./muse-invite.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const rootDir = join(__dirname, "..");
@@ -94,7 +95,7 @@ async function main() {
 
   const data = {
     openingNarration:
-      "今日のGitHub Trending。注目リポジトリトップ5を紹介します。",
+      DEFAULT_OPENING_NARRATION,
     endingNarration:
       "以上、今日のGitHub Trendingでした。フォローといいねで、毎朝のトレンドをチェックしましょう。",
     projects,
