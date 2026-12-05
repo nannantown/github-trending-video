@@ -11377,12 +11377,12 @@
         },
         "instagram": {
           "status": "in_progress",
-          "phase": "uploading",
+          "phase": "publishing",
           "safeToRetry": false,
           "reason": null,
           "attemptId": "603ba398-11e9-43d8-a27d-844b894f69ca",
           "attempts": 1,
-          "updatedAt": "2026-12-05T23:07:39.911Z",
+          "updatedAt": "2026-12-05T23:08:08.662Z",
           "containerId": "18102079805460294",
           "containerIds": [
             "18102079691460294",
