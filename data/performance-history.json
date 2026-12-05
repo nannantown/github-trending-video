@@ -11300,8 +11300,8 @@
     },
     {
       "date": "2026-12-06",
-      "videoId": null,
-      "videoUrl": null,
+      "videoId": "pa_Ue0paqdw",
+      "videoUrl": "https://youtube.com/shorts/pa_Ue0paqdw",
       "title": "skills — 受託向け AI agent skills 束｜GitHub Trending TOP5 12/6",
       "titleTemplate": "top1",
       "hashtags": [
@@ -11357,17 +11357,26 @@
       "instagramThumbOffsetMs": 6433,
       "posting": {
         "youtube": {
-          "status": "in_progress",
-          "phase": "uploading",
+          "status": "succeeded",
+          "phase": "published",
           "safeToRetry": false,
           "attemptId": "c5e5b9f0-22e3-408d-a487-1996cf31cbb4",
           "attempts": 1,
-          "updatedAt": "2026-12-05T23:06:22.390Z"
+          "updatedAt": "2026-12-05T23:06:27.878Z",
+          "date": "2026-12-06",
+          "videoId": "pa_Ue0paqdw",
+          "videoUrl": "https://youtube.com/shorts/pa_Ue0paqdw",
+          "uploadedAt": "2026-12-05T23:06:27.878Z",
+          "title": "skills — 受託向け AI agent skills 束｜GitHub Trending TOP5 12/6",
+          "titleTemplate": "top1",
+          "openingVariant": "top1",
+          "thumbnail": null
         },
         "instagram": {
           "status": "not_started"
         }
-      }
+      },
+      "ytOpening": "top1"
     }
   ],
   "optimizationLog": [
