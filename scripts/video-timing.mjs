@@ -6,12 +6,28 @@ export const ENDCARD_FRAMES = 90;
 export const MAX_TOTAL_FRAMES = 59 * FPS;
 export const MAX_MAIN_FRAMES = MAX_TOTAL_FRAMES - ENDCARD_FRAMES;
 export const MUSE_AUDIO_KEY = "muse-invite";
+// ProjectCard finishes its detail/star reveals at local frame 120.
+export const TOP1_COVER_LOCAL_FRAME = 120;
 export const clipFrames = (key, seconds) => {
   const frames = Math.ceil(seconds * FPS) + (key === "ending" ? 30 : 15);
   return key === MUSE_AUDIO_KEY ? Math.max(3 * FPS, frames) : frames;
 };
 // Missing key means an older bundle: its timeline and cover must stay unchanged.
 export const museIntroFrames = (durations = {}) => Object.hasOwn(durations, MUSE_AUDIO_KEY) ? clipFrames(MUSE_AUDIO_KEY, durations[MUSE_AUDIO_KEY]) : 0;
-export const coverFrameForDurations = (durations = {}) => museIntroFrames(durations) + 60;
-export const coverOffsetForDurations = (durations = {}) => museIntroFrames(durations) ? Math.round(coverFrameForDurations(durations) * 1000 / FPS) : 7000;
+export const coverFrameForDurations = (durations = {}) => {
+  // Preserve the legacy preview helper; actual legacy posts/retries retain 7000 ms below.
+  if (!Object.hasOwn(durations, MUSE_AUDIO_KEY)) return 60;
+  for (const key of [MUSE_AUDIO_KEY, "opening", "project-1"]) {
+    if (!Number.isFinite(durations[key]) || durations[key] <= 0) {
+      throw new Error(`TOP1 cover needs a positive measured ${key} duration`);
+    }
+  }
+  if (clipFrames("project-1", durations["project-1"]) <= TOP1_COVER_LOCAL_FRAME) {
+    throw new Error("TOP1 card is too short for its completed cover frame; refusing an unfinished or different scene");
+  }
+  return museIntroFrames(durations) + clipFrames("opening", durations.opening) + TOP1_COVER_LOCAL_FRAME;
+};
+// Floor milliseconds so ffmpeg's accurate seek cannot round beyond the chosen frame,
+// including when the completed cover is TOP1's last frame.
+export const coverOffsetForDurations = (durations = {}) => Object.hasOwn(durations, MUSE_AUDIO_KEY) ? Math.floor(coverFrameForDurations(durations) * 1000 / FPS) : 7000;
 export const mainNarrationFrames = (durations) => Object.entries(durations).reduce((total, [key, seconds]) => total + clipFrames(key, seconds), 0);

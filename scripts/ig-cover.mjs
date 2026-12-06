@@ -27,7 +27,7 @@ export function instagramThumbOffset(env = process.env) {
   return String(env.INSTAGRAM_THUMB_OFFSET_MS ?? 7000);
 }
 
-/** New videos: measured Muse scene + 2s of regular intro. An explicit operator
+/** New videos: measured Muse scene + regular intro + completed TOP1 card. An explicit operator
  * offset wins at creation. Retries use the exact hash-bound archived choice;
  * true legacy bundles retain their previous env/default-7000 behavior. */
 export function videoCoverEnv({ env = process.env, audioDurations, metadata } = {}) {

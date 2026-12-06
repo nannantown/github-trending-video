@@ -7,7 +7,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { BASE_OPENING_NARRATION, MUSE_INVITE_NARRATION, LEGACY_MUSE_INVITE_TEASERS, withoutMuseInviteTeaser } from "./muse-invite.mjs";
 import { openingNarration, museInviteNarration, defaultDurations, calculateFrameDurations } from "../src/data.ts";
-import { clipFrames, mainNarrationFrames, coverFrameForDurations, coverOffsetForDurations } from "./video-timing.mjs";
+import { clipFrames, mainNarrationFrames, coverFrameForDurations, coverOffsetForDurations, TOP1_COVER_LOCAL_FRAME } from "./video-timing.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 
@@ -39,13 +39,13 @@ test("Studio and old data migration use the same copy without embedded last-card
 });
 
 test("the first scene is at least three seconds, follows the measured audio, and moves the topic cover", () => {
-  const durations = { "muse-invite": 3.93, opening: 2, "project-1": 3, "project-2": 3, "project-3": 3, "project-4": 3, "project-5": 3, ending: 2 };
+  const durations = { "muse-invite": 3.93, opening: 2, "project-1": 5, "project-2": 3, "project-3": 3, "project-4": 3, "project-5": 3, ending: 2 };
   const frames = calculateFrameDurations(durations);
   assert.equal(clipFrames("muse-invite", 0.4), 90);
   assert.equal(frames.museInvite, Math.ceil(3.93 * 30) + 15);
   assert.equal(frames.total - frames.endcard, mainNarrationFrames(durations));
-  assert.equal(coverFrameForDurations(durations), frames.museInvite + 60);
-  assert.equal(coverOffsetForDurations(durations), Math.round((frames.museInvite + 60) * 1000 / 30));
+  assert.equal(coverFrameForDurations(durations), frames.museInvite + frames.opening + TOP1_COVER_LOCAL_FRAME);
+  assert.equal(coverOffsetForDurations(durations), Math.floor((frames.museInvite + frames.opening + TOP1_COVER_LOCAL_FRAME) * 1000 / 30));
   const { ["muse-invite"]: absent, ...legacy } = durations;
   assert.equal(calculateFrameDurations(legacy).museInvite, 0);
   assert.equal(coverOffsetForDurations(legacy), 7000);
