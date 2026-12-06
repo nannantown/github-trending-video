@@ -6,16 +6,24 @@
   "metadataSha256": "c32eb71cd3575aea419dd6615f00f8bb5c54c7c1441d31eeea7522340610e8b1",
   "platforms": {
     "youtube": {
-      "status": "in_progress",
-      "phase": "uploading",
+      "status": "succeeded",
+      "phase": "published",
       "safeToRetry": false,
       "attemptId": "f6b5822f-8fa9-442f-914e-7412dbcc54b9",
       "attempts": 1,
-      "updatedAt": "2026-12-06T23:06:39.490Z"
+      "updatedAt": "2026-12-06T23:06:45.877Z",
+      "date": "2026-12-07",
+      "videoId": "0PjKTmmvFck",
+      "videoUrl": "https://youtube.com/shorts/0PjKTmmvFck",
+      "uploadedAt": "2026-12-06T23:06:45.877Z",
+      "title": "infisical — AI 用 Vault 付き secret 管理｜GitHub Trending TOP5 12/7",
+      "titleTemplate": "top1",
+      "openingVariant": "top1",
+      "thumbnail": null
     },
     "instagram": {
       "status": "not_started"
     }
   },
-  "updatedAt": "2026-12-06T23:06:41.912Z"
+  "updatedAt": "2026-12-06T23:06:45.877Z"
 }
