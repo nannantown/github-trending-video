@@ -11,7 +11,7 @@ import { OpeningTop1 } from "../components/OpeningTop1";
 import { ProjectCard } from "../components/ProjectCard";
 import { Ending } from "../components/Ending";
 import { EndCard } from "../components/EndCard";
-import { MuseInvite } from "../components/MuseInvite";
+import { MuseIntro, MuseInvite } from "../components/MuseInvite";
 import { Subtitle, SubtitleData } from "../components/Subtitle";
 import {
   Project,
@@ -52,6 +52,12 @@ export const TrendingVideo: React.FC<Props> = ({
       <Audio src={staticFile("audio/bgm.wav")} volume={0.12} />
 
       <Series>
+        {frames.museIntro > 0 && (
+          <Series.Sequence durationInFrames={frames.museIntro}>
+            <MuseIntro />
+            <Audio src={staticFile("audio/muse-intro.mp3")} volume={1} />
+          </Series.Sequence>
+        )}
         {frames.museInvite > 0 && (
           <Series.Sequence durationInFrames={frames.museInvite}>
             <MuseInvite />

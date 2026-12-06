@@ -5,7 +5,7 @@ import { copyFileSync, existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync,
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { MUSE_INVITE_NARRATION, LEGACY_MUSE_INVITE_TEASERS } from "./muse-invite.mjs";
+import { MUSE_INTRO_NARRATION, MUSE_INVITE_NARRATION, LEGACY_MUSE_INVITE_TEASERS } from "./muse-invite.mjs";
 import { mainNarrationFrames, MAX_MAIN_FRAMES, ENDCARD_FRAMES, MAX_TOTAL_FRAMES } from "./video-timing.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -56,15 +56,17 @@ test("successful morioki narration keeps reading substitutions and original subt
   const result = run();
   assert.equal(result.status, 0, result.stdout + result.stderr);
   assert.match(result.stdout, /Voice: morioki \(AivisSpeech, speedScale 1.3\)/);
-  assert.deepEqual(JSON.parse(readFileSync(join(dir, "output/audio-durations.json"))), { "muse-invite": 1, opening: 1, "project-1": 1, ending: 1 });
+  assert.deepEqual(JSON.parse(readFileSync(join(dir, "output/audio-durations.json"))), { "muse-intro": 1, "muse-invite": 1, opening: 1, "project-1": 1, ending: 1 });
   const subtitles = JSON.parse(readFileSync(join(dir, "output/subtitles.json")));
+  assert.equal(subtitles["muse-intro"].text, MUSE_INTRO_NARRATION);
   assert.equal(subtitles["muse-invite"].text, MUSE_INVITE_NARRATION);
   assert.equal(subtitles["muse-invite"].words[0].text, MUSE_INVITE_NARRATION);
   assert.equal(subtitles.opening.text, "Claudeを確認。");
   assert.equal(subtitles.opening.words[0].text, "Claudeを確認。");
   const calls = readFileSync(join(dir, "calls.jsonl"), "utf-8").trim().split("\n").map(JSON.parse);
-  assert.equal(calls[0].text, MUSE_INVITE_NARRATION.replace("Muse", "ミューズ"));
-  assert.equal(calls[1].text, "クロードを確認。");
+  assert.equal(calls[0].text, MUSE_INTRO_NARRATION.replace("Muse", "ミューズ"));
+  assert.equal(calls[1].text, MUSE_INVITE_NARRATION);
+  assert.equal(calls[2].text, "クロードを確認。");
 });
 
 test("old data loses every embedded last-card teaser and gets one dedicated first clip; body stays unchanged", (t) => {
@@ -92,7 +94,7 @@ function longFixture(t, recover) {
   // 54 s of audio + 4.5 s of padding: an old main-only check accepted it
   // while dropping the promised end card. A fast retry can optionally shorten it.
   writeFileSync(join(f.dir, "scripts/aivis-tts.mjs"), `export async function synthesizeOnce(text, options) {
-    const seconds = ${recover ? 'options.speedScale === 1.45 ? 6 : 54 / 8' : '54 / 8'};
+    const seconds = ${recover ? 'options.speedScale === 1.45 ? 5.3 : 54 / 9' : '54 / 9'};
     return { audio: Buffer.alloc(Math.round(6000 * seconds)), words: [{ text, offset: 0, duration: seconds }] };
   }`);
   return f;

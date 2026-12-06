@@ -12,8 +12,8 @@
 
 import { synthesizeOnce as aivisSynthesizeOnce } from "./aivis-tts.mjs";
 import { forSpeech } from "./tts-reading.mjs";
-import { BASE_OPENING_NARRATION, MUSE_INVITE_NARRATION, withoutMuseInviteTeaser } from "./muse-invite.mjs";
-import { FPS, MAX_MAIN_FRAMES, MUSE_AUDIO_KEY, mainNarrationFrames } from "./video-timing.mjs";
+import { BASE_OPENING_NARRATION, MUSE_INTRO_NARRATION, MUSE_INVITE_NARRATION, withoutMuseInviteTeaser } from "./muse-invite.mjs";
+import { FPS, MAX_MAIN_FRAMES, MUSE_INTRO_AUDIO_KEY, MUSE_AUDIO_KEY, mainNarrationFrames } from "./video-timing.mjs";
 import { readFileSync, writeFileSync, mkdirSync, statSync, rmSync } from "fs";
 import { dirname, join } from "path";
 import { fileURLToPath } from "url";
@@ -37,6 +37,7 @@ const MORIOKI_BUDGET_MS = 4 * 60 * 1000;
 
 // Default narrations (fallback when no --data is provided)
 const defaultNarrations = [
+  { filename: MUSE_INTRO_AUDIO_KEY, text: MUSE_INTRO_NARRATION },
   { filename: MUSE_AUDIO_KEY, text: MUSE_INVITE_NARRATION },
   {
     filename: "opening",
@@ -76,6 +77,7 @@ function loadNarrations() {
   const data = JSON.parse(readFileSync(dataPath, "utf-8"));
 
   const narrations = [
+    { filename: MUSE_INTRO_AUDIO_KEY, text: MUSE_INTRO_NARRATION },
     { filename: MUSE_AUDIO_KEY, text: MUSE_INVITE_NARRATION },
     { filename: "opening", text: withoutMuseInviteTeaser(data.openingNarration) },
   ];

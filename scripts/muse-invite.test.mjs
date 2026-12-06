@@ -5,8 +5,8 @@ import { copyFileSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSy
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { BASE_OPENING_NARRATION, MUSE_INVITE_NARRATION, LEGACY_MUSE_INVITE_TEASERS, withoutMuseInviteTeaser } from "./muse-invite.mjs";
-import { openingNarration, museInviteNarration, defaultDurations, calculateFrameDurations } from "../src/data.ts";
+import { BASE_OPENING_NARRATION, MUSE_INTRO_NARRATION, MUSE_INVITE_NARRATION, LEGACY_MUSE_INVITE_TEASERS, withoutMuseInviteTeaser } from "./muse-invite.mjs";
+import { openingNarration, museIntroNarration, museInviteNarration, defaultDurations, calculateFrameDurations } from "../src/data.ts";
 import { clipFrames, mainNarrationFrames, coverFrameForDurations, coverOffsetForDurations, TOP1_COVER_LOCAL_FRAME } from "./video-timing.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -23,6 +23,7 @@ test("the daily data CLI supplies a distinct first scene and preserves the origi
   const result = spawnSync(process.execPath, [join(root, "scripts/generate-data.mjs")], { encoding: "utf-8", timeout: 10_000 });
   assert.equal(result.status, 0, result.stdout + result.stderr);
   const generated = JSON.parse(readFileSync(join(root, "output/trending-data.json")));
+  assert.equal(generated.museIntroNarration, MUSE_INTRO_NARRATION);
   assert.equal(generated.museInviteNarration, MUSE_INVITE_NARRATION);
   assert.equal(generated.openingNarration, BASE_OPENING_NARRATION);
   assert.deepEqual(generated.projects, projects);
@@ -31,11 +32,27 @@ test("the daily data CLI supplies a distinct first scene and preserves the origi
 test("Studio and old data migration use the same copy without embedded last-card promises", () => {
   assert.equal(openingNarration, BASE_OPENING_NARRATION);
   assert.equal(museInviteNarration, MUSE_INVITE_NARRATION);
-  for (const prefix of [MUSE_INVITE_NARRATION, ...LEGACY_MUSE_INVITE_TEASERS]) {
+  assert.equal(museIntroNarration, MUSE_INTRO_NARRATION);
+  for (const prefix of [MUSE_INTRO_NARRATION, MUSE_INVITE_NARRATION, ...LEGACY_MUSE_INVITE_TEASERS]) {
     assert.equal(withoutMuseInviteTeaser(prefix + prefix + BASE_OPENING_NARRATION), BASE_OPENING_NARRATION);
   }
   const measured = JSON.parse(readFileSync(new URL("../data/muse-invite-timing.json", import.meta.url)));
+  assert.ok(measured.introDurationSeconds > 0);
   assert.equal(defaultDurations["muse-invite"], measured.durationSeconds, "Studio uses actual measured preview audio, not a guessed scene length");
+  assert.equal(defaultDurations["muse-intro"], measured.introDurationSeconds);
+});
+
+test("the measured explanation moves the new cover once, while code-first archives keep their old timeline", () => {
+  const old = { "muse-invite": 3.93, opening: 4.7, "project-1": 6, "project-2": 3, "project-3": 3, "project-4": 3, "project-5": 3, ending: 2 };
+  const current = { ...old, "muse-intro": 2.8 };
+  const oldFrames = calculateFrameDurations(old), currentFrames = calculateFrameDurations(current);
+  assert.equal(oldFrames.museIntro, 0);
+  assert.equal(currentFrames.museIntro, clipFrames("muse-intro", 2.8));
+  assert.equal(currentFrames.total - oldFrames.total, currentFrames.museIntro);
+  assert.equal(mainNarrationFrames(current) - mainNarrationFrames(old), currentFrames.museIntro);
+  assert.equal(coverFrameForDurations(current) - coverFrameForDurations(old), currentFrames.museIntro);
+  assert.equal(coverOffsetForDurations(old), 13633);
+  assert.throws(() => coverFrameForDurations({ ...current, "muse-intro": NaN }), /positive measured muse-intro/);
 });
 
 test("the first scene is at least three seconds, follows the measured audio, and moves the topic cover", () => {

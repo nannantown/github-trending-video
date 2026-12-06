@@ -152,7 +152,7 @@ test("YouTube's thumbnail is the Instagram cover of the shared video, on the TOP
 for (const override of [undefined, "8000", "0"]) {
   test(`Muse cover cue is shared and archived through retry (${override === undefined ? "measured default" : `operator override ${override} ms`})`, async (t) => {
     const f = fixture(t);
-    f.args.audioDurations = { "muse-invite": 3.93, opening: 3, "project-1": 5 };
+    f.args.audioDurations = { "muse-intro": 2.67, "muse-invite": 2.41, opening: 3, "project-1": 5 };
     f.args.env = { ...env, ...(override ? { INSTAGRAM_THUMB_OFFSET_MS: override } : {}) };
     const expected = Number(override || coverOffsetForDurations(f.args.audioDurations));
     let ytOffset;
