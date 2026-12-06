@@ -11,7 +11,7 @@
       "safeToRetry": false,
       "attemptId": "f6b5822f-8fa9-442f-914e-7412dbcc54b9",
       "attempts": 1,
-      "updatedAt": "2026-12-06T23:06:47.795Z",
+      "updatedAt": "2026-12-06T23:06:49.312Z",
       "date": "2026-12-07",
       "videoId": "0PjKTmmvFck",
       "videoUrl": "https://youtube.com/shorts/0PjKTmmvFck",
@@ -28,5 +28,5 @@
       "status": "not_started"
     }
   },
-  "updatedAt": "2026-12-06T23:06:47.795Z"
+  "updatedAt": "2026-12-06T23:06:49.312Z"
 }
