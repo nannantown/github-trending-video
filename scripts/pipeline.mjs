@@ -96,8 +96,8 @@ async function main() {
   );
   run(`rm -f "${rawFile}"`);
 
-  // Step 4c: Render cover image (~2s into the regular opening after the measured Muse scene, all fade-ins
-  //          complete: date + brand title + divider + subtitle all visible).
+  // Step 4c: Render the completed TOP1 project card after the measured Muse scene
+  //          and regular opening (local frame 120, including detail and star reveals).
   //          Same cue as the actual IG cover and YouTube thumbnail, including
   //          an explicit operator offset. The still is kept in Release/artifacts;
   //          the uploader independently extracts this frame from the shared video.

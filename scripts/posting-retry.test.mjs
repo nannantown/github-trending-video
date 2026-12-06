@@ -149,10 +149,10 @@ test("YouTube's thumbnail is the Instagram cover of the shared video, on the TOP
   assert.equal(seen.youtube.thumbnail, "/x/trending-20300102-ig-cover.jpg");
 });
 
-for (const override of [undefined, "8000"]) {
-  test(`Muse cover cue is shared and archived through retry (${override ? "operator override" : "measured default"})`, async (t) => {
+for (const override of [undefined, "8000", "0"]) {
+  test(`Muse cover cue is shared and archived through retry (${override === undefined ? "measured default" : `operator override ${override} ms`})`, async (t) => {
     const f = fixture(t);
-    f.args.audioDurations = { "muse-invite": 3.93, opening: 3 };
+    f.args.audioDurations = { "muse-invite": 3.93, opening: 3, "project-1": 5 };
     f.args.env = { ...env, ...(override ? { INSTAGRAM_THUMB_OFFSET_MS: override } : {}) };
     const expected = Number(override || coverOffsetForDurations(f.args.audioDurations));
     let ytOffset;
@@ -167,6 +167,29 @@ for (const override of [undefined, "8000"]) {
     assert.equal(Number(retry.calls.find((c) => c.path.endsWith("/media")).options.body.get("thumb_offset")), expected, "the immutable saved cue wins over a changed current retry environment");
   });
 }
+
+test("an already archived Muse brand-opening cue stays immutable after the default moves to TOP1", async (t) => {
+  const f = fixture(t);
+  f.args.audioDurations = { "muse-invite": 3.9, opening: 4.21, "project-1": 7.48 };
+  f.args.env = { ...env, INSTAGRAM_THUMB_OFFSET_MS: "6400" };
+  await failIG(f);
+  const path = join(f.rootDir, "output", metadataName(date));
+  const savedMetadata = readFileSync(path, "utf8");
+  const retry = graphMock();
+  await retryInstagram({ ...f.retry, upload: retry.upload });
+  assert.equal(retry.calls.find((c) => c.path.endsWith("/media")).options.body.get("thumb_offset"), "6400");
+  assert.equal(readFileSync(path, "utf8"), savedMetadata, "retry never rewrites the saved cue or metadata hash");
+});
+
+test("a too-short TOP1 fails before archive, journal, or either platform can publish", async (t) => {
+  const f = fixture(t);
+  await assert.rejects(postDaily({ ...f.args,
+    audioDurations: { "muse-invite": 3.93, opening: 4, "project-1": 3.5 },
+    archive: () => assert.fail("No archive"), uploadYouTube: () => assert.fail("No YouTube post"),
+    uploadIG: () => assert.fail("No Instagram post"),
+  }), /too short/);
+  assert.throws(() => loadState(f.rootDir, date), /ENOENT/);
+});
 
 test("true legacy bundles retain 7000 ms or their explicit manual override", async (t) => {
   for (const override of [undefined, "3000"]) {
