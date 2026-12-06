@@ -11483,12 +11483,12 @@
         },
         "instagram": {
           "status": "in_progress",
-          "phase": "uploading",
+          "phase": "publishing",
           "safeToRetry": false,
           "reason": null,
           "attemptId": "4e501b59-2a1a-49ae-bfd5-5ee3587ab659",
           "attempts": 1,
-          "updatedAt": "2026-12-06T23:09:33.756Z",
+          "updatedAt": "2026-12-06T23:10:07.195Z",
           "containerId": "18102186707460294",
           "containerIds": [
             "18102186665460294",
