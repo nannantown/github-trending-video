@@ -11459,7 +11459,17 @@
         "comments": 0,
         "updatedAt": null
       },
-      "instagram": null,
+      "instagram": {
+        "permalink": null,
+        "views": null,
+        "reach": null,
+        "likes": null,
+        "comments": null,
+        "shares": null,
+        "saved": null,
+        "updatedAt": null,
+        "mediaId": "18385396954242218"
+      },
       "instagramThumbOffsetMs": 14933,
       "posting": {
         "youtube": {
@@ -11482,19 +11492,20 @@
           }
         },
         "instagram": {
-          "status": "in_progress",
-          "phase": "publishing",
+          "status": "succeeded",
+          "phase": "published",
           "safeToRetry": false,
           "reason": null,
           "attemptId": "4e501b59-2a1a-49ae-bfd5-5ee3587ab659",
           "attempts": 1,
-          "updatedAt": "2026-12-06T23:10:07.195Z",
+          "updatedAt": "2026-12-06T23:10:23.724Z",
           "containerId": "18102186707460294",
           "containerIds": [
             "18102186665460294",
             "18102186683460294",
             "18102186707460294"
-          ]
+          ],
+          "mediaId": "18385396954242218"
         }
       },
       "ytOpening": "top1",
