@@ -1,5 +1,5 @@
-import { BASE_OPENING_NARRATION, MUSE_INVITE_NARRATION } from "../scripts/muse-invite.mjs";
-import { clipFrames, museIntroFrames, ENDCARD_FRAMES, MAX_TOTAL_FRAMES } from "../scripts/video-timing.mjs";
+import { BASE_OPENING_NARRATION, MUSE_INTRO_NARRATION, MUSE_INVITE_NARRATION } from "../scripts/muse-invite.mjs";
+import { clipFrames, museIntroFrames, museExplanationFrames, ENDCARD_FRAMES, MAX_TOTAL_FRAMES } from "../scripts/video-timing.mjs";
 
 export interface Project {
   rank: number;
@@ -91,6 +91,7 @@ export const defaultProjects: Project[] = [
 export const openingNarration =
   BASE_OPENING_NARRATION;
 export const museInviteNarration = MUSE_INVITE_NARRATION;
+export const museIntroNarration = MUSE_INTRO_NARRATION;
 export const endingNarration =
   "以上、今日のGitHub Trendingでした。フォローといいねで、毎朝のトレンドをチェックしましょう。";
 
@@ -112,6 +113,7 @@ export interface SubtitleMap {
 
 // Audio durations (seconds per audio file)
 export interface AudioDurations {
+  "muse-intro"?: number; // absent on historical code-first videos
   "muse-invite"?: number; // absent only for historical archived props
   opening: number;
   "project-1": number;
@@ -124,9 +126,10 @@ export interface AudioDurations {
 
 // Default durations matching the hardcoded Edge TTS output (for local dev / Remotion Studio)
 export const defaultDurations: AudioDurations = {
-  // Actual local morioki synthesis at 1.3, 2026-12-04; data/muse-invite-timing.json.
+  // Actual local morioki synthesis at 1.3, 2026-12-06; data/muse-invite-timing.json.
   // Production replaces this with that run's measured MP3 duration.
-  "muse-invite": 3.93,
+  "muse-intro": 2.67,
+  "muse-invite": 2.41,
   opening: 5.0,
   "project-1": 12.5,
   "project-2": 14.6,
@@ -137,6 +140,7 @@ export const defaultDurations: AudioDurations = {
 };
 
 export function calculateFrameDurations(d: AudioDurations) {
+  const museIntro = museExplanationFrames(d);
   const museInvite = museIntroFrames(d);
   const opening = clipFrames("opening", d.opening);
   const projects = [
@@ -147,9 +151,9 @@ export function calculateFrameDurations(d: AudioDurations) {
     clipFrames("project-5", d["project-5"]),
   ];
   const ending = clipFrames("ending", d.ending);
-  const main = museInvite + opening + projects.reduce((a, b) => a + b, 0) + ending;
+  const main = museIntro + museInvite + opening + projects.reduce((a, b) => a + b, 0) + ending;
   const endcard = endcardFrames(main);
-  return { museInvite, opening, projects, ending, endcard, total: main + endcard };
+  return { museIntro, museInvite, opening, projects, ending, endcard, total: main + endcard };
 }
 
 // The opening promises this code, so the full card always plays. Audio generation

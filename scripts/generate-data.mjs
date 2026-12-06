@@ -12,7 +12,7 @@
 import { readFileSync, writeFileSync, existsSync } from "fs";
 import { join, dirname } from "path";
 import { fileURLToPath } from "url";
-import { BASE_OPENING_NARRATION, MUSE_INVITE_NARRATION } from "./muse-invite.mjs";
+import { BASE_OPENING_NARRATION, MUSE_INTRO_NARRATION, MUSE_INVITE_NARRATION } from "./muse-invite.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const rootDir = join(__dirname, "..");
@@ -94,6 +94,7 @@ async function main() {
   }));
 
   const data = {
+    museIntroNarration: MUSE_INTRO_NARRATION,
     museInviteNarration: MUSE_INVITE_NARRATION,
     openingNarration:
       BASE_OPENING_NARRATION,

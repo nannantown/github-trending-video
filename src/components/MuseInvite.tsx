@@ -1,8 +1,24 @@
 import React from "react";
-import { AbsoluteFill } from "remotion";
+import { AbsoluteFill, Img, staticFile } from "remotion";
 import { MUSE_INVITE_CODE } from "./EndCard";
 
-// The code is readable on the very first frame: no entrance animation or fade.
+// Official Muse landing-page character; source and retrieval recorded in docs/muse-introduction.md.
+export const MuseIntro: React.FC = () => (
+  <AbsoluteFill style={{
+    background: "#0d1117", color: "#ffffff",
+    fontFamily: "'Noto Sans JP', 'Noto Sans CJK JP', 'Hiragino Sans', sans-serif",
+    display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center",
+    textAlign: "center", padding: 90, gap: 40,
+  }}>
+    <div style={{ color: "#3fb950", fontSize: 34, fontWeight: 700, letterSpacing: "0.08em" }}>AIエージェント</div>
+    <Img src={staticFile("images/muse-character.webp")} alt="Museの公式キャラクター" style={{ width: 256, height: 256, borderRadius: 64, objectFit: "cover" }} />
+    <div style={{ fontSize: 72, fontWeight: 800, lineHeight: 1.4 }}>エージェントみたいに<br />使えるAI、知ってる？</div>
+    <div style={{ color: "#3fb950", fontSize: 108, fontWeight: 800, lineHeight: 1.1 }}>Muse</div>
+    <div style={{ fontSize: 42, lineHeight: 1.6, color: "#c9d1d9" }}>調べものや作業を<br />代わりに進めてくれるAI</div>
+  </AbsoluteFill>
+);
+
+// The code is readable as soon as the separate explanation finishes; no hidden entrance.
 export const MuseInvite: React.FC = () => (
   <AbsoluteFill style={{
     background: "#0d1117", color: "#ffffff",
@@ -11,7 +27,7 @@ export const MuseInvite: React.FC = () => (
     textAlign: "center", padding: "90px", gap: 48,
   }}>
     <div style={{ fontSize: 68, fontWeight: 800, lineHeight: 1.4 }}>
-      お得なMuseの<br />招待コードはこちら
+      Museの特典コードは<br />こちら
     </div>
     <div style={{ fontSize: 52, fontWeight: 700, lineHeight: 1.5 }}>10億トークンがもらえます</div>
     <div style={{
