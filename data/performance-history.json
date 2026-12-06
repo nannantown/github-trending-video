@@ -11468,7 +11468,7 @@
           "safeToRetry": false,
           "attemptId": "f6b5822f-8fa9-442f-914e-7412dbcc54b9",
           "attempts": 1,
-          "updatedAt": "2026-12-06T23:06:45.877Z",
+          "updatedAt": "2026-12-06T23:06:47.795Z",
           "date": "2026-12-07",
           "videoId": "0PjKTmmvFck",
           "videoUrl": "https://youtube.com/shorts/0PjKTmmvFck",
@@ -11476,13 +11476,17 @@
           "title": "infisical — AI 用 Vault 付き secret 管理｜GitHub Trending TOP5 12/7",
           "titleTemplate": "top1",
           "openingVariant": "top1",
-          "thumbnail": null
+          "thumbnail": {
+            "error": "The authenticated user doesn't have permissions to upload and set custom video thumbnails.",
+            "reasons": "forbidden"
+          }
         },
         "instagram": {
           "status": "not_started"
         }
       },
-      "ytOpening": "top1"
+      "ytOpening": "top1",
+      "ytThumbnail": "error:forbidden"
     }
   ],
   "optimizationLog": [
