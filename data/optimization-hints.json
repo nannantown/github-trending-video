@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02",
+  "updatedAt": "2026-12-09",
   "basedOnVideos": 14,
   "summary": {
     "avgViewsByDay": {
@@ -22,23 +22,23 @@
       },
       {
         "language": "Shell",
-        "multiplier": 1.0
+        "multiplier": 1
       },
       {
         "language": "Markdown",
-        "multiplier": 1.0
+        "multiplier": 1
       },
       {
         "language": "Swift",
-        "multiplier": 1.0
+        "multiplier": 1
       },
       {
         "language": "HTML",
-        "multiplier": 1.0
+        "multiplier": 1
       },
       {
         "language": "Go",
-        "multiplier": 1.0
+        "multiplier": 1
       },
       {
         "language": "CSS",
@@ -132,11 +132,11 @@
     ]
   },
   "todayRecommendations": {
-    "date": "2026-12-02",
+    "date": "2026-12-09",
     "dayOfWeek": "Wed",
     "recommendedTemplate": "standard",
-    "method": "trend-pattern",
-    "methodReason": "直近 14 日 Meta-PDCA (11-18..12-01, n=12 IG 有効) で TOP 3 は trend-pattern 1821 n=3 / comparison 1486 n=2 / business-angle 1401 n=3。直近 2 日 (12-01 comparison / 11-30 business-angle) 連投 NG で comparison と business-angle 除外、TOP 3 の eligible は trend-pattern の単独候補。11-29 以来 3 日 cooldown で連投制約クリア。11 日連続 100% 素材一致の最深点で『既存作業・既存ソフトを AI エージェント前提で再設計する 2026 Q4』マクロ軸で 5 本を貫き、Primary (CTO/技術選定) と Secondary (PdM) に業界俯瞰を届ける (柱④ 業界読み解き)、11-29 trend-pattern の『AI 能力を skill/plugin/CLI 単位で梱包し host を跨いで配る』からの視座切替で角度新鮮度を確保。",
+    "method": "comparison",
+    "methodReason": "直近14日 Meta-PDCA (11-25..12-08、IG有効 n=12) で TOP 3 は trend-pattern 1027 n=4 / comparison 895 n=1 / use-case 890 n=1。直近2日 (12-06 business-angle / 12-07 trend-pattern) 連投NGで trend-pattern と business-angle を除外、TOP 3 の eligible は comparison と use-case。comparison は 12-04 (895、saved=7) の直近実績があり、5日 cooldown で連投制約クリア。本日 TOP5 は 12-06 分から 100% 刷新 (chrome-devtools-mcp / helm / icm-architect / ruflo / prettier 全て新顔) で、類似ツールとの対比が選び方のガイドになる分散期 3 日目の環境。YT 配信死亡モード継続のため IG 指標のみで選定。",
     "suggestedExtraHashtags": [
       "OSS",
       "AI",
@@ -145,50 +145,29 @@
       "技術選定",
       "受託",
       "スタートアップ",
-      "有償ツール代替",
-      "OSS代替",
-      "商用SaaS代替",
       "GitHub",
       "Trending",
-      "DeepTutor",
-      "HKUDS",
-      "家庭教師SaaS代替",
-      "Khanmigo代替",
-      "学習エージェント",
-      "docker",
-      "L1L2L3メモリ",
-      "superpowers",
-      "obra",
+      "比較",
+      "選び方",
+      "chrome-devtools-mcp",
+      "ChromeDevTools",
+      "MCP",
+      "Puppeteer",
+      "helm",
+      "Kubernetes",
+      "Chart",
+      "icm-architect",
+      "ICM",
+      "AgentSkill",
+      "ruflo",
       "ClaudeCode",
-      "plugininstall",
-      "TDD",
-      "brainstorming",
-      "PrimeRadiant",
-      "impeccable",
-      "pbakaus",
-      "AI生成UI",
-      "slop検出",
-      "62ルール",
-      "APIなし",
-      "LLM不要",
-      "CI統合",
-      "thinkrail",
-      "JetBrains公式",
-      "Cursor代替",
-      "VSCode代替",
-      "piagent",
-      "worktree",
-      "OpenMausBot",
-      "GrokBot代替",
-      "xAI代替",
-      "仮想マシン",
-      "Python",
-      "Shell",
-      "Rust",
+      "Codex",
+      "prettier",
+      "フォーマッター",
       "TypeScript",
-      "Apache2",
-      "有償ツール置換",
-      "受託案件判断材料"
+      "Go",
+      "Python",
+      "JavaScript"
     ]
   }
 }
