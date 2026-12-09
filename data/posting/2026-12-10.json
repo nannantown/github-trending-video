@@ -6,16 +6,24 @@
   "metadataSha256": "ca79257188b1b72782dd9a0fc421f61c64519bf81c1422be6a88321b7357f5fb",
   "platforms": {
     "youtube": {
-      "status": "in_progress",
-      "phase": "uploading",
+      "status": "succeeded",
+      "phase": "published",
       "safeToRetry": false,
       "attemptId": "db224dbb-a247-4473-a774-2e5e92f4a6f0",
       "attempts": 1,
-      "updatedAt": "2026-12-09T23:06:16.185Z"
+      "updatedAt": "2026-12-09T23:06:22.434Z",
+      "date": "2026-12-10",
+      "videoId": "jZLwKj2d3KY",
+      "videoUrl": "https://youtube.com/shorts/jZLwKj2d3KY",
+      "uploadedAt": "2026-12-09T23:06:22.434Z",
+      "title": "magnitude — 手元のPCで動く推論エンジンです｜GitHub Trending TOP5 12/10",
+      "titleTemplate": "top1",
+      "openingVariant": "top1",
+      "thumbnail": null
     },
     "instagram": {
       "status": "not_started"
     }
   },
-  "updatedAt": "2026-12-09T23:06:18.683Z"
+  "updatedAt": "2026-12-09T23:06:22.434Z"
 }
