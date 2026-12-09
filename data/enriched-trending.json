@@ -1,16 +1,15 @@
 {
-  "date": "2026-12-06",
+  "date": "2026-12-10",
   "discovery": {
-    "method": "trend-pattern",
-    "description": "分散期 2 日目で TOP5 の 60% が新顔 (Infisical / omlx / unsloth 初登場、mattpocock/skills と bitcoin が TOP4/5 に移動) に入れ替わり、5 本を『AI 自前化スタックの水平統合』の macro 軸で読む trend-pattern 角度。Secret/Identity (Infisical の Agent Vault) / Inference (omlx の mlx-lm server) / Training (unsloth の Desktop アプリ) / Operations (Matt Pocock の .agents skill 束) / Settlement (bitcoin の参照実装) の 5 層で揃いぶみ。Exploit 80% 枠、14 日 Meta-PDCA (11-22..12-05、n=12 IG 有効) で trend-pattern は TOP 1 method (1,363、n=4)、直近 2 日 (12-04 comparison / 12-05 business-angle) 連投 NG で comparison・business-angle 除外、trend-pattern が単独 eligible。12-02/12-03 の収束期深点 reuse 疑惑から 3 日 cooldown、本日の 3 新顔環境で macro 角度の鮮度を取り戻す。",
+    "method": "comparison",
+    "description": "5本のOSSをそれぞれ類似ツールと比べ、選び方のガイドで料理",
     "sources": [
       "https://github.com/trending",
-      "https://github.com/Infisical/infisical",
-      "https://github.com/jundot/omlx",
+      "https://github.com/magnitudedev/magnitude",
+      "https://github.com/BitterSecurity/Decepticon",
       "https://github.com/unslothai/unsloth",
-      "https://github.com/mattpocock/skills",
-      "https://github.com/bitcoin/bitcoin",
-      "https://news.ycombinator.com/front?day=2026-12-06"
+      "https://github.com/hindsightai/hindsight",
+      "https://github.com/ruvnet/ruflo"
     ],
     "query": "",
     "freshness_hours": 1
@@ -18,27 +17,27 @@
   "projects": [
     {
       "rank": 1,
-      "fullName": "Infisical/infisical",
-      "name": "infisical",
-      "url": "https://github.com/Infisical/infisical",
-      "language": "TypeScript",
-      "stars": 31920,
-      "todayStars": 513,
-      "description": "AI 用 Vault 付き secret 管理",
-      "detail": "Secret や証明書を OSS で統括管理する platform。AI agent 用の Agent Vault では、credential を proxy で握って要求のたびに注入するので、agent 本体が secret を保持しません。MIT。",
-      "narration": "InfisicalがAI用Vaultを追加です。認証情報管理がAI自前化スタックの入口になります。"
+      "fullName": "magnitudedev/magnitude",
+      "name": "magnitude",
+      "url": "https://github.com/magnitudedev/magnitude",
+      "language": "Rust",
+      "stars": 14690,
+      "todayStars": 1585,
+      "description": "手元のPCで動く推論エンジンです",
+      "detail": "モデルをGPUだけでなくRAMやSSDにも分散し、MoEの専門家をストリーミングして実行する推論エンジンです。カーネルを自動で最適化し、設定なしで動きます。GGUF対応でPiやCodexなどとワンクリックでつながります。",
+      "narration": "高額なGPUを買う方法と違い、手元のMacやPCで大きなオープンモデルを動かせます。"
     },
     {
       "rank": 2,
-      "fullName": "jundot/omlx",
-      "name": "omlx",
-      "url": "https://github.com/jundot/omlx",
+      "fullName": "BitterSecurity/Decepticon",
+      "name": "Decepticon",
+      "url": "https://github.com/BitterSecurity/Decepticon",
       "language": "Python",
-      "stars": 24457,
-      "todayStars": 75,
-      "description": "Apple SiliconのLLM推論 server",
-      "detail": "mlx-lm ベースの LLM 推論 server を menu bar から常駐で動かせます。KV cache を RAM と SSD に tier 化し、プロンプト先頭が一致すれば再起動後も推論し直しません。OpenAI / Anthropic 互換 API 搭載。",
-      "narration": "mlx-lmベースのLLM推論サーバーです。Apple Siliconのmenu barからAI推論を回せます。"
+      "stars": 9875,
+      "todayStars": 602,
+      "description": "自律で動くレッドチームエージェント",
+      "detail": "偵察から侵入、権限昇格、横展開まで現実の攻撃チェーンを自律で実行するレッドチーム用エージェントです。16の専門エージェントが段階別に動き、Kaliのサンドボックスと管理側を分離します。許可を得た環境での検証が前提です。",
+      "narration": "単発のスキャンと違い、偵察から横展開まで現実の攻撃チェーンを自律で検証できます。"
     },
     {
       "rank": 3,
@@ -46,35 +45,35 @@
       "name": "unsloth",
       "url": "https://github.com/unslothai/unsloth",
       "language": "Python",
-      "stars": 81177,
-      "todayStars": 175,
-      "description": "LLM 学習・推論の desktop アプリ",
-      "detail": "unsloth が Desktop / Studio / Core の 3 形態に生まれ変わりました。GGUF / MLX / Qwen4 / DeepSeek-V4 などの推論と、微調整を従来比 2 倍速 / VRAM 70% 減で回せます。Apache-2.0。",
-      "narration": "unslothがdesktopアプリに進化しました。LLM学習まで自宅PCに取り戻せる段階に来ています。"
+      "stars": 82836,
+      "todayStars": 344,
+      "description": "PCでLLMを動かし学ばせる道具",
+      "detail": "LLMや拡散モデルをローカルで実行・学習するデスクトップアプリとWeb UI、コード版の3形態です。微調整は2倍速でVRAMを70%減らすとされ、Claude CodeやMCPとも連携します。Qwen4やDeepSeek-V4.1など最新モデルに対応します。",
+      "narration": "クラウドで学ばせる方法と違い、自分のPCで微調整を2倍速で回せるとされる仕組みです。"
     },
     {
       "rank": 4,
-      "fullName": "mattpocock/skills",
-      "name": "skills",
-      "url": "https://github.com/mattpocock/skills",
-      "language": "Shell",
-      "stars": 340429,
-      "todayStars": 1117,
-      "description": ".agents から配る実務 skill 束",
-      "detail": "Matt Pocock が .agents ディレクトリに Claude Code 用の実務 skill 束を置きました。要件ヒアリング / tdd / code-review / PR 作成など、受託案件で毎回書き直す工程を skill に畳み、複数案件で使い回せます。",
-      "narration": "Matt Pocockが .agentsから実務skill束を配ります。agent運用層もOSS配布の波に乗りました。"
+      "fullName": "hindsightai/hindsight",
+      "name": "hindsight",
+      "url": "https://github.com/hindsightai/hindsight",
+      "language": "Python",
+      "stars": 68310,
+      "todayStars": 1563,
+      "description": "エージェントに長期記憶を持たせる",
+      "detail": "エージェントが時間とともに学ぶためのメモリシステムです。覚える・思い出す・振り返るの3操作で、単純なRAGや知識グラフの短所を補います。25以上のLLMと60以上の統合に対応し、独自の小型モデルも備えます。",
+      "narration": "単純なRAGと違い、覚える・思い出す・振り返るでエージェントが時間とともに学習します。"
     },
     {
       "rank": 5,
-      "fullName": "bitcoin/bitcoin",
-      "name": "bitcoin",
-      "url": "https://github.com/bitcoin/bitcoin",
-      "language": "C++",
-      "stars": 91294,
-      "todayStars": 309,
-      "description": "fintech の C++ 参照実装",
-      "detail": "Bitcoin プロトコルの C++ 参照実装で、UTXO モデルと合意アルゴリズムの正本です。CVE 対応やコンセンサスルール更新を一次情報で追え、fintech 案件での監査提案や保全コンサルの技術裏付けに直接使えます。+309 で加速中。",
-      "narration": "Bitcoinは決済と保全の参照実装です。CVE対応と合意ルール更新を無料で押さえられます。"
+      "fullName": "ruvnet/ruflo",
+      "name": "ruflo",
+      "url": "https://github.com/ruvnet/ruflo",
+      "language": "TypeScript",
+      "stars": 83778,
+      "todayStars": 470,
+      "description": "100超の専門エージェントの束",
+      "detail": "Claude CodeやCodex向けのエージェント・メタハーネスです。100以上の専門エージェントと永続メモリ、学習ループを備え、複数のエージェントが群れで連携します。導入はnpx ruflo@latest initの1行です。",
+      "narration": "単体のエージェントと違い、100超の専門エージェントが自律的に連携して群れで動きます。"
     }
   ]
 }
