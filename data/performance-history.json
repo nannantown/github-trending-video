@@ -11572,7 +11572,7 @@
           "safeToRetry": false,
           "attemptId": "db224dbb-a247-4473-a774-2e5e92f4a6f0",
           "attempts": 1,
-          "updatedAt": "2026-12-09T23:06:22.434Z",
+          "updatedAt": "2026-12-09T23:06:24.866Z",
           "date": "2026-12-10",
           "videoId": "jZLwKj2d3KY",
           "videoUrl": "https://youtube.com/shorts/jZLwKj2d3KY",
@@ -11580,13 +11580,17 @@
           "title": "magnitude — 手元のPCで動く推論エンジンです｜GitHub Trending TOP5 12/10",
           "titleTemplate": "top1",
           "openingVariant": "top1",
-          "thumbnail": null
+          "thumbnail": {
+            "error": "The authenticated user doesn't have permissions to upload and set custom video thumbnails.",
+            "reasons": "forbidden"
+          }
         },
         "instagram": {
           "status": "not_started"
         }
       },
-      "ytOpening": "top1"
+      "ytOpening": "top1",
+      "ytThumbnail": "error:forbidden"
     }
   ],
   "optimizationLog": [
