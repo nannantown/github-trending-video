@@ -25,19 +25,20 @@
       }
     },
     "instagram": {
-      "status": "in_progress",
-      "phase": "publishing",
+      "status": "succeeded",
+      "phase": "published",
       "safeToRetry": false,
       "reason": null,
       "attemptId": "ef592843-4e41-40ca-a280-7fda8d4ad544",
       "attempts": 1,
-      "updatedAt": "2026-12-09T23:08:09.784Z",
+      "updatedAt": "2026-12-09T23:08:20.776Z",
       "containerId": "18102513551460294",
       "containerIds": [
         "18102513542460294",
         "18102513551460294"
-      ]
+      ],
+      "mediaId": "18113948210629885"
     }
   },
-  "updatedAt": "2026-12-09T23:08:09.784Z"
+  "updatedAt": "2026-12-09T23:08:20.776Z"
 }
