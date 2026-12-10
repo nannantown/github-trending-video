@@ -1,15 +1,15 @@
 {
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "discovery": {
-    "method": "comparison",
-    "description": "5本のOSSをそれぞれ類似ツールと比べ、選び方のガイドで料理",
+    "method": "business-angle",
+    "description": "5本のOSSを受託・スタートアップ視点で、削れる工数と固定費で料理",
     "sources": [
       "https://github.com/trending",
+      "https://github.com/langbot-app/LangBot",
       "https://github.com/magnitudedev/magnitude",
-      "https://github.com/BitterSecurity/Decepticon",
-      "https://github.com/unslothai/unsloth",
-      "https://github.com/hindsightai/hindsight",
-      "https://github.com/ruvnet/ruflo"
+      "https://github.com/mksglu/context-mode",
+      "https://github.com/forcedotcom/sf-skills",
+      "https://github.com/NousResearch/hermes-agent"
     ],
     "query": "",
     "freshness_hours": 1
@@ -17,63 +17,63 @@
   "projects": [
     {
       "rank": 1,
+      "fullName": "langbot-app/LangBot",
+      "name": "LangBot",
+      "url": "https://github.com/langbot-app/LangBot",
+      "language": "Python",
+      "stars": 21661,
+      "todayStars": 845,
+      "description": "チャットにAI担当を置く基盤です",
+      "detail": "SlackやDiscord、LINEなどにAI担当を置き、知識ベースで顧客の質問や社内の定型依頼に答える基盤です。ワークフローとプラグインで広げられ、自前で運用すれば問い合わせ対応の工数を削れます。",
+      "narration": "SlackやLINEにAI担当を置ける基盤です。問い合わせ対応の工数を、知識ベースでそのまま削れます。"
+    },
+    {
+      "rank": 2,
       "fullName": "magnitudedev/magnitude",
       "name": "magnitude",
       "url": "https://github.com/magnitudedev/magnitude",
       "language": "Rust",
-      "stars": 14690,
-      "todayStars": 1585,
-      "description": "手元のPCで動く推論エンジンです",
-      "detail": "モデルをGPUだけでなくRAMやSSDにも分散し、MoEの専門家をストリーミングして実行する推論エンジンです。カーネルを自動で最適化し、設定なしで動きます。GGUF対応でPiやCodexなどとワンクリックでつながります。",
-      "narration": "高額なGPUを買う方法と違い、手元のMacやPCで大きなオープンモデルを動かせます。"
-    },
-    {
-      "rank": 2,
-      "fullName": "BitterSecurity/Decepticon",
-      "name": "Decepticon",
-      "url": "https://github.com/BitterSecurity/Decepticon",
-      "language": "Python",
-      "stars": 9875,
-      "todayStars": 602,
-      "description": "自律で動くレッドチームエージェント",
-      "detail": "偵察から侵入、権限昇格、横展開まで現実の攻撃チェーンを自律で実行するレッドチーム用エージェントです。16の専門エージェントが段階別に動き、Kaliのサンドボックスと管理側を分離します。許可を得た環境での検証が前提です。",
-      "narration": "単発のスキャンと違い、偵察から横展開まで現実の攻撃チェーンを自律で検証できます。"
+      "stars": 16338,
+      "todayStars": 1750,
+      "description": "手元のPCで大きなモデルを動かします",
+      "detail": "モデルをGPUだけでなくRAMやSSDにも分散し、手元のMacやPCで大きなオープンモデルを実行する推論エンジンです。高額なGPU購入やクラウド推論の固定費を避けたい現場の選択肢になります。",
+      "narration": "高額なGPUを買わず、手元のPCで大きなモデルを動かせます。推論の固定費を下げたい現場に向きます。"
     },
     {
       "rank": 3,
-      "fullName": "unslothai/unsloth",
-      "name": "unsloth",
-      "url": "https://github.com/unslothai/unsloth",
-      "language": "Python",
-      "stars": 82836,
-      "todayStars": 344,
-      "description": "PCでLLMを動かし学ばせる道具",
-      "detail": "LLMや拡散モデルをローカルで実行・学習するデスクトップアプリとWeb UI、コード版の3形態です。微調整は2倍速でVRAMを70%減らすとされ、Claude CodeやMCPとも連携します。Qwen4やDeepSeek-V4.1など最新モデルに対応します。",
-      "narration": "クラウドで学ばせる方法と違い、自分のPCで微調整を2倍速で回せるとされる仕組みです。"
+      "fullName": "mksglu/context-mode",
+      "name": "context-mode",
+      "url": "https://github.com/mksglu/context-mode",
+      "language": "JavaScript",
+      "stars": 35824,
+      "todayStars": 438,
+      "description": "文脈の無駄を99%削る仕組みです",
+      "detail": "ファイル読みやコマンド実行を手元のサンドボックスで行い、全文はSQLiteに置いて必要な部分だけをエージェントへ渡します。Claude CodeやCodexなど11種に対応し、長い作業のトークン代を削れます。",
+      "narration": "ツール出力を文脈に入れず、99%小さく渡す仕組みです。長い開発作業のトークン代を直接削れます。"
     },
     {
       "rank": 4,
-      "fullName": "hindsightai/hindsight",
-      "name": "hindsight",
-      "url": "https://github.com/hindsightai/hindsight",
+      "fullName": "forcedotcom/sf-skills",
+      "name": "sf-skills",
+      "url": "https://github.com/forcedotcom/sf-skills",
       "language": "Python",
-      "stars": 68310,
-      "todayStars": 1563,
-      "description": "エージェントに長期記憶を持たせる",
-      "detail": "エージェントが時間とともに学ぶためのメモリシステムです。覚える・思い出す・振り返るの3操作で、単純なRAGや知識グラフの短所を補います。25以上のLLMと60以上の統合に対応し、独自の小型モデルも備えます。",
-      "narration": "単純なRAGと違い、覚える・思い出す・振り返るでエージェントが時間とともに学習します。"
+      "stars": 1326,
+      "todayStars": 4,
+      "description": "Salesforce開発の公式スキル集です",
+      "detail": "ApexやFlow、Lightning Web Componentsなど、Salesforce開発の作り方をまとめた公式スキルとプラグイン集です。受託案件でAIへの指示の前提をそろえ、見積もりと手戻りのばらつきを減らせます。",
+      "narration": "Salesforce案件の作り方を、公式スキルでAIに渡せます。見積の前提をそろえ、手戻りを減らせます。"
     },
     {
       "rank": 5,
-      "fullName": "ruvnet/ruflo",
-      "name": "ruflo",
-      "url": "https://github.com/ruvnet/ruflo",
-      "language": "TypeScript",
-      "stars": 83778,
-      "todayStars": 470,
-      "description": "100超の専門エージェントの束",
-      "detail": "Claude CodeやCodex向けのエージェント・メタハーネスです。100以上の専門エージェントと永続メモリ、学習ループを備え、複数のエージェントが群れで連携します。導入はnpx ruflo@latest initの1行です。",
-      "narration": "単体のエージェントと違い、100超の専門エージェントが自律的に連携して群れで動きます。"
+      "fullName": "NousResearch/hermes-agent",
+      "name": "hermes-agent",
+      "url": "https://github.com/NousResearch/hermes-agent",
+      "language": "Python",
+      "stars": 270181,
+      "todayStars": 376,
+      "description": "経験から学ぶ常駐エージェントです",
+      "detail": "経験からスキルを作って改善し、過去の会話を検索しながら定型業務を覚えていく常駐エージェントです。Telegramなどから指示でき、安いサーバーでも動くため、小さな自動化の受け皿になります。",
+      "narration": "経験からスキルを作り、定型業務を覚えていくエージェントです。安いサーバーで常駐させられます。"
     }
   ]
 }
