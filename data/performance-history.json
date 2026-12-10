@@ -11674,7 +11674,7 @@
           "safeToRetry": false,
           "attemptId": "51568473-88bd-4944-a5ee-745cea3d6b2f",
           "attempts": 1,
-          "updatedAt": "2026-12-10T23:06:25.366Z",
+          "updatedAt": "2026-12-10T23:06:26.888Z",
           "date": "2026-12-11",
           "videoId": "gRnsifpAZDY",
           "videoUrl": "https://youtube.com/shorts/gRnsifpAZDY",
@@ -11682,13 +11682,17 @@
           "title": "LangBot — チャットにAI担当を置く基盤です｜GitHub Trending TOP5 12/11",
           "titleTemplate": "top1",
           "openingVariant": "top1",
-          "thumbnail": null
+          "thumbnail": {
+            "error": "The authenticated user doesn't have permissions to upload and set custom video thumbnails.",
+            "reasons": "forbidden"
+          }
         },
         "instagram": {
           "status": "not_started"
         }
       },
-      "ytOpening": "top1"
+      "ytOpening": "top1",
+      "ytThumbnail": "error:forbidden"
     }
   ],
   "optimizationLog": [
