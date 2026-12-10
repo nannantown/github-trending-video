@@ -11616,8 +11616,8 @@
     },
     {
       "date": "2026-12-11",
-      "videoId": null,
-      "videoUrl": null,
+      "videoId": "gRnsifpAZDY",
+      "videoUrl": "https://youtube.com/shorts/gRnsifpAZDY",
       "title": "LangBot — チャットにAI担当を置く基盤です｜GitHub Trending TOP5 12/11",
       "titleTemplate": "top1",
       "hashtags": [
@@ -11669,17 +11669,26 @@
       "instagramThumbOffsetMs": 14966,
       "posting": {
         "youtube": {
-          "status": "in_progress",
-          "phase": "uploading",
+          "status": "succeeded",
+          "phase": "published",
           "safeToRetry": false,
           "attemptId": "51568473-88bd-4944-a5ee-745cea3d6b2f",
           "attempts": 1,
-          "updatedAt": "2026-12-10T23:06:19.941Z"
+          "updatedAt": "2026-12-10T23:06:25.366Z",
+          "date": "2026-12-11",
+          "videoId": "gRnsifpAZDY",
+          "videoUrl": "https://youtube.com/shorts/gRnsifpAZDY",
+          "uploadedAt": "2026-12-10T23:06:25.366Z",
+          "title": "LangBot — チャットにAI担当を置く基盤です｜GitHub Trending TOP5 12/11",
+          "titleTemplate": "top1",
+          "openingVariant": "top1",
+          "thumbnail": null
         },
         "instagram": {
           "status": "not_started"
         }
-      }
+      },
+      "ytOpening": "top1"
     }
   ],
   "optimizationLog": [
