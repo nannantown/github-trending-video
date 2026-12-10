@@ -11,7 +11,7 @@
       "safeToRetry": false,
       "attemptId": "51568473-88bd-4944-a5ee-745cea3d6b2f",
       "attempts": 1,
-      "updatedAt": "2026-12-10T23:06:26.888Z",
+      "updatedAt": "2026-12-10T23:06:28.260Z",
       "date": "2026-12-11",
       "videoId": "gRnsifpAZDY",
       "videoUrl": "https://youtube.com/shorts/gRnsifpAZDY",
@@ -28,5 +28,5 @@
       "status": "not_started"
     }
   },
-  "updatedAt": "2026-12-10T23:06:26.888Z"
+  "updatedAt": "2026-12-10T23:06:28.260Z"
 }
