@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10",
+  "updatedAt": "2026-12-11",
   "basedOnVideos": 14,
   "summary": {
     "avgViewsByDay": {
@@ -132,11 +132,11 @@
     ]
   },
   "todayRecommendations": {
-    "date": "2026-12-10",
-    "dayOfWeek": "Thu",
+    "date": "2026-12-11",
+    "dayOfWeek": "Fri",
     "recommendedTemplate": "standard",
-    "method": "comparison",
-    "methodReason": "直近14日 Meta-PDCA (11-26..12-09、IG有効 n=11) で TOP 3 は trend-pattern 1041 n=4 / comparison 911 n=1 / use-case 892 n=1。直近2日 (12-06 business-angle / 12-07 trend-pattern) 連投NGで trend-pattern と business-angle を除外、TOP 3 の eligible は comparison と use-case。comparison は 12-04 (911、saved=7) の直近実績があり、6日 cooldown で連投制約クリア。本日 TOP5 は 12-09 分から 80% 刷新 (magnitude / Decepticon / unsloth / hindsight が新顔、ruflo のみ継続) で、類似ツールとの対比が選び方のガイドになる分散期 4 日目の環境。YT 配信死亡モード継続のため IG 指標のみで選定。",
+    "method": "business-angle",
+    "methodReason": "直近14日 Meta-PDCA (11-27..12-10、IG有効 n=10) で TOP 3 は trend-pattern 1052 n=4 / comparison 927 n=1 / use-case 893 n=1。直近2回 (12-07 trend-pattern / 12-10 comparison) 連投NG。週 12-07..12-13 の柱②/③が未投入のため、本日は柱② business-angle で週1回枠を確保する。本日 TOP5 は前日から magnitude のみ継続で80%刷新、5本すべて工数・固定費換算に乗る。YT 配信死亡モード継続のため IG 指標のみで選定。",
     "suggestedExtraHashtags": [
       "OSS",
       "AI",
@@ -147,20 +147,15 @@
       "スタートアップ",
       "GitHub",
       "Trending",
-      "比較",
-      "選び方",
+      "工数削減",
+      "LangBot",
       "magnitude",
-      "Rust",
-      "Decepticon",
-      "レッドチーム",
-      "unsloth",
-      "hindsight",
-      "エージェントメモリ",
-      "ruflo",
-      "ClaudeCode",
-      "Codex",
+      "context-mode",
+      "Salesforce",
+      "hermes-agent",
       "Python",
-      "TypeScript"
+      "Rust",
+      "JavaScript"
     ]
   }
 }
