@@ -3,6 +3,7 @@ import {
   AbsoluteFill,
   Audio,
   Series,
+  Sequence,
   staticFile,
   useCurrentFrame,
 } from "remotion";
@@ -11,7 +12,7 @@ import { OpeningTop1 } from "../components/OpeningTop1";
 import { ProjectCard } from "../components/ProjectCard";
 import { Ending } from "../components/Ending";
 import { EndCard } from "../components/EndCard";
-import { MuseIntro, MuseInvite } from "../components/MuseInvite";
+import { MuseInvite } from "../components/MuseInvite";
 import { Subtitle, SubtitleData } from "../components/Subtitle";
 import {
   Project,
@@ -23,7 +24,7 @@ import {
 
 /**
  * "brand" = the shared opening (Instagram, and the default for every render).
- * "top1"  = YouTube-only regular opening with the day's TOP1 repo after the Muse scene
+ * "top1"  = YouTube-only regular opening with the day's TOP1 repo
  *           (2026-09-14 distribution experiment B).
  */
 export type OpeningVariant = "brand" | "top1";
@@ -52,18 +53,6 @@ export const TrendingVideo: React.FC<Props> = ({
       <Audio src={staticFile("audio/bgm.wav")} volume={0.12} />
 
       <Series>
-        {frames.museIntro > 0 && (
-          <Series.Sequence durationInFrames={frames.museIntro}>
-            <MuseIntro />
-            <Audio src={staticFile("audio/muse-intro.mp3")} volume={1} />
-          </Series.Sequence>
-        )}
-        {frames.museInvite > 0 && (
-          <Series.Sequence durationInFrames={frames.museInvite}>
-            <MuseInvite />
-            <Audio src={staticFile("audio/muse-invite.mp3")} volume={1} />
-          </Series.Sequence>
-        )}
         <Series.Sequence durationInFrames={frames.opening}>
           {openingVariant === "top1" && projects[0] ? (
             <OpeningTop1 topProject={projects[0]} />
@@ -73,6 +62,20 @@ export const TrendingVideo: React.FC<Props> = ({
           <SubtitleWrapper data={sub("opening")} />
           <Audio src={staticFile("audio/opening.mp3")} volume={1} />
         </Series.Sequence>
+
+        {frames.museIntro + frames.museInvite > 0 && (
+          <Series.Sequence durationInFrames={frames.museIntro + frames.museInvite}>
+            <MuseInvite />
+            {frames.museIntro > 0 && (
+              <Audio src={staticFile("audio/muse-intro.mp3")} volume={1} />
+            )}
+            {frames.museInvite > 0 && (
+              <Sequence from={frames.museIntro} durationInFrames={frames.museInvite}>
+                <Audio src={staticFile("audio/muse-invite.mp3")} volume={1} />
+              </Sequence>
+            )}
+          </Series.Sequence>
+        )}
 
         {projects.slice(0, 5).map((project, i) => (
           <Series.Sequence

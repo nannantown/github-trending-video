@@ -151,7 +151,7 @@ export function calculateFrameDurations(d: AudioDurations) {
     clipFrames("project-5", d["project-5"]),
   ];
   const ending = clipFrames("ending", d.ending);
-  const main = museIntro + museInvite + opening + projects.reduce((a, b) => a + b, 0) + ending;
+  const main = opening + museIntro + museInvite + projects.reduce((a, b) => a + b, 0) + ending;
   const endcard = endcardFrames(main);
   return { museIntro, museInvite, opening, projects, ending, endcard, total: main + endcard };
 }
