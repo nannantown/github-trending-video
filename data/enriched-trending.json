@@ -1,15 +1,15 @@
 {
-  "date": "2026-12-11",
+  "date": "2026-12-12",
   "discovery": {
-    "method": "business-angle",
-    "description": "5本のOSSを受託・スタートアップ視点で、削れる工数と固定費で料理",
+    "method": "trend-pattern",
+    "description": "5本を「エージェント本体より、スキルとハーネスへ主役が移る」マクロの流れで読む",
     "sources": [
       "https://github.com/trending",
-      "https://github.com/langbot-app/LangBot",
-      "https://github.com/magnitudedev/magnitude",
       "https://github.com/mksglu/context-mode",
-      "https://github.com/forcedotcom/sf-skills",
-      "https://github.com/NousResearch/hermes-agent"
+      "https://github.com/cloudflare/security-audit-skill",
+      "https://github.com/langbot-app/LangBot",
+      "https://github.com/koala73/worldmonitor",
+      "https://github.com/KKKKhazix/khazix-skills"
     ],
     "query": "",
     "freshness_hours": 1
@@ -17,63 +17,63 @@
   "projects": [
     {
       "rank": 1,
-      "fullName": "langbot-app/LangBot",
-      "name": "LangBot",
-      "url": "https://github.com/langbot-app/LangBot",
-      "language": "Python",
-      "stars": 21661,
-      "todayStars": 845,
-      "description": "チャットにAI担当を置く基盤です",
-      "detail": "SlackやDiscord、LINEなどにAI担当を置き、知識ベースで顧客の質問や社内の定型依頼に答える基盤です。ワークフローとプラグインで広げられ、自前で運用すれば問い合わせ対応の工数を削れます。",
-      "narration": "SlackやLINEにAI担当を置ける基盤です。問い合わせ対応の工数を、知識ベースでそのまま削れます。"
-    },
-    {
-      "rank": 2,
-      "fullName": "magnitudedev/magnitude",
-      "name": "magnitude",
-      "url": "https://github.com/magnitudedev/magnitude",
-      "language": "Rust",
-      "stars": 16338,
-      "todayStars": 1750,
-      "description": "手元のPCで大きなモデルを動かします",
-      "detail": "モデルをGPUだけでなくRAMやSSDにも分散し、手元のMacやPCで大きなオープンモデルを実行する推論エンジンです。高額なGPU購入やクラウド推論の固定費を避けたい現場の選択肢になります。",
-      "narration": "高額なGPUを買わず、手元のPCで大きなモデルを動かせます。推論の固定費を下げたい現場に向きます。"
-    },
-    {
-      "rank": 3,
       "fullName": "mksglu/context-mode",
       "name": "context-mode",
       "url": "https://github.com/mksglu/context-mode",
       "language": "JavaScript",
-      "stars": 35824,
-      "todayStars": 438,
+      "stars": 36703,
+      "todayStars": 469,
       "description": "文脈の無駄を99%削る仕組みです",
-      "detail": "ファイル読みやコマンド実行を手元のサンドボックスで行い、全文はSQLiteに置いて必要な部分だけをエージェントへ渡します。Claude CodeやCodexなど11種に対応し、長い作業のトークン代を削れます。",
-      "narration": "ツール出力を文脈に入れず、99%小さく渡す仕組みです。長い開発作業のトークン代を直接削れます。"
+      "detail": "ツール出力を手元のサンドボックスとSQLiteに置き、必要な部分だけを11種のエージェントへ渡します。モデル単体より、文脈の渡し方を整えるハーネス側の工夫が主役になってきた証拠です。無料で手元だけで動き、送信もされません。",
+      "narration": "ツール出力を文脈に入れず、99%小さく渡す仕組みです。エージェントの賢さは、文脈の渡し方で決まります。"
+    },
+    {
+      "rank": 2,
+      "fullName": "cloudflare/security-audit-skill",
+      "name": "security-audit-skill",
+      "url": "https://github.com/cloudflare/security-audit-skill",
+      "language": "JavaScript",
+      "stars": 85105,
+      "todayStars": 453,
+      "description": "Cloudflare公式の監査スキルです",
+      "detail": "コード全体の監査からCIでの差分確認まで、別エージェントが独立に検証した指摘を機械可読な形で出します。大企業も自社の監査手順をスキルとして配る時代に入っています。脆弱性発見の仕組みの出発点になった実績もあります。",
+      "narration": "Cloudflareが自社の監査手順を、スキルとして公開しました。指摘は別エージェントが独立に検証します。"
+    },
+    {
+      "rank": 3,
+      "fullName": "langbot-app/LangBot",
+      "name": "LangBot",
+      "url": "https://github.com/langbot-app/LangBot",
+      "language": "Python",
+      "stars": 22979,
+      "todayStars": 1555,
+      "description": "チャットで働くAI担当の基盤です",
+      "detail": "SlackやDiscord、LINEなどにAI担当を置き、知識ベースとワークフローで定型依頼に答えます。エージェントの置き場所が、開発画面から普段のチャットへ広がっています。本日だけで1,555スターを集め、勢いも際立ちます。",
+      "narration": "SlackやLINEで働くAI担当を置ける基盤です。エージェントの置き場所が、普段のチャットへ広がります。"
     },
     {
       "rank": 4,
-      "fullName": "forcedotcom/sf-skills",
-      "name": "sf-skills",
-      "url": "https://github.com/forcedotcom/sf-skills",
-      "language": "Python",
-      "stars": 1326,
-      "todayStars": 4,
-      "description": "Salesforce開発の公式スキル集です",
-      "detail": "ApexやFlow、Lightning Web Componentsなど、Salesforce開発の作り方をまとめた公式スキルとプラグイン集です。受託案件でAIへの指示の前提をそろえ、見積もりと手戻りのばらつきを減らせます。",
-      "narration": "Salesforce案件の作り方を、公式スキルでAIに渡せます。見積の前提をそろえ、手戻りを減らせます。"
+      "fullName": "koala73/worldmonitor",
+      "name": "worldmonitor",
+      "url": "https://github.com/koala73/worldmonitor",
+      "language": "TypeScript",
+      "stars": 92896,
+      "todayStars": 673,
+      "description": "世界情勢のリアルタイム監視盤です",
+      "detail": "地政学や紛争、市場の動きを地図とパネルに集め、REST APIとMCPサーバーでも公開します。データ基盤そのものが、エージェントから読める形で配られる流れが見えます。国ごとの不安定さの指数まで、数字で追えます。",
+      "narration": "世界情勢を地図で追える、リアルタイムの監視盤です。MCPでエージェントからも読める形になっています。"
     },
     {
       "rank": 5,
-      "fullName": "NousResearch/hermes-agent",
-      "name": "hermes-agent",
-      "url": "https://github.com/NousResearch/hermes-agent",
+      "fullName": "KKKKhazix/khazix-skills",
+      "name": "khazix-skills",
+      "url": "https://github.com/KKKKhazix/khazix-skills",
       "language": "Python",
-      "stars": 270181,
-      "todayStars": 376,
-      "description": "経験から学ぶ常駐エージェントです",
-      "detail": "経験からスキルを作って改善し、過去の会話を検索しながら定型業務を覚えていく常駐エージェントです。Telegramなどから指示でき、安いサーバーでも動くため、小さな自動化の受け皿になります。",
-      "narration": "経験からスキルを作り、定型業務を覚えていくエージェントです。安いサーバーで常駐させられます。"
+      "stars": 23441,
+      "todayStars": 175,
+      "description": "日常使いのスキル7点セットです",
+      "detail": "多モデル協作や目標定義、記憶の整頓など、作者が毎日使う7つのスキルを40以上のエージェント向けに公開します。個人の仕事術が、そのまま配れる資産になっています。多モデル協作では、別のモデルに独立に検討させます。",
+      "narration": "毎日使う仕事術を、7つのスキルにまとめた公開集です。個人のやり方自体が、配れる資産になっています。"
     }
   ]
 }
