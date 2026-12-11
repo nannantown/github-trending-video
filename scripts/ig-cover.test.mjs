@@ -57,12 +57,12 @@ test("the two affected days now select the completed TOP1 card, never Muse or th
     { "muse-invite": 3.93, opening: 4.16, "project-1": 7.4, "project-2": 6.85, "project-3": 6.04, "project-4": 5.39, "project-5": 5.81, ending: 5.7 },
   ]) {
     const frames = calculateFrameDurations(audioDurations);
-    const firstCardStart = frames.museInvite + frames.opening;
+    const firstCardStart = frames.opening + frames.museIntro + frames.museInvite;
     const frame = coverStillFrame({ env: {}, audioDurations });
     assert.equal(frame - firstCardStart, 120, "ProjectCard's detail and star reveals are complete");
     assert.ok(frame < firstCardStart + frames.projects[0], "the cue remains inside TOP1, before TOP2");
     assert.equal(Number(instagramThumbOffset(videoCoverEnv({ env: {}, audioDurations }))), Math.floor(frame * 1000 / 30));
-    assert.ok(frames.museInvite + 60 < firstCardStart, "the previous cue was still in the dated brand opening");
+    assert.ok(frame > frames.opening + frames.museIntro + frames.museInvite, "the cue is after the opening and Muse card");
   }
 });
 

@@ -1,5 +1,5 @@
 /** Frame arithmetic shared by narration validation and the Remotion composition.
- * Keep the measured Muse explanation, code scene and full final card inside 59 seconds.
+ * Keep the measured Muse clips, consolidated card and full final card inside 59 seconds.
  */
 export const FPS = 30;
 export const ENDCARD_FRAMES = 90;
@@ -28,7 +28,7 @@ export const coverFrameForDurations = (durations = {}) => {
   if (clipFrames("project-1", durations["project-1"]) <= TOP1_COVER_LOCAL_FRAME) {
     throw new Error("TOP1 card is too short for its completed cover frame; refusing an unfinished or different scene");
   }
-  return museExplanationFrames(durations) + museIntroFrames(durations) + clipFrames("opening", durations.opening) + TOP1_COVER_LOCAL_FRAME;
+  return clipFrames("opening", durations.opening) + museExplanationFrames(durations) + museIntroFrames(durations) + TOP1_COVER_LOCAL_FRAME;
 };
 // Floor milliseconds so ffmpeg's accurate seek cannot round beyond the chosen frame,
 // including when the completed cover is TOP1's last frame.

@@ -11,7 +11,7 @@ import { clipFrames, mainNarrationFrames, coverFrameForDurations, coverOffsetFor
 
 const here = dirname(fileURLToPath(import.meta.url));
 
-test("the daily data CLI supplies a distinct first scene and preserves the original opening and all five projects", (t) => {
+test("the daily data CLI supplies both Muse clips and preserves the original opening and all five projects", (t) => {
   const root = mkdtempSync(join(tmpdir(), "muse-opening-data-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   for (const dir of ["scripts", "data", "output"]) mkdirSync(join(root, dir));
@@ -42,7 +42,7 @@ test("Studio and old data migration use the same copy without embedded last-card
   assert.equal(defaultDurations["muse-intro"], measured.introDurationSeconds);
 });
 
-test("the measured explanation moves the new cover once, while code-first archives keep their old timeline", () => {
+test("the measured explanation moves the TOP1 cover once, including for code-first archives", () => {
   const old = { "muse-invite": 3.93, opening: 4.7, "project-1": 6, "project-2": 3, "project-3": 3, "project-4": 3, "project-5": 3, ending: 2 };
   const current = { ...old, "muse-intro": 2.8 };
   const oldFrames = calculateFrameDurations(old), currentFrames = calculateFrameDurations(current);
@@ -51,11 +51,12 @@ test("the measured explanation moves the new cover once, while code-first archiv
   assert.equal(currentFrames.total - oldFrames.total, currentFrames.museIntro);
   assert.equal(mainNarrationFrames(current) - mainNarrationFrames(old), currentFrames.museIntro);
   assert.equal(coverFrameForDurations(current) - coverFrameForDurations(old), currentFrames.museIntro);
+  assert.equal(coverFrameForDurations(current), currentFrames.opening + currentFrames.museIntro + currentFrames.museInvite + TOP1_COVER_LOCAL_FRAME);
   assert.equal(coverOffsetForDurations(old), 13633);
   assert.throws(() => coverFrameForDurations({ ...current, "muse-intro": NaN }), /positive measured muse-intro/);
 });
 
-test("the first scene is at least three seconds, follows the measured audio, and moves the topic cover", () => {
+test("the invite clip is at least three seconds, follows measured audio, and moves the topic cover", () => {
   const durations = { "muse-invite": 3.93, opening: 2, "project-1": 5, "project-2": 3, "project-3": 3, "project-4": 3, "project-5": 3, ending: 2 };
   const frames = calculateFrameDurations(durations);
   assert.equal(clipFrames("muse-invite", 0.4), 90);
