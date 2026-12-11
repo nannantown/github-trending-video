@@ -11719,8 +11719,8 @@
     },
     {
       "date": "2026-12-12",
-      "videoId": null,
-      "videoUrl": null,
+      "videoId": "lSU9u4ktTL0",
+      "videoUrl": "https://youtube.com/shorts/lSU9u4ktTL0",
       "title": "context-mode — 文脈の無駄を99%削る仕組みです｜GitHub Trending TOP5 12/12",
       "titleTemplate": "top1",
       "hashtags": [
@@ -11774,17 +11774,26 @@
       "instagramThumbOffsetMs": 15066,
       "posting": {
         "youtube": {
-          "status": "in_progress",
-          "phase": "uploading",
+          "status": "succeeded",
+          "phase": "published",
           "safeToRetry": false,
           "attemptId": "e8b1dd0e-04a9-4483-9890-e446aa19b97f",
           "attempts": 1,
-          "updatedAt": "2026-12-11T23:04:55.571Z"
+          "updatedAt": "2026-12-11T23:04:59.707Z",
+          "date": "2026-12-12",
+          "videoId": "lSU9u4ktTL0",
+          "videoUrl": "https://youtube.com/shorts/lSU9u4ktTL0",
+          "uploadedAt": "2026-12-11T23:04:59.707Z",
+          "title": "context-mode — 文脈の無駄を99%削る仕組みです｜GitHub Trending TOP5 12/12",
+          "titleTemplate": "top1",
+          "openingVariant": "top1",
+          "thumbnail": null
         },
         "instagram": {
           "status": "not_started"
         }
-      }
+      },
+      "ytOpening": "top1"
     }
   ],
   "optimizationLog": [
