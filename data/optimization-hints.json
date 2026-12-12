@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12",
+  "updatedAt": "2026-12-13",
   "basedOnVideos": 12,
   "summary": {
     "avgViewsByDay": {
@@ -132,11 +132,11 @@
     ]
   },
   "todayRecommendations": {
-    "date": "2026-12-12",
-    "dayOfWeek": "Sat",
+    "date": "2026-12-13",
+    "dayOfWeek": "Sun",
     "recommendedTemplate": "standard",
-    "method": "trend-pattern",
-    "methodReason": "直近14日 Meta-PDCA (11-28..12-11、IG有効 n=10) で trend-pattern が IG平均1,061 n=4 で首位。直近2回 (12-10 comparison / 12-11 business-angle) と重ならず、週の柱②は12-11に投入済みのため Exploit で trend-pattern を選定。本日TOP5はスキル・ハーネス・MCPへ主役が移る流れで一貫して読める。YT配信死亡モード継続のため IG指標のみで選定。",
+    "method": "comparison",
+    "methodReason": "直近14日 Meta-PDCA (11-29..12-12、IG有効 n=10) で trend-pattern が IG平均1,066 n=4 で首位、comparison 695 n=2 が2位。直近2回 (12-11 business-angle / 12-12 trend-pattern) と重ならず、週の柱②は12-11に投入済みのため Exploit で comparison を選定。本日TOP5は継続2本+新規3本で全本「既存のやり方との違い」が立つ。YT配信死亡モード継続のため IG指標のみで選定。",
     "suggestedExtraHashtags": [
       "OSS",
       "AI",
@@ -145,16 +145,17 @@
       "技術選定",
       "GitHub",
       "Trending",
-      "エージェント",
-      "スキル",
       "context-mode",
-      "Cloudflare",
+      "gpui",
+      "Zed",
       "LangBot",
-      "worldmonitor",
-      "khazix-skills",
+      "ARTEX",
+      "PathOfBuilding",
       "JavaScript",
+      "Rust",
       "Python",
-      "TypeScript"
+      "Go",
+      "Lua"
     ]
   }
 }
