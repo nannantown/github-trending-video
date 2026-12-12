@@ -11881,7 +11881,7 @@
           "safeToRetry": false,
           "attemptId": "769fa3fe-3ea8-4670-91d1-b5fa7cb0e72a",
           "attempts": 1,
-          "updatedAt": "2026-12-12T23:05:54.476Z",
+          "updatedAt": "2026-12-12T23:05:56.261Z",
           "date": "2026-12-13",
           "videoId": "qi5xrLAWm_A",
           "videoUrl": "https://youtube.com/shorts/qi5xrLAWm_A",
@@ -11889,13 +11889,17 @@
           "title": "context-mode — 出力丸投げと違う文脈の渡し方です｜GitHub Trending TOP5 12/13",
           "titleTemplate": "top1",
           "openingVariant": "top1",
-          "thumbnail": null
+          "thumbnail": {
+            "error": "The authenticated user doesn't have permissions to upload and set custom video thumbnails.",
+            "reasons": "forbidden"
+          }
         },
         "instagram": {
           "status": "not_started"
         }
       },
-      "ytOpening": "top1"
+      "ytOpening": "top1",
+      "ytThumbnail": "error:forbidden"
     }
   ],
   "optimizationLog": [
