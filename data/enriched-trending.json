@@ -1,15 +1,15 @@
 {
-  "date": "2026-12-12",
+  "date": "2026-12-13",
   "discovery": {
-    "method": "trend-pattern",
-    "description": "5本を「エージェント本体より、スキルとハーネスへ主役が移る」マクロの流れで読む",
+    "method": "comparison",
+    "description": "5本を既存のやり方と比べ、どこが違うかで選ぶ材料にする",
     "sources": [
       "https://github.com/trending",
       "https://github.com/mksglu/context-mode",
-      "https://github.com/cloudflare/security-audit-skill",
+      "https://github.com/zed-industries/gpui",
       "https://github.com/langbot-app/LangBot",
-      "https://github.com/koala73/worldmonitor",
-      "https://github.com/KKKKhazix/khazix-skills"
+      "https://github.com/BaaRai/ARTEX",
+      "https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2"
     ],
     "query": "",
     "freshness_hours": 1
@@ -21,23 +21,23 @@
       "name": "context-mode",
       "url": "https://github.com/mksglu/context-mode",
       "language": "JavaScript",
-      "stars": 36703,
-      "todayStars": 469,
-      "description": "文脈の無駄を99%削る仕組みです",
-      "detail": "ツール出力を手元のサンドボックスとSQLiteに置き、必要な部分だけを11種のエージェントへ渡します。モデル単体より、文脈の渡し方を整えるハーネス側の工夫が主役になってきた証拠です。無料で手元だけで動き、送信もされません。",
-      "narration": "ツール出力を文脈に入れず、99%小さく渡す仕組みです。エージェントの賢さは、文脈の渡し方で決まります。"
+      "stars": 37845,
+      "todayStars": 1273,
+      "description": "出力丸投げと違う文脈の渡し方です",
+      "detail": "ツール出力をそのまま文脈へ入れる代わりに、手元のサンドボックスとSQLiteに置き、検索で必要な部分だけを渡します。要約に置き換えるのではなく、元の記録へ戻れるのが違いです。Claude CodeやCodexなど11種のエージェントで使え、送信もされません。",
+      "narration": "ツール出力を丸ごと渡す代わりに、検索で要る部分だけ渡します。要約に置き換えず、元の記録へ戻れるのが違いです。"
     },
     {
       "rank": 2,
-      "fullName": "cloudflare/security-audit-skill",
-      "name": "security-audit-skill",
-      "url": "https://github.com/cloudflare/security-audit-skill",
-      "language": "JavaScript",
-      "stars": 85105,
-      "todayStars": 453,
-      "description": "Cloudflare公式の監査スキルです",
-      "detail": "コード全体の監査からCIでの差分確認まで、別エージェントが独立に検証した指摘を機械可読な形で出します。大企業も自社の監査手順をスキルとして配る時代に入っています。脆弱性発見の仕組みの出発点になった実績もあります。",
-      "narration": "Cloudflareが自社の監査手順を、スキルとして公開しました。指摘は別エージェントが独立に検証します。"
+      "fullName": "zed-industries/gpui",
+      "name": "gpui",
+      "url": "https://github.com/zed-industries/gpui",
+      "language": "Rust",
+      "stars": 5954,
+      "todayStars": 648,
+      "description": "WebViewなしで描くRustのUIです",
+      "detail": "ElectronのようにWeb画面を包むのではなく、MetalやDirectXなど各OSの描画へ直接120fpsで描きます。Reactに似た宣言的な書き方でも仮想DOMは使いません。Zedで実働する一方、まだ1.0前でAPIの破壊的変更があり得ます。",
+      "narration": "Web画面を包むのではなく、各OSの描画へ直接描くRustのUIです。Zedで実働しますが、まだ1.0前な点は注意です。"
     },
     {
       "rank": 3,
@@ -45,35 +45,35 @@
       "name": "LangBot",
       "url": "https://github.com/langbot-app/LangBot",
       "language": "Python",
-      "stars": 22979,
-      "todayStars": 1555,
-      "description": "チャットで働くAI担当の基盤です",
-      "detail": "SlackやDiscord、LINEなどにAI担当を置き、知識ベースとワークフローで定型依頼に答えます。エージェントの置き場所が、開発画面から普段のチャットへ広がっています。本日だけで1,555スターを集め、勢いも際立ちます。",
-      "narration": "SlackやLINEで働くAI担当を置ける基盤です。エージェントの置き場所が、普段のチャットへ広がります。"
+      "stars": 23869,
+      "todayStars": 926,
+      "description": "単体ボットと違う会話の受け皿です",
+      "detail": "1つのチャット向けボットを作るのではなく、SlackやDiscord、LINEなどへ同じAI担当を置き、知識ベースとワークフローで答えさせます。Difyやn8n、各種モデルともつながるため、入口と頭脳を分けて選べます。",
+      "narration": "1つのチャット専用ではなく、SlackやLINEへ同じAI担当を置けます。入口と頭脳を分けて選べるのが強みです。"
     },
     {
       "rank": 4,
-      "fullName": "koala73/worldmonitor",
-      "name": "worldmonitor",
-      "url": "https://github.com/koala73/worldmonitor",
-      "language": "TypeScript",
-      "stars": 92896,
-      "todayStars": 673,
-      "description": "世界情勢のリアルタイム監視盤です",
-      "detail": "地政学や紛争、市場の動きを地図とパネルに集め、REST APIとMCPサーバーでも公開します。データ基盤そのものが、エージェントから読める形で配られる流れが見えます。国ごとの不安定さの指数まで、数字で追えます。",
-      "narration": "世界情勢を地図で追える、リアルタイムの監視盤です。MCPでエージェントからも読める形になっています。"
+      "fullName": "BaaRai/ARTEX",
+      "name": "ARTEX",
+      "url": "https://github.com/BaaRai/ARTEX",
+      "language": "Go",
+      "stars": 39104,
+      "todayStars": 1068,
+      "description": "スキャナの皮と違う自律ペンテストです",
+      "detail": "スキャナにチャットを付けた形ではなく、計画役が目標を分け、作業役が実ツールで調べ、指摘を実際の通信記録と結びます。範囲や承認、予算の歯止めも内蔵し、手元でモデルを選んで動かせます。",
+      "narration": "スキャナに会話を付けた形ではなく、計画と実行を分けた自律ペンテストです。指摘を実際の通信記録と結びます。"
     },
     {
       "rank": 5,
-      "fullName": "KKKKhazix/khazix-skills",
-      "name": "khazix-skills",
-      "url": "https://github.com/KKKKhazix/khazix-skills",
-      "language": "Python",
-      "stars": 23441,
-      "todayStars": 175,
-      "description": "日常使いのスキル7点セットです",
-      "detail": "多モデル協作や目標定義、記憶の整頓など、作者が毎日使う7つのスキルを40以上のエージェント向けに公開します。個人の仕事術が、そのまま配れる資産になっています。多モデル協作では、別のモデルに独立に検討させます。",
-      "narration": "毎日使う仕事術を、7つのスキルにまとめた公開集です。個人のやり方自体が、配れる資産になっています。"
+      "fullName": "PathOfBuildingCommunity/PathOfBuilding-PoE2",
+      "name": "PathOfBuilding-PoE2",
+      "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2",
+      "language": "Lua",
+      "stars": 2186,
+      "todayStars": 108,
+      "description": "ゲーム内試行と違うビルド計算盤です",
+      "detail": "Path of Exile 2のビルドを、ゲーム内で試す前に手元で組み立て、火力や防御、予約量まで計算します。スキルツリーと装備、ジェムの変更が同じ計算へ即反映され、既存キャラの取り込みや共有もできます。",
+      "narration": "ゲーム内で試す前に、ビルドの火力と防御を手元で計算できます。装備やツリーの変更が、その場で数字に出ます。"
     }
   ]
 }
