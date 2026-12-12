@@ -6,16 +6,24 @@
   "metadataSha256": "c4ac1909cf2757215b31b8009bcb5bdb626a8914ee61a8fc2050883dd5d70456",
   "platforms": {
     "youtube": {
-      "status": "in_progress",
-      "phase": "uploading",
+      "status": "succeeded",
+      "phase": "published",
       "safeToRetry": false,
       "attemptId": "769fa3fe-3ea8-4670-91d1-b5fa7cb0e72a",
       "attempts": 1,
-      "updatedAt": "2026-12-12T23:05:49.788Z"
+      "updatedAt": "2026-12-12T23:05:54.476Z",
+      "date": "2026-12-13",
+      "videoId": "qi5xrLAWm_A",
+      "videoUrl": "https://youtube.com/shorts/qi5xrLAWm_A",
+      "uploadedAt": "2026-12-12T23:05:54.475Z",
+      "title": "context-mode — 出力丸投げと違う文脈の渡し方です｜GitHub Trending TOP5 12/13",
+      "titleTemplate": "top1",
+      "openingVariant": "top1",
+      "thumbnail": null
     },
     "instagram": {
       "status": "not_started"
     }
   },
-  "updatedAt": "2026-12-12T23:05:51.718Z"
+  "updatedAt": "2026-12-12T23:05:54.476Z"
 }
