@@ -25,8 +25,14 @@
       }
     },
     "instagram": {
-      "status": "not_started"
+      "status": "in_progress",
+      "phase": "preparing",
+      "safeToRetry": false,
+      "reason": null,
+      "attemptId": "9dc76656-67e9-4354-8094-5d30e28df3d8",
+      "attempts": 1,
+      "updatedAt": "2026-12-13T23:06:05.230Z"
     }
   },
-  "updatedAt": "2026-12-13T23:06:04.054Z"
+  "updatedAt": "2026-12-13T23:06:05.230Z"
 }
