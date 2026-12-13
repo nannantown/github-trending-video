@@ -11,7 +11,7 @@
       "safeToRetry": false,
       "attemptId": "6f32eb75-6d2b-4fac-858f-ef203b67787f",
       "attempts": 1,
-      "updatedAt": "2026-12-13T23:06:01.232Z",
+      "updatedAt": "2026-12-13T23:06:02.767Z",
       "date": "2026-12-14",
       "videoId": "Jk-k1dioT6I",
       "videoUrl": "https://youtube.com/shorts/Jk-k1dioT6I",
@@ -19,11 +19,14 @@
       "title": "context-mode — 文脈を削ってAPI代を下げる道具です｜GitHub Trending TOP5 12/14",
       "titleTemplate": "top1",
       "openingVariant": "top1",
-      "thumbnail": null
+      "thumbnail": {
+        "error": "The authenticated user doesn't have permissions to upload and set custom video thumbnails.",
+        "reasons": "forbidden"
+      }
     },
     "instagram": {
       "status": "not_started"
     }
   },
-  "updatedAt": "2026-12-13T23:06:01.232Z"
+  "updatedAt": "2026-12-13T23:06:02.767Z"
 }
