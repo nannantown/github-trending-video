@@ -10,8 +10,8 @@ test("the Dec 3 03:25 delayed backup belongs to Dec 2 and cannot post Dec 3 earl
   assert.deepEqual(backupDecision(window, 0).red, true);
 });
 
-test("the broadcast day changes at 08:00 JST, including the year boundary", () => {
-  for (const [date, day] of [["2027-01-01T07:59:59+09:00", "2026-12-31"], ["2027-01-01T08:00:00+09:00", "2027-01-01"]]) {
+test("the broadcast day changes at 08:30 JST, including the year boundary", () => {
+  for (const [date, day] of [["2027-01-01T08:29:59+09:00", "2026-12-31"], ["2027-01-01T08:30:00+09:00", "2027-01-01"]]) {
     assert.equal(backupWindow(new Date(date)).day, day);
   }
   const window = backupWindow(new Date("2026-12-03T08:31:00+09:00"));
@@ -38,4 +38,18 @@ test("a previous day's clock run is found across pages without counting the next
 
 test("a failed run query stops instead of guessing that a new post is needed", () => {
   assert.throws(() => checkBackup({ env: { GITHUB_REPOSITORY: "test/repo" }, exec: () => { throw new Error("network down"); } }), /network down/);
+});
+
+test("new backup recognizes both the old and new clock, and a stale backup cannot post tomorrow early", () => {
+  const window = backupWindow(new Date("2026-12-13T09:02:00+09:00"));
+  assert.equal(window.day, "2026-12-13");
+  for (const at of ["08:00", "08:30"]) {
+    assert.equal(countOnTimeRuns([{ workflow_runs: [{ display_title: "Daily (on time)", created_at: `2026-12-13T${at}:00+09:00` }] }], window), 1);
+  }
+  assert.equal(backupDecision(window, 0).skip, false);
+  const stale = backupWindow(new Date("2026-12-14T08:29:00+09:00"));
+  assert.equal(stale.day, "2026-12-13");
+  assert.equal(countOnTimeRuns([{workflow_runs: [{display_title: "Daily (on time)", created_at: "2026-12-14T08:00:00+09:00"}]}], stale), 0);
+  assert.deepEqual([backupDecision(stale, 0).skip, backupDecision(stale, 0).red], [true, true]);
+  assert.throws(() => checkBackup({ env: { GITHUB_REPOSITORY: "test/repo" }, exec: () => { throw Error("unavailable"); } }), /unavailable/);
 });
