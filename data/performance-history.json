@@ -11896,12 +11896,12 @@
         },
         "instagram": {
           "status": "in_progress",
-          "phase": "uploading",
+          "phase": "publishing",
           "safeToRetry": false,
           "reason": null,
           "attemptId": "681641e9-e7a3-46f1-9f86-d67daf2720e4",
           "attempts": 2,
-          "updatedAt": "2026-12-13T00:30:05.342Z",
+          "updatedAt": "2026-12-13T00:30:38.842Z",
           "containerId": "18102900383460294",
           "containerIds": [
             "18102895388460294",
