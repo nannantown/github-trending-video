@@ -1,15 +1,15 @@
 {
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "discovery": {
-    "method": "comparison",
-    "description": "5本を既存のやり方と比べ、どこが違うかで選ぶ材料にする",
+    "method": "business-angle",
+    "description": "5本を受託・スタートアップ視点で料理し、削れる費用と組み込める工程で選ぶ材料にする",
     "sources": [
       "https://github.com/trending",
       "https://github.com/mksglu/context-mode",
-      "https://github.com/zed-industries/gpui",
-      "https://github.com/langbot-app/LangBot",
-      "https://github.com/BaaRai/ARTEX",
-      "https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2"
+      "https://github.com/DietrichGebert/ponytail",
+      "https://github.com/cloudflare/security-audit-skill",
+      "https://github.com/koala73/worldmonitor",
+      "https://github.com/KeygraphHQ/shannon"
     ],
     "query": "",
     "freshness_hours": 1
@@ -21,59 +21,59 @@
       "name": "context-mode",
       "url": "https://github.com/mksglu/context-mode",
       "language": "JavaScript",
-      "stars": 37845,
-      "todayStars": 1273,
-      "description": "出力丸投げと違う文脈の渡し方です",
-      "detail": "ツール出力をそのまま文脈へ入れる代わりに、手元のサンドボックスとSQLiteに置き、検索で必要な部分だけを渡します。要約に置き換えるのではなく、元の記録へ戻れるのが違いです。Claude CodeやCodexなど11種のエージェントで使え、送信もされません。",
-      "narration": "ツール出力を丸ごと渡す代わりに、検索で要る部分だけ渡します。要約に置き換えず、元の記録へ戻れるのが違いです。"
+      "stars": 38958,
+      "todayStars": 1067,
+      "description": "文脈を削ってAPI代を下げる道具です",
+      "detail": "ツール出力を手元のSQLiteに置き、検索で必要な部分だけをエージェントへ渡します。受託開発では長い調査のトークン費用を抑えつつ、外へ出す記録を絞れる説明もできます。11種のエージェントに対応し、利用データの送信もありません。",
+      "narration": "ツール出力を文脈へ入れず、検索で要る部分だけ渡します。受託の調査費用を抑え、外へ出す記録も絞れます。"
     },
     {
       "rank": 2,
-      "fullName": "zed-industries/gpui",
-      "name": "gpui",
-      "url": "https://github.com/zed-industries/gpui",
-      "language": "Rust",
-      "stars": 5954,
-      "todayStars": 648,
-      "description": "WebViewなしで描くRustのUIです",
-      "detail": "ElectronのようにWeb画面を包むのではなく、MetalやDirectXなど各OSの描画へ直接120fpsで描きます。Reactに似た宣言的な書き方でも仮想DOMは使いません。Zedで実働する一方、まだ1.0前でAPIの破壊的変更があり得ます。",
-      "narration": "Web画面を包むのではなく、各OSの描画へ直接描くRustのUIです。Zedで実働しますが、まだ1.0前な点は注意です。"
+      "fullName": "DietrichGebert/ponytail",
+      "name": "ponytail",
+      "url": "https://github.com/DietrichGebert/ponytail",
+      "language": "JavaScript",
+      "stars": 211841,
+      "todayStars": 1323,
+      "description": "コードを書かずに工数を削る指示です",
+      "detail": "既存部品や標準機能で済むかを先に確かめ、最小のコードだけを書かせるスキルです。公式ベンチではコード量53%減、費用26%減とされ、受託ではレビューと保守の工数を削る材料になります。検証やセキュリティは削らない決まりです。",
+      "narration": "既存部品で済むか先に確かめ、最小のコードだけ書かせます。受託ではレビューと保守の工数を削る材料になります。"
     },
     {
       "rank": 3,
-      "fullName": "langbot-app/LangBot",
-      "name": "LangBot",
-      "url": "https://github.com/langbot-app/LangBot",
-      "language": "Python",
-      "stars": 23869,
-      "todayStars": 926,
-      "description": "単体ボットと違う会話の受け皿です",
-      "detail": "1つのチャット向けボットを作るのではなく、SlackやDiscord、LINEなどへ同じAI担当を置き、知識ベースとワークフローで答えさせます。Difyやn8n、各種モデルともつながるため、入口と頭脳を分けて選べます。",
-      "narration": "1つのチャット専用ではなく、SlackやLINEへ同じAI担当を置けます。入口と頭脳を分けて選べるのが強みです。"
+      "fullName": "cloudflare/security-audit-skill",
+      "name": "security-audit-skill",
+      "url": "https://github.com/cloudflare/security-audit-skill",
+      "language": "JavaScript",
+      "stars": 86973,
+      "todayStars": 835,
+      "description": "数十ドルで回せるセキュリティ監査です",
+      "detail": "Cloudflare公式のスキルで、コード全体の監査から差分レビューまでエージェントに任せられます。中規模リポの実測は1〜2.5時間で17〜51ドルです。外部監査の前に自前で回す工程として、受託の品質保証に組み込めます。",
+      "narration": "Cloudflare公式の監査スキルで、全体監査から差分レビューまで回せます。外部監査の前に自前で回す工程にできます。"
     },
     {
       "rank": 4,
-      "fullName": "BaaRai/ARTEX",
-      "name": "ARTEX",
-      "url": "https://github.com/BaaRai/ARTEX",
-      "language": "Go",
-      "stars": 39104,
-      "todayStars": 1068,
-      "description": "スキャナの皮と違う自律ペンテストです",
-      "detail": "スキャナにチャットを付けた形ではなく、計画役が目標を分け、作業役が実ツールで調べ、指摘を実際の通信記録と結びます。範囲や承認、予算の歯止めも内蔵し、手元でモデルを選んで動かせます。",
-      "narration": "スキャナに会話を付けた形ではなく、計画と実行を分けた自律ペンテストです。指摘を実際の通信記録と結びます。"
+      "fullName": "koala73/worldmonitor",
+      "name": "worldmonitor",
+      "url": "https://github.com/koala73/worldmonitor",
+      "language": "TypeScript",
+      "stars": 94105,
+      "todayStars": 606,
+      "description": "世界情勢をAPIで引ける監視盤です",
+      "detail": "地政学や市場、海運の要所を一画面に集め、REST APIとMCPでも引ける監視ダッシュボードです。海外展開や調達のリスク確認を、ニュース巡回ではなくデータ取得に変えられます。ライセンスはAGPLなので、商用組み込みは確認が要ります。",
+      "narration": "世界情勢や市場を一画面に集め、APIでも引ける監視盤です。海外展開のリスク確認をデータ取得に変えられます。"
     },
     {
       "rank": 5,
-      "fullName": "PathOfBuildingCommunity/PathOfBuilding-PoE2",
-      "name": "PathOfBuilding-PoE2",
-      "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2",
-      "language": "Lua",
-      "stars": 2186,
-      "todayStars": 108,
-      "description": "ゲーム内試行と違うビルド計算盤です",
-      "detail": "Path of Exile 2のビルドを、ゲーム内で試す前に手元で組み立て、火力や防御、予約量まで計算します。スキルツリーと装備、ジェムの変更が同じ計算へ即反映され、既存キャラの取り込みや共有もできます。",
-      "narration": "ゲーム内で試す前に、ビルドの火力と防御を手元で計算できます。装備やツリーの変更が、その場で数字に出ます。"
+      "fullName": "KeygraphHQ/shannon",
+      "name": "shannon",
+      "url": "https://github.com/KeygraphHQ/shannon",
+      "language": "TypeScript",
+      "stars": 53354,
+      "todayStars": 78,
+      "description": "実際に攻撃して証明するAI診断です",
+      "detail": "ソース解析で攻撃経路を見つけ、動いているアプリへ実際に攻撃して、再現できた脆弱性だけを報告します。年1回の診断の空白を、リリースごとの自動診断で埋める用途に向きます。本番への実行は禁止で、実行できるのは許可のある環境だけです。",
+      "narration": "実際に攻撃して再現できた脆弱性だけを報告するAI診断です。年1回の診断の空白をリリースごとに埋められます。"
     }
   ]
 }
