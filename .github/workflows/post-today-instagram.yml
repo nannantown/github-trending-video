@@ -135,7 +135,7 @@ jobs:
           INPUT_DATE: ${{ inputs.date }}
           IG_AUTO_RETRY: ${{ vars.IG_AUTO_RETRY }}
           IG_AUTO_RETRY_SKIP: ${{ vars.IG_AUTO_RETRY_SKIP }}
-        run: node scripts/ig-auto-retry.mjs gate --records=data/performance-history.json --post-time=08:00 --last-slot="37 11 * * *" ${INPUT_DATE:+"--date=${INPUT_DATE//-/}"}
+        run: node scripts/ig-auto-retry.mjs gate --records=data/performance-history.json --post-time=08:30 --safety-time=08:00 --last-slot="37 11 * * *" ${INPUT_DATE:+"--date=${INPUT_DATE//-/}"}
 
       - name: Download exact saved video and metadata
         if: steps.gate.outputs.go == 'true'
@@ -155,7 +155,7 @@ jobs:
           INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
           FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
           compact: ${{ steps.gate.outputs.stamp }}
-        run: node scripts/ig-auto-retry.mjs check --file="output/trending-${compact}.mp4" --captions="output/trending-${compact}-metadata.json" --stamp="$compact" --post-time=08:00
+        run: node scripts/ig-auto-retry.mjs check --file="output/trending-${compact}.mp4" --captions="output/trending-${compact}-metadata.json" --stamp="$compact" --post-time=08:30 --safety-time=08:00
 
       # Before the journal check: a publish whose reply was lost leaves the
       # journal "unknown" — if the account shows the day, record it.

@@ -12,12 +12,13 @@ const JST = 9 * 60 * MINUTE;
 const iso = (time) => new Date(time).toISOString().replace(".000Z", "Z");
 
 /** The same date formerly computed by `TZ=Asia/Tokyo date -d '<slot> minutes ago'`. */
-export function backupWindow(now = new Date(), slotMinutes = 480) {
+export function backupWindow(now = new Date(), slotMinutes = 510) {
   const time = new Date(now).getTime();
   if (!Number.isFinite(time)) throw new Error("Invalid backup time");
   const today = iso(time + JST).slice(0, 10);
   const day = iso(time + JST - slotMinutes * MINUTE).slice(0, 10);
-  const start = Date.parse(`${day}T00:00:00+09:00`) + (slotMinutes - 30) * MINUTE;
+  // Preserve the old clock evidence window until deployment (and conservatively afterward).
+  const start = Date.parse(`${day}T00:00:00+09:00`) + 450 * MINUTE;
   return { day, today, since: iso(start), until: iso(start + DAY) };
 }
 

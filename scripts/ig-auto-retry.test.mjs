@@ -301,3 +301,13 @@ test("postingRuns: the late backup that stops itself after an on-time run is not
   const nextDay = { event: "schedule", displayTitle: "Daily", createdAt: "2026-11-03T12:01:00Z" }; // 24 h later: a real post
   assert.deepEqual(postingRuns([nextDay, onTime]), [nextDay, onTime]);
 });
+
+test("transition safety-time is used for old clock evidence and unknown early posts", () => {
+  const wf = readFileSync(new URL("../.github/workflows/post-today-instagram.yml", import.meta.url), "utf8");
+  assert.equal((wf.match(/--post-time=08:30 --safety-time=08:00/g) ?? []).length, 2);
+  const early = { event: "workflow_dispatch", displayTitle: "Daily (on time)", createdAt: "2026-12-13T08:00:00+09:00" };
+  const backup = { event: "schedule", createdAt: "2026-12-13T09:02:00+09:00" };
+  assert.deepEqual(postingRuns([backup, early], "08:00"), [early]);
+  const since = postStartUnix("20261213", "08:00");
+  assert.equal(checkDecision({ seconds: 50, caption: "expected", since, media: [{ id: "other", caption: "other", timestamp: "2026-12-13T08:00:05+09:00" }] }).action, "unknown");
+});

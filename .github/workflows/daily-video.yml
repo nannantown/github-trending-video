@@ -5,8 +5,8 @@ run-name: ${{ inputs.clock && format('{0} (on time)', github.workflow) || github
 
 on:
   schedule:
-    # Posts at 08:00 JST (23:00 UTC), started by the posting clock; 23:31 UTC = 08:31 JST backup
-    - cron: "31 23 * * *" # late backup only — the on-time start is the posting clock (sns-hub clock/, 08:00 JST)
+    # Clock: 08:30 JST after Worker deployment; backup: 09:02 JST.
+    - cron: "2 0 * * *" # 30+ minutes after the new clock slot
   workflow_dispatch:
     inputs:
       clock:

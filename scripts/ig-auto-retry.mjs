@@ -289,7 +289,7 @@ async function check() {
   const max = from ? (await import(pathToFileURL(resolve(from)).href)).MAX_SOURCE_SECONDS : Number(arg("max-seconds") ?? REELS_MAX_SECONDS);
   if (!(max > 0)) throw new Error(`no usable length limit (${from ?? "--max-seconds"})`);
   if (!file || !/^\d{8}$/.test(stamp ?? "")) throw new Error("--file=<mp4> and --stamp=YYYYMMDD required");
-  const since = postStartUnix(stamp, arg("post-time"));
+  const since = postStartUnix(stamp, arg("safety-time") || arg("post-time"));
   const seconds = mp4DurationSeconds(readFileSync(file));
   if (checkDecision({ seconds, maxSeconds: max }).action === "too-long") {
     stop(`${file} is ${seconds.toFixed(1)} s, over the ${max.toFixed(1)} s Instagram takes — a retry fails every time, so it is not retried. Shorten the video (YouTube is unaffected).`);
@@ -319,9 +319,9 @@ async function check() {
     return;
   }
   if (unknown) {
-    stop(`the account already has a post since ${arg("post-time")} JST on ${isoDate(stamp)} (${unknown.id}, ${unknown.timestamp}) with a different caption — posting could put the day out twice. A person checks the account.`);
+    stop(`the account already has a post since ${arg("safety-time") || arg("post-time")} JST on ${isoDate(stamp)} (${unknown.id}, ${unknown.timestamp}) with a different caption — posting could put the day out twice. A person checks the account.`);
   }
-  console.log(`Nothing on Instagram since ${arg("post-time")} JST on ${isoDate(stamp)} — posting.`);
+  console.log(`Nothing on Instagram since ${arg("safety-time") || arg("post-time")} JST on ${isoDate(stamp)} — posting.`);
   output({ posted: false });
 }
 
