@@ -6,16 +6,24 @@
   "metadataSha256": "1260fc5d9818301dfc76fd57824607ae9ed9feb55a0d895577929a6dad956218",
   "platforms": {
     "youtube": {
-      "status": "in_progress",
-      "phase": "uploading",
+      "status": "succeeded",
+      "phase": "published",
       "safeToRetry": false,
       "attemptId": "6f32eb75-6d2b-4fac-858f-ef203b67787f",
       "attempts": 1,
-      "updatedAt": "2026-12-13T23:05:56.557Z"
+      "updatedAt": "2026-12-13T23:06:01.232Z",
+      "date": "2026-12-14",
+      "videoId": "Jk-k1dioT6I",
+      "videoUrl": "https://youtube.com/shorts/Jk-k1dioT6I",
+      "uploadedAt": "2026-12-13T23:06:01.231Z",
+      "title": "context-mode — 文脈を削ってAPI代を下げる道具です｜GitHub Trending TOP5 12/14",
+      "titleTemplate": "top1",
+      "openingVariant": "top1",
+      "thumbnail": null
     },
     "instagram": {
       "status": "not_started"
     }
   },
-  "updatedAt": "2026-12-13T23:05:58.536Z"
+  "updatedAt": "2026-12-13T23:06:01.232Z"
 }
