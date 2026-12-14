@@ -11,7 +11,7 @@
       "safeToRetry": false,
       "attemptId": "a6012ac3-eee1-47ce-864d-2a463ef80e3c",
       "attempts": 1,
-      "updatedAt": "2026-12-14T23:06:04.834Z",
+      "updatedAt": "2026-12-14T23:06:06.794Z",
       "date": "2026-12-15",
       "videoId": "no2ahI2VwPo",
       "videoUrl": "https://youtube.com/shorts/no2ahI2VwPo",
@@ -19,11 +19,14 @@
       "title": "hyperframes — HTMLを書いて動画にする編集基盤です｜GitHub Trending TOP5 12/15",
       "titleTemplate": "top1",
       "openingVariant": "top1",
-      "thumbnail": null
+      "thumbnail": {
+        "error": "The authenticated user doesn't have permissions to upload and set custom video thumbnails.",
+        "reasons": "forbidden"
+      }
     },
     "instagram": {
       "status": "not_started"
     }
   },
-  "updatedAt": "2026-12-14T23:06:04.834Z"
+  "updatedAt": "2026-12-14T23:06:06.794Z"
 }
