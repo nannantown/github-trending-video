@@ -1,15 +1,15 @@
 {
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "discovery": {
-    "method": "business-angle",
-    "description": "5本を受託・スタートアップ視点で料理し、削れる費用と組み込める工程で選ぶ材料にする",
+    "method": "trend-pattern",
+    "description": "既存の道具をエージェント前提・自前運用前提に作り替える流れとして5本を読む",
     "sources": [
       "https://github.com/trending",
+      "https://github.com/heygen-com/hyperframes",
       "https://github.com/mksglu/context-mode",
-      "https://github.com/DietrichGebert/ponytail",
-      "https://github.com/cloudflare/security-audit-skill",
-      "https://github.com/koala73/worldmonitor",
-      "https://github.com/KeygraphHQ/shannon"
+      "https://github.com/abhinavxd/libredesk",
+      "https://github.com/horizon-rust/horizon",
+      "https://github.com/openai/skills"
     ],
     "query": "",
     "freshness_hours": 1
@@ -17,63 +17,63 @@
   "projects": [
     {
       "rank": 1,
+      "fullName": "heygen-com/hyperframes",
+      "name": "hyperframes",
+      "url": "https://github.com/heygen-com/hyperframes",
+      "language": "TypeScript",
+      "stars": 103974,
+      "todayStars": 1923,
+      "description": "HTMLを書いて動画にする編集基盤です",
+      "detail": "HeyGen公式のAI動画編集基盤で、HTMLとCSS、アニメーションを決定的なMP4に描画します。Claude CodeやCodexからスキルで操作でき、Reactは不要です。動画制作を、タイムライン操作からコードと指示の作業へ移す流れの代表例です。",
+      "narration": "HTMLを書いてMP4にする、HeyGen公式の動画編集基盤です。エージェントに指示して直せるのが今の流れです。"
+    },
+    {
+      "rank": 2,
       "fullName": "mksglu/context-mode",
       "name": "context-mode",
       "url": "https://github.com/mksglu/context-mode",
       "language": "JavaScript",
-      "stars": 38958,
-      "todayStars": 1067,
-      "description": "文脈を削ってAPI代を下げる道具です",
-      "detail": "ツール出力を手元のSQLiteに置き、検索で必要な部分だけをエージェントへ渡します。受託開発では長い調査のトークン費用を抑えつつ、外へ出す記録を絞れる説明もできます。11種のエージェントに対応し、利用データの送信もありません。",
-      "narration": "ツール出力を文脈へ入れず、検索で要る部分だけ渡します。受託の調査費用を抑え、外へ出す記録も絞れます。"
-    },
-    {
-      "rank": 2,
-      "fullName": "DietrichGebert/ponytail",
-      "name": "ponytail",
-      "url": "https://github.com/DietrichGebert/ponytail",
-      "language": "JavaScript",
-      "stars": 211841,
-      "todayStars": 1323,
-      "description": "コードを書かずに工数を削る指示です",
-      "detail": "既存部品や標準機能で済むかを先に確かめ、最小のコードだけを書かせるスキルです。公式ベンチではコード量53%減、費用26%減とされ、受託ではレビューと保守の工数を削る材料になります。検証やセキュリティは削らない決まりです。",
-      "narration": "既存部品で済むか先に確かめ、最小のコードだけ書かせます。受託ではレビューと保守の工数を削る材料になります。"
+      "stars": 40256,
+      "todayStars": 1524,
+      "description": "文脈を削る仕組みが上位に残ります",
+      "detail": "ツール出力を手元のSQLiteに置き、検索で必要な部分だけをエージェントへ渡すプラグインです。文脈に入る量を99%減らすとされ、主要なコーディングエージェントに広く対応します。上位に残り続ける姿は、文脈管理が部品として扱われ始めたことを示します。",
+      "narration": "ツール出力を文脈へ入れず、検索で要る部分だけ渡します。文脈管理を部品にする流れが続いています。"
     },
     {
       "rank": 3,
-      "fullName": "cloudflare/security-audit-skill",
-      "name": "security-audit-skill",
-      "url": "https://github.com/cloudflare/security-audit-skill",
-      "language": "JavaScript",
-      "stars": 86973,
-      "todayStars": 835,
-      "description": "数十ドルで回せるセキュリティ監査です",
-      "detail": "Cloudflare公式のスキルで、コード全体の監査から差分レビューまでエージェントに任せられます。中規模リポの実測は1〜2.5時間で17〜51ドルです。外部監査の前に自前で回す工程として、受託の品質保証に組み込めます。",
-      "narration": "Cloudflare公式の監査スキルで、全体監査から差分レビューまで回せます。外部監査の前に自前で回す工程にできます。"
+      "fullName": "abhinavxd/libredesk",
+      "name": "libredesk",
+      "url": "https://github.com/abhinavxd/libredesk",
+      "language": "Go",
+      "stars": 4909,
+      "todayStars": 773,
+      "description": "問い合わせ対応を自前で持つ道具です",
+      "detail": "メール、ライブチャット、WhatsAppを一つの受信箱に集める、自己ホスト型のサポートデスクです。単一バイナリで配られ、知識ベースで答えるAI助手も備えます。SaaSに預けていた業務を自前運用へ戻す形の一例で、ライセンスはAGPLです。",
+      "narration": "問い合わせ対応を単一バイナリで自前運用できる道具です。業務の道具を自前で持つ形の一例です。"
     },
     {
       "rank": 4,
-      "fullName": "koala73/worldmonitor",
-      "name": "worldmonitor",
-      "url": "https://github.com/koala73/worldmonitor",
-      "language": "TypeScript",
-      "stars": 94105,
-      "todayStars": 606,
-      "description": "世界情勢をAPIで引ける監視盤です",
-      "detail": "地政学や市場、海運の要所を一画面に集め、REST APIとMCPでも引ける監視ダッシュボードです。海外展開や調達のリスク確認を、ニュース巡回ではなくデータ取得に変えられます。ライセンスはAGPLなので、商用組み込みは確認が要ります。",
-      "narration": "世界情勢や市場を一画面に集め、APIでも引ける監視盤です。海外展開のリスク確認をデータ取得に変えられます。"
+      "fullName": "horizon-rust/horizon",
+      "name": "horizon",
+      "url": "https://github.com/horizon-rust/horizon",
+      "language": "Rust",
+      "stars": 12809,
+      "todayStars": 131,
+      "description": "MinecraftをRustで作り替えた実装です",
+      "detail": "Minecraft 26.3をRustで一から書き直し、既存のワールドやサーバーで遊べる実装です。公式製品ではなく、遊ぶには自分のJava版が必要です。大きな既存ソフトを高速な言語で作り替える流れの一例です。",
+      "narration": "MinecraftをRustで一から書き直した実装です。既存ソフトを作り替える流れの一例です。"
     },
     {
       "rank": 5,
-      "fullName": "KeygraphHQ/shannon",
-      "name": "shannon",
-      "url": "https://github.com/KeygraphHQ/shannon",
-      "language": "TypeScript",
-      "stars": 53354,
-      "todayStars": 78,
-      "description": "実際に攻撃して証明するAI診断です",
-      "detail": "ソース解析で攻撃経路を見つけ、動いているアプリへ実際に攻撃して、再現できた脆弱性だけを報告します。年1回の診断の空白を、リリースごとの自動診断で埋める用途に向きます。本番への実行は禁止で、実行できるのは許可のある環境だけです。",
-      "narration": "実際に攻撃して再現できた脆弱性だけを報告するAI診断です。年1回の診断の空白をリリースごとに埋められます。"
+      "fullName": "openai/skills",
+      "name": "skills",
+      "url": "https://github.com/openai/skills",
+      "language": "Python",
+      "stars": 29827,
+      "todayStars": 185,
+      "description": "Codexのスキル集は移行期に入りました",
+      "detail": "Codex向けスキルの公式カタログですが、READMEでは非推奨と明記され、現在の例はOpenAI Pluginsへ移っています。新しく入れるなら移行先を見るべきです。スキル単体からプラグインとして配る形への移り変わりを示す一本です。",
+      "narration": "Codexのスキル集は非推奨になり、プラグインへ移りました。配り方そのものが変わる時期に入っています。"
     }
   ]
 }
