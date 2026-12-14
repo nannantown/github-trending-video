@@ -12030,8 +12030,8 @@
     },
     {
       "date": "2026-12-15",
-      "videoId": null,
-      "videoUrl": null,
+      "videoId": "no2ahI2VwPo",
+      "videoUrl": "https://youtube.com/shorts/no2ahI2VwPo",
       "title": "hyperframes — HTMLを書いて動画にする編集基盤です｜GitHub Trending TOP5 12/15",
       "titleTemplate": "top1",
       "hashtags": [
@@ -12088,17 +12088,26 @@
       "instagramThumbOffsetMs": 14966,
       "posting": {
         "youtube": {
-          "status": "in_progress",
-          "phase": "uploading",
+          "status": "succeeded",
+          "phase": "published",
           "safeToRetry": false,
           "attemptId": "a6012ac3-eee1-47ce-864d-2a463ef80e3c",
           "attempts": 1,
-          "updatedAt": "2026-12-14T23:05:59.369Z"
+          "updatedAt": "2026-12-14T23:06:04.834Z",
+          "date": "2026-12-15",
+          "videoId": "no2ahI2VwPo",
+          "videoUrl": "https://youtube.com/shorts/no2ahI2VwPo",
+          "uploadedAt": "2026-12-14T23:06:04.834Z",
+          "title": "hyperframes — HTMLを書いて動画にする編集基盤です｜GitHub Trending TOP5 12/15",
+          "titleTemplate": "top1",
+          "openingVariant": "top1",
+          "thumbnail": null
         },
         "instagram": {
           "status": "not_started"
         }
-      }
+      },
+      "ytOpening": "top1"
     }
   ],
   "optimizationLog": [
