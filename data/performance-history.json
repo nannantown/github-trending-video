@@ -12144,8 +12144,8 @@
     },
     {
       "date": "2026-12-16",
-      "videoId": null,
-      "videoUrl": null,
+      "videoId": "7ycrRk8R_7I",
+      "videoUrl": "https://youtube.com/shorts/7ycrRk8R_7I",
       "title": "Decepticon — スキャンで終わらない攻撃検証です｜GitHub Trending TOP5 12/16",
       "titleTemplate": "top1",
       "hashtags": [
@@ -12200,17 +12200,26 @@
       "instagramThumbOffsetMs": 15000,
       "posting": {
         "youtube": {
-          "status": "in_progress",
-          "phase": "uploading",
+          "status": "succeeded",
+          "phase": "published",
           "safeToRetry": false,
           "attemptId": "addedf4e-84b9-4d49-bf4a-5b3855fb7d38",
           "attempts": 1,
-          "updatedAt": "2026-12-15T23:06:30.981Z"
+          "updatedAt": "2026-12-15T23:06:36.907Z",
+          "date": "2026-12-16",
+          "videoId": "7ycrRk8R_7I",
+          "videoUrl": "https://youtube.com/shorts/7ycrRk8R_7I",
+          "uploadedAt": "2026-12-15T23:06:36.907Z",
+          "title": "Decepticon — スキャンで終わらない攻撃検証です｜GitHub Trending TOP5 12/16",
+          "titleTemplate": "top1",
+          "openingVariant": "top1",
+          "thumbnail": null
         },
         "instagram": {
           "status": "not_started"
         }
-      }
+      },
+      "ytOpening": "top1"
     }
   ],
   "optimizationLog": [
