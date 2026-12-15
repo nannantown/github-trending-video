@@ -12108,12 +12108,12 @@
         },
         "instagram": {
           "status": "in_progress",
-          "phase": "uploading",
+          "phase": "publishing",
           "safeToRetry": false,
           "reason": null,
           "attemptId": "72b7c463-e111-4cb5-95d5-b864fe6fd17d",
           "attempts": 3,
-          "updatedAt": "2026-12-15T05:10:17.780Z",
+          "updatedAt": "2026-12-15T05:10:51.196Z",
           "containerId": "18103165022460294",
           "containerIds": [
             "18103139972460294",
