@@ -12108,20 +12108,21 @@
         },
         "instagram": {
           "status": "in_progress",
-          "phase": "preparing",
+          "phase": "uploading",
           "safeToRetry": false,
           "reason": null,
           "attemptId": "72b7c463-e111-4cb5-95d5-b864fe6fd17d",
           "attempts": 3,
-          "updatedAt": "2026-12-15T05:07:36.105Z",
-          "containerId": "18103156184460294",
+          "updatedAt": "2026-12-15T05:07:39.014Z",
+          "containerId": "18103164659460294",
           "containerIds": [
             "18103139972460294",
             "18103140032460294",
             "18103140074460294",
             "18103155719460294",
             "18103155848460294",
-            "18103156184460294"
+            "18103156184460294",
+            "18103164659460294"
           ]
         }
       },
