@@ -12248,8 +12248,8 @@
     },
     {
       "date": "2026-12-17",
-      "videoId": null,
-      "videoUrl": null,
+      "videoId": "c4LoqdZ8qY8",
+      "videoUrl": "https://youtube.com/shorts/c4LoqdZ8qY8",
       "title": "plugins — Codex拡張の公式見本集です｜GitHub Trending TOP5 12/17",
       "titleTemplate": "top1",
       "hashtags": [
@@ -12306,17 +12306,26 @@
       "instagramThumbOffsetMs": 14933,
       "posting": {
         "youtube": {
-          "status": "in_progress",
-          "phase": "uploading",
+          "status": "succeeded",
+          "phase": "published",
           "safeToRetry": false,
           "attemptId": "c69142d0-0bf2-4d38-b7d8-03739c529ab9",
           "attempts": 1,
-          "updatedAt": "2026-12-16T23:05:14.471Z"
+          "updatedAt": "2026-12-16T23:05:18.683Z",
+          "date": "2026-12-17",
+          "videoId": "c4LoqdZ8qY8",
+          "videoUrl": "https://youtube.com/shorts/c4LoqdZ8qY8",
+          "uploadedAt": "2026-12-16T23:05:18.682Z",
+          "title": "plugins — Codex拡張の公式見本集です｜GitHub Trending TOP5 12/17",
+          "titleTemplate": "top1",
+          "openingVariant": "top1",
+          "thumbnail": null
         },
         "instagram": {
           "status": "not_started"
         }
-      }
+      },
+      "ytOpening": "top1"
     }
   ],
   "optimizationLog": [
