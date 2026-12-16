@@ -1,15 +1,15 @@
 {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "discovery": {
-    "method": "comparison",
-    "description": "5本すべて、置き換え先の既存のやり方と比べて何が違うかで読む",
+    "method": "business-angle",
+    "description": "5本すべて、受託・スタートアップ視点で何の工数が浮くか、導入判断で何に注意するかで読む",
     "sources": [
       "https://github.com/trending",
-      "https://github.com/BitterSecurity/Decepticon",
+      "https://github.com/openai/plugins",
+      "https://github.com/danieldaeschle/rusty-teams",
       "https://github.com/heygen-com/hyperframes",
-      "https://github.com/NousResearch/hermes-agent",
-      "https://github.com/horizon-rust/horizon",
-      "https://github.com/obra/superpowers"
+      "https://github.com/shanraisshan/claude-code-best-practice",
+      "https://github.com/mattpocock/skills"
     ],
     "query": "",
     "freshness_hours": 1
@@ -17,63 +17,63 @@
   "projects": [
     {
       "rank": 1,
-      "fullName": "BitterSecurity/Decepticon",
-      "name": "Decepticon",
-      "url": "https://github.com/BitterSecurity/Decepticon",
-      "language": "Python",
-      "stars": 15846,
-      "todayStars": 1689,
-      "description": "スキャンで終わらない攻撃検証です",
-      "detail": "許可された対象と交戦規則を前提に、偵察から権限昇格、横展開まで実際の攻撃の流れを実行する自律型レッドチーム基盤です。スキャナの報告書と違い、16の専門エージェントが隔離環境で手を動かします。公開ベンチマークの検証課題で102/104と公表されています。",
-      "narration": "スキャン報告書ではなく、許可範囲で攻撃の流れを実行します。専門エージェントが分担する点が違いです。"
+      "fullName": "openai/plugins",
+      "name": "plugins",
+      "url": "https://github.com/openai/plugins",
+      "language": "JavaScript",
+      "stars": 10020,
+      "todayStars": 621,
+      "description": "Codex拡張の公式見本集です",
+      "detail": "OpenAI公式のCodexプラグイン見本集で、各プラグインはマニフェストを必須とし、スキルやMCP接続、フックなどを同梱できます。FigmaやNotion、iOSアプリ開発などの実例が並びます。受託で顧客向け拡張を作る際、構成のたたき台をゼロから設計せずに済みます。",
+      "narration": "Codex拡張の公式見本集です。顧客向けプラグインの構成を、実例からそのまま見積もれます。"
     },
     {
       "rank": 2,
+      "fullName": "danieldaeschle/rusty-teams",
+      "name": "rusty-teams",
+      "url": "https://github.com/danieldaeschle/rusty-teams",
+      "language": "Rust",
+      "stars": 2561,
+      "todayStars": 830,
+      "description": "軽いTeams代替クライアントです",
+      "detail": "Rust製の非公式Microsoft Teamsクライアントで、Windows、Linux、macOSで動き、チャットや検索、カレンダーまで扱えます。通話はまだ不安定で、TeamsのWeb用API変更にも弱い点に注意です。個人の効率には効いても、全社導入は慎重にすべきです。",
+      "narration": "Rust製の軽いTeams代替クライアントです。非公式で通話も不安定なため、導入判断は慎重にすべきです。"
+    },
+    {
+      "rank": 3,
       "fullName": "heygen-com/hyperframes",
       "name": "hyperframes",
       "url": "https://github.com/heygen-com/hyperframes",
       "language": "TypeScript",
-      "stars": 106578,
-      "todayStars": 3188,
-      "description": "タイムラインよりHTMLで直す動画編集です",
-      "detail": "HeyGen公式のAI動画編集基盤で、自分の素材の編集も新規作成も、HTMLを書いてMP4に描画する形で扱います。Claude CodeやCodex、無料のStudioアプリから操作できます。タイムラインを掴む編集と違い、直しはコードと指示の差分になります。",
-      "narration": "動画編集をタイムラインではなくHTMLで扱う基盤です。エージェントに指示して直せるのが違いです。"
-    },
-    {
-      "rank": 3,
-      "fullName": "NousResearch/hermes-agent",
-      "name": "hermes-agent",
-      "url": "https://github.com/NousResearch/hermes-agent",
-      "language": "Python",
-      "stars": 272971,
-      "todayStars": 671,
-      "description": "使うほど育つ常駐エージェントです",
-      "detail": "Nous Researchの自己改善型エージェントで、経験からスキルを作り、使いながら直し、過去の会話も検索します。TelegramやSlackなどから話しかけ、安いVPSやサーバーレス環境に常駐させられます。手元のパソコンに縛られる対話型との違いは、学習と常駐です。",
-      "narration": "経験からスキルを作り、使うほど育つエージェントです。手元を離れて常駐できる点が違いです。"
+      "stars": 108476,
+      "todayStars": 2126,
+      "description": "HTMLで直せる動画編集基盤です",
+      "detail": "HeyGen公式のAI動画編集基盤で、自分の素材の編集も新規作成も、HTMLを書いてMP4に描画する形で扱います。無料のStudioアプリやClaude Code、Codexから操作できます。製品紹介やSNS動画の修正を、外注先との往復ではなくコードの差分で回せます。",
+      "narration": "HTMLで直せる動画編集基盤です。製品紹介の修正を、外注の往復ではなく差分で回せます。"
     },
     {
       "rank": 4,
-      "fullName": "horizon-rust/horizon",
-      "name": "horizon",
-      "url": "https://github.com/horizon-rust/horizon",
-      "language": "Rust",
-      "stars": 13909,
-      "todayStars": 1215,
-      "description": "Java版と比べるRust再実装です",
-      "detail": "Minecraft 26.3をRustで一から書き直し、既存のワールドやサーバーで遊べる実装です。公式製品ではなく、遊ぶには自分のJava版が必要です。元の実装をそのまま使うのと違い、大きな既存ソフトを高速な言語へ移す試みとして読めます。",
-      "narration": "MinecraftをRustで書き直した実装です。公式ではなく、自分のJava版が要る点に注意です。"
+      "fullName": "shanraisshan/claude-code-best-practice",
+      "name": "claude-code-best-practice",
+      "url": "https://github.com/shanraisshan/claude-code-best-practice",
+      "language": "HTML",
+      "stars": 71207,
+      "todayStars": 899,
+      "description": "Claude Code運用の実例集です",
+      "detail": "Claude Codeのサブエージェント、コマンド、スキル、フック、MCPなどを、説明だけでなく実装例つきで集めた実例集です。調査から計画、実行、レビュー、出荷までの開発ワークフローも並びます。チーム導入時の教育と標準化にかかる時間を削れます。",
+      "narration": "Claude Code運用の実例集です。チーム導入時の教育と標準化にかかる時間を削れます。"
     },
     {
       "rank": 5,
-      "fullName": "obra/superpowers",
-      "name": "superpowers",
-      "url": "https://github.com/obra/superpowers",
+      "fullName": "mattpocock/skills",
+      "name": "skills",
+      "url": "https://github.com/mattpocock/skills",
       "language": "Shell",
-      "stars": 338466,
-      "todayStars": 589,
-      "description": "プロンプト集でなく開発手順です",
-      "detail": "コーディングエージェント向けのスキル集であり、同時に開発の進め方そのものを決める枠組みです。要件の聞き取り、設計、計画、テスト駆動、レビューまで自動で発火します。単発のプロンプト集と違い、Claude CodeやCodexなど複数の道具で同じ手順を強制できます。",
-      "narration": "プロンプト集ではなく、開発手順そのものを入れる枠組みです。設計からレビューまで自動で発火します。"
+      "stars": 349514,
+      "todayStars": 1313,
+      "description": "実務エンジニア向けスキル集です",
+      "detail": "実務で使う小さく組み合わせ可能なエージェント用スキル集で、どのモデルでも使えるとうたいます。要件の聞き取り、共通言語づくり、テスト駆動、コードレビューまでを手順化しています。受託チームの手戻りと、説明のばらつきを減らす材料になります。",
+      "narration": "実務エンジニア向けのスキル集です。要件の聞き取りからレビューまで、手戻りを減らせます。"
     }
   ]
 }

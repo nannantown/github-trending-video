@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16",
+  "updatedAt": "2026-12-17",
   "basedOnVideos": 12,
   "summary": {
     "avgViewsByDay": {
@@ -132,11 +132,11 @@
     ]
   },
   "todayRecommendations": {
-    "date": "2026-12-14",
-    "dayOfWeek": "Mon",
+    "date": "2026-12-17",
+    "dayOfWeek": "Thu",
     "recommendedTemplate": "standard",
     "method": "business-angle",
-    "methodReason": "直近14日 Meta-PDCA (11-30..12-13、IG有効 n=9) で trend-pattern が IG平均874 n=3 で首位、comparison 707 n=2 が2位、business-angle 574 n=4 が3位。直近2回 (12-12 trend-pattern / 12-13 comparison) と重なるため上位2つは使えず、Exploit の残り business-angle (柱②) を選定。本日は Trending 4位の成人向け集約クライアントを外し6位 shannon を繰り上げ。5本すべて受託・スタートアップ視点の費用換算で統一。YT配信死亡モード継続のため IG指標のみで選定。",
+    "methodReason": "直近14日 Meta-PDCA (12-03..12-16、IG有効 n=10) で trend-pattern が IG平均1,131 n=3 で首位、comparison 1,025 n=3 が2位、business-angle 786 n=4 が3位。直近2回 (12-15 trend-pattern / 12-16 comparison) と重なるため上位2つは使えず、Exploit の残り business-angle (柱②) を選定。5本すべて受託・スタートアップ視点の工数換算と導入判断で統一。YT配信死亡モード継続のため IG指標のみで選定。",
     "suggestedExtraHashtags": [
       "OSS",
       "AI",
@@ -147,14 +147,17 @@
       "Trending",
       "受託",
       "スタートアップ",
-      "context-mode",
-      "ponytail",
-      "security-audit-skill",
-      "Cloudflare",
-      "worldmonitor",
-      "shannon",
+      "plugins",
+      "OpenAI",
+      "rusty-teams",
+      "hyperframes",
+      "claude-code-best-practice",
+      "skills",
       "JavaScript",
-      "TypeScript"
+      "Rust",
+      "TypeScript",
+      "HTML",
+      "Shell"
     ]
   }
 }
