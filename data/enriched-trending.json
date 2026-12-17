@@ -1,15 +1,15 @@
 {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "discovery": {
-    "method": "business-angle",
-    "description": "5本すべて、受託・スタートアップ視点で何の工数が浮くか、導入判断で何に注意するかで読む",
+    "method": "trend-pattern",
+    "description": "モデルの賢さより、スキル・プラグイン・接続という仕事の型を配る側が主役になる流れとして5本を読む",
     "sources": [
       "https://github.com/trending",
       "https://github.com/openai/plugins",
-      "https://github.com/danieldaeschle/rusty-teams",
-      "https://github.com/heygen-com/hyperframes",
+      "https://github.com/mattpocock/skills",
       "https://github.com/shanraisshan/claude-code-best-practice",
-      "https://github.com/mattpocock/skills"
+      "https://github.com/google-gemini/gemini-skills",
+      "https://github.com/danieldaeschle/rusty-teams"
     ],
     "query": "",
     "freshness_hours": 1
@@ -21,59 +21,59 @@
       "name": "plugins",
       "url": "https://github.com/openai/plugins",
       "language": "JavaScript",
-      "stars": 10020,
-      "todayStars": 621,
-      "description": "Codex拡張の公式見本集です",
-      "detail": "OpenAI公式のCodexプラグイン見本集で、各プラグインはマニフェストを必須とし、スキルやMCP接続、フックなどを同梱できます。FigmaやNotion、iOSアプリ開発などの実例が並びます。受託で顧客向け拡張を作る際、構成のたたき台をゼロから設計せずに済みます。",
-      "narration": "Codex拡張の公式見本集です。顧客向けプラグインの構成を、実例からそのまま見積もれます。"
+      "stars": 11177,
+      "todayStars": 1248,
+      "description": "Codex公式プラグイン見本集です",
+      "detail": "OpenAI公式のCodexプラグイン見本集で、各プラグインはマニフェストを必須とし、スキルやMCP接続、フックなどを同梱できます。FigmaやNotion、iOSアプリ開発などの実例が並び、マーケットプレイスの置き場まで示します。拡張を配る形そのものが標準化されつつあります。",
+      "narration": "Codex拡張の公式見本集です。スキルや接続を束ねて配る形が、標準になりつつあります。"
     },
     {
       "rank": 2,
-      "fullName": "danieldaeschle/rusty-teams",
-      "name": "rusty-teams",
-      "url": "https://github.com/danieldaeschle/rusty-teams",
-      "language": "Rust",
-      "stars": 2561,
-      "todayStars": 830,
-      "description": "軽いTeams代替クライアントです",
-      "detail": "Rust製の非公式Microsoft Teamsクライアントで、Windows、Linux、macOSで動き、チャットや検索、カレンダーまで扱えます。通話はまだ不安定で、TeamsのWeb用API変更にも弱い点に注意です。個人の効率には効いても、全社導入は慎重にすべきです。",
-      "narration": "Rust製の軽いTeams代替クライアントです。非公式で通話も不安定なため、導入判断は慎重にすべきです。"
-    },
-    {
-      "rank": 3,
-      "fullName": "heygen-com/hyperframes",
-      "name": "hyperframes",
-      "url": "https://github.com/heygen-com/hyperframes",
-      "language": "TypeScript",
-      "stars": 108476,
-      "todayStars": 2126,
-      "description": "HTMLで直せる動画編集基盤です",
-      "detail": "HeyGen公式のAI動画編集基盤で、自分の素材の編集も新規作成も、HTMLを書いてMP4に描画する形で扱います。無料のStudioアプリやClaude Code、Codexから操作できます。製品紹介やSNS動画の修正を、外注先との往復ではなくコードの差分で回せます。",
-      "narration": "HTMLで直せる動画編集基盤です。製品紹介の修正を、外注の往復ではなく差分で回せます。"
-    },
-    {
-      "rank": 4,
-      "fullName": "shanraisshan/claude-code-best-practice",
-      "name": "claude-code-best-practice",
-      "url": "https://github.com/shanraisshan/claude-code-best-practice",
-      "language": "HTML",
-      "stars": 71207,
-      "todayStars": 899,
-      "description": "Claude Code運用の実例集です",
-      "detail": "Claude Codeのサブエージェント、コマンド、スキル、フック、MCPなどを、説明だけでなく実装例つきで集めた実例集です。調査から計画、実行、レビュー、出荷までの開発ワークフローも並びます。チーム導入時の教育と標準化にかかる時間を削れます。",
-      "narration": "Claude Code運用の実例集です。チーム導入時の教育と標準化にかかる時間を削れます。"
-    },
-    {
-      "rank": 5,
       "fullName": "mattpocock/skills",
       "name": "skills",
       "url": "https://github.com/mattpocock/skills",
       "language": "Shell",
-      "stars": 349514,
-      "todayStars": 1313,
+      "stars": 350777,
+      "todayStars": 1347,
       "description": "実務エンジニア向けスキル集です",
-      "detail": "実務で使う小さく組み合わせ可能なエージェント用スキル集で、どのモデルでも使えるとうたいます。要件の聞き取り、共通言語づくり、テスト駆動、コードレビューまでを手順化しています。受託チームの手戻りと、説明のばらつきを減らす材料になります。",
-      "narration": "実務エンジニア向けのスキル集です。要件の聞き取りからレビューまで、手戻りを減らせます。"
+      "detail": "実務で使う小さく組み合わせ可能なエージェント用スキル集で、どのモデルでも使えるとうたいます。要件の聞き取り、共通言語づくり、テスト駆動、コードレビューまでを手順化しています。モデルの差より、仕事の型をどう渡すかが競われています。",
+      "narration": "実務エンジニア向けのスキル集です。モデルの差より、仕事の型の渡し方が競われています。"
+    },
+    {
+      "rank": 3,
+      "fullName": "shanraisshan/claude-code-best-practice",
+      "name": "claude-code-best-practice",
+      "url": "https://github.com/shanraisshan/claude-code-best-practice",
+      "language": "HTML",
+      "stars": 72426,
+      "todayStars": 1265,
+      "description": "Claude Code運用の実例集です",
+      "detail": "Claude Codeのサブエージェント、コマンド、スキル、フック、MCPなどを、説明だけでなく実装例つきで集めた実例集です。調査から計画、実行、レビュー、出荷までの開発ワークフローも並びます。使いこなし自体が共有資産になっています。",
+      "narration": "Claude Code運用の実例集です。使いこなし自体が、みんなで共有する資産になっています。"
+    },
+    {
+      "rank": 4,
+      "fullName": "google-gemini/gemini-skills",
+      "name": "gemini-skills",
+      "url": "https://github.com/google-gemini/gemini-skills",
+      "language": "Python",
+      "stars": 5906,
+      "todayStars": 265,
+      "description": "Gemini API向けスキル集です",
+      "detail": "Gemini APIやSDK、モデルとのやり取りのためのスキル集で、最新仕様や作法をエージェントに渡す狙いです。評価では正しいAPIコード生成が大きく改善したとされます。モデル提供側も、知識の遅れをスキルで埋めに来ています。",
+      "narration": "Gemini API向けのスキル集です。知識の遅れを、提供側もスキルで埋めに来ています。"
+    },
+    {
+      "rank": 5,
+      "fullName": "danieldaeschle/rusty-teams",
+      "name": "rusty-teams",
+      "url": "https://github.com/danieldaeschle/rusty-teams",
+      "language": "Rust",
+      "stars": 3035,
+      "todayStars": 670,
+      "description": "軽いTeams代替クライアントです",
+      "detail": "Rust製の非公式Microsoft Teamsクライアントで、Windows、Linux、macOSで動き、チャットや検索、カレンダーまで扱えます。ローカルMCPでエージェントが返信案を出し、送信は人が行う形です。日常アプリにもエージェント接続が入り始めています。",
+      "narration": "Rust製の軽いTeams代替クライアントです。日常アプリにもエージェント接続が入り始めています。"
     }
   ]
 }
