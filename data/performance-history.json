@@ -12326,12 +12326,12 @@
         },
         "instagram": {
           "status": "in_progress",
-          "phase": "uploading",
+          "phase": "publishing",
           "safeToRetry": false,
           "reason": null,
           "attemptId": "062f8aff-de99-46e9-87be-df3a62a45227",
           "attempts": 2,
-          "updatedAt": "2026-12-17T03:08:50.574Z",
+          "updatedAt": "2026-12-17T03:09:18.617Z",
           "containerId": "18103400543460294",
           "containerIds": [
             "18103382198460294",
