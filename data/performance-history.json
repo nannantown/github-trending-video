@@ -12434,13 +12434,13 @@
           }
         },
         "instagram": {
-          "status": "in_progress",
+          "status": "failed",
           "phase": "uploading",
-          "safeToRetry": false,
-          "reason": null,
+          "safeToRetry": true,
+          "reason": "failed_before_publish",
           "attemptId": "d12e2deb-e5a4-456f-bcbe-2434c8bc0dea",
           "attempts": 1,
-          "updatedAt": "2026-12-17T23:08:22.416Z",
+          "updatedAt": "2026-12-17T23:08:55.180Z",
           "containerId": "18103486718460294",
           "containerIds": [
             "18103486649460294",
