@@ -12420,7 +12420,7 @@
           "safeToRetry": false,
           "attemptId": "8dc97a9b-4848-4161-b0e3-c9c41f5f8995",
           "attempts": 1,
-          "updatedAt": "2026-12-17T23:05:37.394Z",
+          "updatedAt": "2026-12-17T23:05:39.021Z",
           "date": "2026-12-18",
           "videoId": "bnN6CpFR77c",
           "videoUrl": "https://youtube.com/shorts/bnN6CpFR77c",
@@ -12428,13 +12428,17 @@
           "title": "plugins — Codex公式プラグイン見本集です｜GitHub Trending TOP5 12/18",
           "titleTemplate": "top1",
           "openingVariant": "top1",
-          "thumbnail": null
+          "thumbnail": {
+            "error": "The authenticated user doesn't have permissions to upload and set custom video thumbnails.",
+            "reasons": "forbidden"
+          }
         },
         "instagram": {
           "status": "not_started"
         }
       },
-      "ytOpening": "top1"
+      "ytOpening": "top1",
+      "ytThumbnail": "error:forbidden"
     }
   ],
   "optimizationLog": [
