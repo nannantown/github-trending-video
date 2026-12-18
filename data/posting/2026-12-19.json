@@ -6,16 +6,24 @@
   "metadataSha256": "9767fca621c112005700df21fba49c65648405ffa03b59f9e88085e7b51b9cc9",
   "platforms": {
     "youtube": {
-      "status": "in_progress",
-      "phase": "uploading",
+      "status": "succeeded",
+      "phase": "published",
       "safeToRetry": false,
       "attemptId": "2653cef0-d44f-414f-837b-c0b164f90abe",
       "attempts": 1,
-      "updatedAt": "2026-12-18T23:05:30.559Z"
+      "updatedAt": "2026-12-18T23:05:37.061Z",
+      "date": "2026-12-19",
+      "videoId": "0_tRLpWUsXs",
+      "videoUrl": "https://youtube.com/shorts/0_tRLpWUsXs",
+      "uploadedAt": "2026-12-18T23:05:37.061Z",
+      "title": "plugins — Codex公式プラグイン見本集です｜GitHub Trending TOP5 12/19",
+      "titleTemplate": "top1",
+      "openingVariant": "top1",
+      "thumbnail": null
     },
     "instagram": {
       "status": "not_started"
     }
   },
-  "updatedAt": "2026-12-18T23:05:32.494Z"
+  "updatedAt": "2026-12-18T23:05:37.061Z"
 }
