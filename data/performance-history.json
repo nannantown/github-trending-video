@@ -12537,12 +12537,16 @@
         },
         "instagram": {
           "status": "in_progress",
-          "phase": "preparing",
+          "phase": "uploading",
           "safeToRetry": false,
           "reason": null,
           "attemptId": "2577aa65-c52c-4ae6-8aba-fe6d407b4520",
           "attempts": 1,
-          "updatedAt": "2026-12-18T23:05:41.831Z"
+          "updatedAt": "2026-12-18T23:05:44.720Z",
+          "containerId": "18103601864460294",
+          "containerIds": [
+            "18103601864460294"
+          ]
         }
       },
       "ytOpening": "top1",
