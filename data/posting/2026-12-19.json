@@ -26,12 +26,12 @@
     },
     "instagram": {
       "status": "in_progress",
-      "phase": "uploading",
+      "phase": "publishing",
       "safeToRetry": false,
       "reason": null,
       "attemptId": "1cbb9efd-fcbd-4ae1-9456-7ee13fce9304",
       "attempts": 2,
-      "updatedAt": "2026-12-19T03:10:43.959Z",
+      "updatedAt": "2026-12-19T03:11:10.146Z",
       "containerId": "18103626185460294",
       "containerIds": [
         "18103601864460294",
@@ -43,5 +43,5 @@
       ]
     }
   },
-  "updatedAt": "2026-12-19T03:10:43.959Z"
+  "updatedAt": "2026-12-19T03:11:10.146Z"
 }
