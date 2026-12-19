@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18",
+  "updatedAt": "2026-12-20",
   "basedOnVideos": 12,
   "summary": {
     "avgViewsByDay": {
@@ -132,11 +132,11 @@
     ]
   },
   "todayRecommendations": {
-    "date": "2026-12-17",
-    "dayOfWeek": "Thu",
+    "date": "2026-12-20",
+    "dayOfWeek": "Sun",
     "recommendedTemplate": "standard",
-    "method": "business-angle",
-    "methodReason": "直近14日 Meta-PDCA (12-03..12-16、IG有効 n=10) で trend-pattern が IG平均1,131 n=3 で首位、comparison 1,025 n=3 が2位、business-angle 786 n=4 が3位。直近2回 (12-15 trend-pattern / 12-16 comparison) と重なるため上位2つは使えず、Exploit の残り business-angle (柱②) を選定。5本すべて受託・スタートアップ視点の工数換算と導入判断で統一。YT配信死亡モード継続のため IG指標のみで選定。",
+    "method": "comparison",
+    "methodReason": "直近14日 Meta-PDCA (12-06..12-19、IG有効 n=9) で trend-pattern が IG平均1,006 n=2 で首位、comparison 877 n=3 が2位、business-angle 735 n=4 が3位。直近2日 (12-18 / 12-19) とも trend-pattern のため連続選択できず、Exploit の次点 comparison (柱①) を選定。5本すべて配るものの単位の違いで比べる。YT配信死亡モード継続のため IG指標のみで選定。",
     "suggestedExtraHashtags": [
       "OSS",
       "AI",
@@ -145,18 +145,13 @@
       "技術選定",
       "GitHub",
       "Trending",
-      "受託",
-      "スタートアップ",
-      "plugins",
-      "OpenAI",
-      "rusty-teams",
-      "hyperframes",
-      "claude-code-best-practice",
       "skills",
-      "JavaScript",
-      "Rust",
+      "GNM",
+      "cinetic",
+      "knolo-core",
+      "Python",
       "TypeScript",
-      "HTML",
+      "JavaScript",
       "Shell"
     ]
   }
