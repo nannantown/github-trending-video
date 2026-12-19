@@ -1,15 +1,15 @@
 {
-  "date": "2026-12-18",
+  "date": "2026-12-20",
   "discovery": {
-    "method": "trend-pattern",
-    "description": "モデルの賢さより、スキル・プラグイン・接続という仕事の型を配る側が主役になる流れとして5本を読む",
+    "method": "comparison",
+    "description": "5本を、量で探す型・少数を育てる型・モデルや知識そのものを配る型という単位の違いで比べる",
     "sources": [
       "https://github.com/trending",
-      "https://github.com/openai/plugins",
-      "https://github.com/mattpocock/skills",
-      "https://github.com/shanraisshan/claude-code-best-practice",
-      "https://github.com/google-gemini/gemini-skills",
-      "https://github.com/danieldaeschle/rusty-teams"
+      "https://github.com/google/GNM",
+      "https://github.com/Leonxlnx/cinetic",
+      "https://github.com/sickn33/agentic-awesome-skills",
+      "https://github.com/HiveForensics-AI/knolo-core",
+      "https://github.com/mattpocock/skills"
     ],
     "query": "",
     "freshness_hours": 1
@@ -17,63 +17,63 @@
   "projects": [
     {
       "rank": 1,
-      "fullName": "openai/plugins",
-      "name": "plugins",
-      "url": "https://github.com/openai/plugins",
-      "language": "JavaScript",
-      "stars": 11177,
-      "todayStars": 1248,
-      "description": "Codex公式プラグイン見本集です",
-      "detail": "OpenAI公式のCodexプラグイン見本集で、各プラグインはマニフェストを必須とし、スキルやMCP接続、フックなどを同梱できます。FigmaやNotion、iOSアプリ開発などの実例が並び、マーケットプレイスの置き場まで示します。拡張を配る形そのものが標準化されつつあります。",
-      "narration": "Codex拡張の公式見本集です。スキルや接続を束ねて配る形が、標準になりつつあります。"
+      "fullName": "google/GNM",
+      "name": "GNM",
+      "url": "https://github.com/google/GNM",
+      "language": "Python",
+      "stars": 2869,
+      "todayStars": 351,
+      "description": "Google製の3D人体モデル基盤です",
+      "detail": "Googleのパラメトリック3D人体モデルで、頭部モデルGNM Headと、画像や動画から3Dの頭部メッシュを推定するGNM Predictionを公開しています。従来の3Dモーファブルモデルと違い、本人らしさ・表情・姿勢を分けて調整でき、商用利用できるApache 2.0です。",
+      "narration": "Googleの3D人体モデル基盤です。画像や動画から3Dの頭部メッシュを推定できます。"
     },
     {
       "rank": 2,
+      "fullName": "Leonxlnx/cinetic",
+      "name": "cinetic",
+      "url": "https://github.com/Leonxlnx/cinetic",
+      "language": "TypeScript",
+      "stars": 5212,
+      "todayStars": 1319,
+      "description": "コードで紹介映像を作るスキルです",
+      "detail": "コーディングエージェント向けのモーションデザイン用スキルで、台本、アニメーション、音楽に合わせたカット、書き出し確認まで進めます。映像だけでなく変更できるコードも残るのが、配る単位の違いです。",
+      "narration": "紹介映像をコードで作るスキルです。映像と一緒に、直せるコードも残るのが強みです。"
+    },
+    {
+      "rank": 3,
+      "fullName": "sickn33/agentic-awesome-skills",
+      "name": "agentic-awesome-skills",
+      "url": "https://github.com/sickn33/agentic-awesome-skills",
+      "language": "Python",
+      "stars": 52115,
+      "todayStars": 91,
+      "description": "3,800本超のスキル目録です",
+      "detail": "Claude CodeやCodexなど複数のエージェントで使えるスキルを3,800本超集めたライブラリです。AAS Coreではローカルで目録を探し、エージェント自身が候補を選んで導入計画を先に見せます。量の中から探す型の代表です。",
+      "narration": "3,800本超のスキルを集めた目録です。入れる前に、導入計画をプレビューで確認できます。"
+    },
+    {
+      "rank": 4,
+      "fullName": "HiveForensics-AI/knolo-core",
+      "name": "knolo-core",
+      "url": "https://github.com/HiveForensics-AI/knolo-core",
+      "language": "JavaScript",
+      "stars": 433,
+      "todayStars": 21,
+      "description": "知識を検証できる形で渡す基盤です",
+      "detail": "知識を検証可能なKnowledge Imageに詰め、ダイジェストで固定してローカルのMCPで読み込む枠組みです。ベクトルDBを使わず、何を使ったかを領収書のように残せます。検索の根拠を後から確かめたい場面に向きます。",
+      "narration": "知識を検証できる形で渡す基盤です。ベクトルDBなしで、使ったものの領収書を残せます。"
+    },
+    {
+      "rank": 5,
       "fullName": "mattpocock/skills",
       "name": "skills",
       "url": "https://github.com/mattpocock/skills",
       "language": "Shell",
-      "stars": 350777,
-      "todayStars": 1347,
-      "description": "実務エンジニア向けスキル集です",
-      "detail": "実務で使う小さく組み合わせ可能なエージェント用スキル集で、どのモデルでも使えるとうたいます。要件の聞き取り、共通言語づくり、テスト駆動、コードレビューまでを手順化しています。モデルの差より、仕事の型をどう渡すかが競われています。",
-      "narration": "実務エンジニア向けのスキル集です。モデルの差より、仕事の型の渡し方が競われています。"
-    },
-    {
-      "rank": 3,
-      "fullName": "shanraisshan/claude-code-best-practice",
-      "name": "claude-code-best-practice",
-      "url": "https://github.com/shanraisshan/claude-code-best-practice",
-      "language": "HTML",
-      "stars": 72426,
-      "todayStars": 1265,
-      "description": "Claude Code運用の実例集です",
-      "detail": "Claude Codeのサブエージェント、コマンド、スキル、フック、MCPなどを、説明だけでなく実装例つきで集めた実例集です。調査から計画、実行、レビュー、出荷までの開発ワークフローも並びます。使いこなし自体が共有資産になっています。",
-      "narration": "Claude Code運用の実例集です。使いこなし自体が、みんなで共有する資産になっています。"
-    },
-    {
-      "rank": 4,
-      "fullName": "google-gemini/gemini-skills",
-      "name": "gemini-skills",
-      "url": "https://github.com/google-gemini/gemini-skills",
-      "language": "Python",
-      "stars": 5906,
-      "todayStars": 265,
-      "description": "Gemini API向けスキル集です",
-      "detail": "Gemini APIやSDK、モデルとのやり取りのためのスキル集で、最新仕様や作法をエージェントに渡す狙いです。評価では正しいAPIコード生成が大きく改善したとされます。モデル提供側も、知識の遅れをスキルで埋めに来ています。",
-      "narration": "Gemini API向けのスキル集です。知識の遅れを、提供側もスキルで埋めに来ています。"
-    },
-    {
-      "rank": 5,
-      "fullName": "danieldaeschle/rusty-teams",
-      "name": "rusty-teams",
-      "url": "https://github.com/danieldaeschle/rusty-teams",
-      "language": "Rust",
-      "stars": 3035,
-      "todayStars": 670,
-      "description": "軽いTeams代替クライアントです",
-      "detail": "Rust製の非公式Microsoft Teamsクライアントで、Windows、Linux、macOSで動き、チャットや検索、カレンダーまで扱えます。ローカルMCPでエージェントが返信案を出し、送信は人が行う形です。日常アプリにもエージェント接続が入り始めています。",
-      "narration": "Rust製の軽いTeams代替クライアントです。日常アプリにもエージェント接続が入り始めています。"
+      "stars": 352999,
+      "todayStars": 1170,
+      "description": "実務エンジニア向けの小さなスキル集です",
+      "detail": "小さく組み合わせ可能な実務スキル集で、要件の聞き取り、共通言語づくり、テスト駆動、コードレビューまでを扱います。量で探す目録型と違い、少数を組み合わせて自分のものに育てていく型です。",
+      "narration": "小さく組み合わせ可能な実務スキル集です。量より、組み合わせて自分の型に育てる設計です。"
     }
   ]
 }
