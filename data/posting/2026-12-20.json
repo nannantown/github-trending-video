@@ -25,13 +25,13 @@
       }
     },
     "instagram": {
-      "status": "failed",
-      "phase": "uploading",
-      "safeToRetry": true,
-      "reason": "failed_before_publish",
-      "attemptId": "f9427a3d-f490-4509-b8e4-a955babba096",
-      "attempts": 1,
-      "updatedAt": "2026-12-19T23:09:45.030Z",
+      "status": "in_progress",
+      "phase": "preparing",
+      "safeToRetry": false,
+      "reason": null,
+      "attemptId": "c36d75e8-6238-486e-ad0f-97b0fa062913",
+      "attempts": 2,
+      "updatedAt": "2026-12-20T03:07:44.584Z",
       "containerId": "18103735526460294",
       "containerIds": [
         "18103735295460294",
@@ -40,5 +40,5 @@
       ]
     }
   },
-  "updatedAt": "2026-12-19T23:09:45.030Z"
+  "updatedAt": "2026-12-20T03:07:44.584Z"
 }
