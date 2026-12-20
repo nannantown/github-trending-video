@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20",
+  "updatedAt": "2026-12-21",
   "basedOnVideos": 12,
   "summary": {
     "avgViewsByDay": {
@@ -132,11 +132,11 @@
     ]
   },
   "todayRecommendations": {
-    "date": "2026-12-20",
-    "dayOfWeek": "Sun",
+    "date": "2026-12-21",
+    "dayOfWeek": "Mon",
     "recommendedTemplate": "standard",
-    "method": "comparison",
-    "methodReason": "直近14日 Meta-PDCA (12-06..12-19、IG有効 n=9) で trend-pattern が IG平均1,006 n=2 で首位、comparison 877 n=3 が2位、business-angle 735 n=4 が3位。直近2日 (12-18 / 12-19) とも trend-pattern のため連続選択できず、Exploit の次点 comparison (柱①) を選定。5本すべて配るものの単位の違いで比べる。YT配信死亡モード継続のため IG指標のみで選定。",
+    "method": "business-angle",
+    "methodReason": "直近14日 Meta-PDCA (12-07..12-20、IG有効 n=9) で trend-pattern が IG平均1,188 n=3 で首位、comparison 893 n=3 が2位、business-angle 810 n=3 が3位。直近2日 (12-19 trend-pattern / 12-20 comparison) は連続選択できないため、Exploit の次点 business-angle (柱②) を選定。5本すべて受託・スタートアップで減る費用・工数で切る。YT配信死亡モード継続のため IG指標のみで選定。",
     "suggestedExtraHashtags": [
       "OSS",
       "AI",
@@ -145,14 +145,17 @@
       "技術選定",
       "GitHub",
       "Trending",
-      "skills",
+      "受託",
+      "スタートアップ",
       "GNM",
-      "cinetic",
       "knolo-core",
+      "cinetic",
+      "ag-ui",
+      "jcode",
       "Python",
-      "TypeScript",
       "JavaScript",
-      "Shell"
+      "TypeScript",
+      "Rust"
     ]
   }
 }

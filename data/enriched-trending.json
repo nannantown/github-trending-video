@@ -1,15 +1,15 @@
 {
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "discovery": {
-    "method": "comparison",
-    "description": "5本を、量で探す型・少数を育てる型・モデルや知識そのものを配る型という単位の違いで比べる",
+    "method": "business-angle",
+    "description": "5本を、受託・スタートアップで使うときに何の費用や工数が減るかで切る",
     "sources": [
       "https://github.com/trending",
       "https://github.com/google/GNM",
-      "https://github.com/Leonxlnx/cinetic",
-      "https://github.com/sickn33/agentic-awesome-skills",
       "https://github.com/HiveForensics-AI/knolo-core",
-      "https://github.com/mattpocock/skills"
+      "https://github.com/Leonxlnx/cinetic",
+      "https://github.com/ag-ui-protocol/ag-ui",
+      "https://github.com/1jehuang/jcode"
     ],
     "query": "",
     "freshness_hours": 1
@@ -21,59 +21,59 @@
       "name": "GNM",
       "url": "https://github.com/google/GNM",
       "language": "Python",
-      "stars": 2869,
-      "todayStars": 351,
-      "description": "Google製の3D人体モデル基盤です",
-      "detail": "Googleのパラメトリック3D人体モデルで、頭部モデルGNM Headと、画像や動画から3Dの頭部メッシュを推定するGNM Predictionを公開しています。従来の3Dモーファブルモデルと違い、本人らしさ・表情・姿勢を分けて調整でき、商用利用できるApache 2.0です。",
-      "narration": "Googleの3D人体モデル基盤です。画像や動画から3Dの頭部メッシュを推定できます。"
+      "stars": 4108,
+      "todayStars": 1240,
+      "description": "商用可の3D人体モデル基盤です",
+      "detail": "Googleのパラメトリック3D人体モデルで、頭部モデルと画像・動画からの推定をApache 2.0で公開しています。本人らしさ・表情・姿勢を分けて調整でき、アバター制作の土台をライセンス交渉なしで自社に持てます。",
+      "narration": "商用利用できるGoogleの3D人体モデルです。アバター制作の土台を、ライセンス交渉なしで持てます。"
     },
     {
       "rank": 2,
-      "fullName": "Leonxlnx/cinetic",
-      "name": "cinetic",
-      "url": "https://github.com/Leonxlnx/cinetic",
-      "language": "TypeScript",
-      "stars": 5212,
-      "todayStars": 1319,
-      "description": "コードで紹介映像を作るスキルです",
-      "detail": "コーディングエージェント向けのモーションデザイン用スキルで、台本、アニメーション、音楽に合わせたカット、書き出し確認まで進めます。映像だけでなく変更できるコードも残るのが、配る単位の違いです。",
-      "narration": "紹介映像をコードで作るスキルです。映像と一緒に、直せるコードも残るのが強みです。"
-    },
-    {
-      "rank": 3,
-      "fullName": "sickn33/agentic-awesome-skills",
-      "name": "agentic-awesome-skills",
-      "url": "https://github.com/sickn33/agentic-awesome-skills",
-      "language": "Python",
-      "stars": 52115,
-      "todayStars": 91,
-      "description": "3,800本超のスキル目録です",
-      "detail": "Claude CodeやCodexなど複数のエージェントで使えるスキルを3,800本超集めたライブラリです。AAS Coreではローカルで目録を探し、エージェント自身が候補を選んで導入計画を先に見せます。量の中から探す型の代表です。",
-      "narration": "3,800本超のスキルを集めた目録です。入れる前に、導入計画をプレビューで確認できます。"
-    },
-    {
-      "rank": 4,
       "fullName": "HiveForensics-AI/knolo-core",
       "name": "knolo-core",
       "url": "https://github.com/HiveForensics-AI/knolo-core",
       "language": "JavaScript",
-      "stars": 433,
-      "todayStars": 21,
-      "description": "知識を検証できる形で渡す基盤です",
-      "detail": "知識を検証可能なKnowledge Imageに詰め、ダイジェストで固定してローカルのMCPで読み込む枠組みです。ベクトルDBを使わず、何を使ったかを領収書のように残せます。検索の根拠を後から確かめたい場面に向きます。",
-      "narration": "知識を検証できる形で渡す基盤です。ベクトルDBなしで、使ったものの領収書を残せます。"
+      "stars": 764,
+      "todayStars": 327,
+      "description": "顧客知識を資産として渡せる基盤です",
+      "detail": "知識を検証可能なKnowledge Imageに詰め、ダイジェストで固定してMCPで読み込む枠組みです。ベクトルDBなしで使った根拠の領収書が残るため、顧客データを預かる案件でも説明責任を果たしやすくなります。",
+      "narration": "顧客の知識を検証できる形で渡す基盤です。使った根拠が残り、案件の説明責任を果たしやすくなります。"
+    },
+    {
+      "rank": 3,
+      "fullName": "Leonxlnx/cinetic",
+      "name": "cinetic",
+      "url": "https://github.com/Leonxlnx/cinetic",
+      "language": "TypeScript",
+      "stars": 6746,
+      "todayStars": 1369,
+      "description": "紹介映像の外注を内製化するスキルです",
+      "detail": "コーディングエージェント向けのモーションデザイン用スキルで、台本から音楽に合わせたカット、書き出し確認まで進めます。映像と直せるコードが残るため、製品紹介動画の修正を外注に戻さず社内で回せます。",
+      "narration": "製品紹介映像をコードで作るスキルです。直せるコードが残り、修正の外注費を社内で吸収できます。"
+    },
+    {
+      "rank": 4,
+      "fullName": "ag-ui-protocol/ag-ui",
+      "name": "ag-ui",
+      "url": "https://github.com/ag-ui-protocol/ag-ui",
+      "language": "TypeScript",
+      "stars": 23308,
+      "todayStars": 57,
+      "description": "エージェントと画面をつなぐ共通規格です",
+      "detail": "AIエージェントと利用者向けアプリをつなぐイベント型プロトコルで、1.0仕様が安定版になりました。ストリーミングや人間の承認、共有状態を共通形式にできるため、受託ごとに画面連携を組み直す工数を減らせます。",
+      "narration": "エージェントと画面をつなぐ共通規格です。案件ごとに連携を組み直す工数を減らせます。"
     },
     {
       "rank": 5,
-      "fullName": "mattpocock/skills",
-      "name": "skills",
-      "url": "https://github.com/mattpocock/skills",
-      "language": "Shell",
-      "stars": 352999,
-      "todayStars": 1170,
-      "description": "実務エンジニア向けの小さなスキル集です",
-      "detail": "小さく組み合わせ可能な実務スキル集で、要件の聞き取り、共通言語づくり、テスト駆動、コードレビューまでを扱います。量で探す目録型と違い、少数を組み合わせて自分のものに育てていく型です。",
-      "narration": "小さく組み合わせ可能な実務スキル集です。量より、組み合わせて自分の型に育てる設計です。"
+      "fullName": "1jehuang/jcode",
+      "name": "jcode",
+      "url": "https://github.com/1jehuang/jcode",
+      "language": "Rust",
+      "stars": 23024,
+      "todayStars": 180,
+      "description": "並行開発を軽く回すRust製基盤です",
+      "detail": "Rust製のコーディングエージェント基盤で、共有プロセスで複数エージェントを並行実行し、同じリポ内の衝突も調整します。公式測定では10セッションでも62MiBほどで、1台で並行開発を回す費用対効果が狙えます。",
+      "narration": "複数エージェントを軽く並行実行する基盤です。1台の開発機で、並行作業の幅を広げられます。"
     }
   ]
 }
