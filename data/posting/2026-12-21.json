@@ -6,16 +6,24 @@
   "metadataSha256": "53bcf85b16c9938080a3d88539a6eee33be24d8fcfc26cf0b34e0e1bffecd4de",
   "platforms": {
     "youtube": {
-      "status": "in_progress",
-      "phase": "uploading",
+      "status": "succeeded",
+      "phase": "published",
       "safeToRetry": false,
       "attemptId": "6eff7de4-28e9-42ed-952a-aef53fa39016",
       "attempts": 1,
-      "updatedAt": "2026-12-20T23:06:17.957Z"
+      "updatedAt": "2026-12-20T23:06:23.094Z",
+      "date": "2026-12-21",
+      "videoId": "rjoMWKYJD8I",
+      "videoUrl": "https://youtube.com/shorts/rjoMWKYJD8I",
+      "uploadedAt": "2026-12-20T23:06:23.093Z",
+      "title": "GNM — 商用可の3D人体モデル基盤です｜GitHub Trending TOP5 12/21",
+      "titleTemplate": "top1",
+      "openingVariant": "top1",
+      "thumbnail": null
     },
     "instagram": {
       "status": "not_started"
     }
   },
-  "updatedAt": "2026-12-20T23:06:20.021Z"
+  "updatedAt": "2026-12-20T23:06:23.094Z"
 }
