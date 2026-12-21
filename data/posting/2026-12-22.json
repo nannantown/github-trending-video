@@ -6,11 +6,16 @@
   "metadataSha256": "1535cb10ff3b4321cca6235bda8fecb6f1a63517667fe4cce606ba2e75b22e13",
   "platforms": {
     "youtube": {
-      "status": "not_started"
+      "status": "in_progress",
+      "phase": "uploading",
+      "safeToRetry": false,
+      "attemptId": "e7268f8c-d9f8-4e3b-8e26-8130f3cbe278",
+      "attempts": 1,
+      "updatedAt": "2026-12-21T23:06:28.804Z"
     },
     "instagram": {
       "status": "not_started"
     }
   },
-  "updatedAt": "2026-12-21T23:06:23.749Z"
+  "updatedAt": "2026-12-21T23:06:28.804Z"
 }
