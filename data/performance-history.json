@@ -12844,7 +12844,7 @@
           "safeToRetry": false,
           "attemptId": "e7268f8c-d9f8-4e3b-8e26-8130f3cbe278",
           "attempts": 1,
-          "updatedAt": "2026-12-21T23:06:34.577Z",
+          "updatedAt": "2026-12-21T23:06:36.183Z",
           "date": "2026-12-22",
           "videoId": "m9_ZfTlq_AQ",
           "videoUrl": "https://youtube.com/shorts/m9_ZfTlq_AQ",
@@ -12852,13 +12852,17 @@
           "title": "cinetic — 映像もコードで所有する時代です｜GitHub Trending TOP5 12/22",
           "titleTemplate": "top1",
           "openingVariant": "top1",
-          "thumbnail": null
+          "thumbnail": {
+            "error": "The authenticated user doesn't have permissions to upload and set custom video thumbnails.",
+            "reasons": "forbidden"
+          }
         },
         "instagram": {
           "status": "not_started"
         }
       },
-      "ytOpening": "top1"
+      "ytOpening": "top1",
+      "ytThumbnail": "error:forbidden"
     }
   ],
   "optimizationLog": [
