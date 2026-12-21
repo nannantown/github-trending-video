@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "journalId": "76b3df17-b8af-4d1d-9451-1fed9297069a",
+  "date": "2026-12-22",
+  "videoSha256": "8f0d5939c52fe2e6592d06ffc0bb86196adf67494e34e199c235863036444b95",
+  "metadataSha256": "1535cb10ff3b4321cca6235bda8fecb6f1a63517667fe4cce606ba2e75b22e13",
+  "platforms": {
+    "youtube": {
+      "status": "not_started"
+    },
+    "instagram": {
+      "status": "not_started"
+    }
+  },
+  "updatedAt": "2026-12-21T23:06:23.749Z"
+}
