@@ -1,15 +1,15 @@
 {
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "discovery": {
-    "method": "business-angle",
-    "description": "5本を、受託・スタートアップで使うときに何の費用や工数が減るかで切る",
+    "method": "trend-pattern",
+    "description": "5本を、AIをクラウド任せにせず手元で所有・運用できる形に寄せる流れで切る",
     "sources": [
       "https://github.com/trending",
-      "https://github.com/google/GNM",
-      "https://github.com/HiveForensics-AI/knolo-core",
       "https://github.com/Leonxlnx/cinetic",
-      "https://github.com/ag-ui-protocol/ag-ui",
-      "https://github.com/1jehuang/jcode"
+      "https://github.com/google/GNM",
+      "https://github.com/openhackai/OpenHack",
+      "https://github.com/debpalash/VoiceStudio",
+      "https://github.com/fastrepl/anarlog"
     ],
     "query": "",
     "freshness_hours": 1
@@ -17,63 +17,63 @@
   "projects": [
     {
       "rank": 1,
-      "fullName": "google/GNM",
-      "name": "GNM",
-      "url": "https://github.com/google/GNM",
-      "language": "Python",
-      "stars": 4108,
-      "todayStars": 1240,
-      "description": "商用可の3D人体モデル基盤です",
-      "detail": "Googleのパラメトリック3D人体モデルで、頭部モデルと画像・動画からの推定をApache 2.0で公開しています。本人らしさ・表情・姿勢を分けて調整でき、アバター制作の土台をライセンス交渉なしで自社に持てます。",
-      "narration": "商用利用できるGoogleの3D人体モデルです。アバター制作の土台を、ライセンス交渉なしで持てます。"
-    },
-    {
-      "rank": 2,
-      "fullName": "HiveForensics-AI/knolo-core",
-      "name": "knolo-core",
-      "url": "https://github.com/HiveForensics-AI/knolo-core",
-      "language": "JavaScript",
-      "stars": 764,
-      "todayStars": 327,
-      "description": "顧客知識を資産として渡せる基盤です",
-      "detail": "知識を検証可能なKnowledge Imageに詰め、ダイジェストで固定してMCPで読み込む枠組みです。ベクトルDBなしで使った根拠の領収書が残るため、顧客データを預かる案件でも説明責任を果たしやすくなります。",
-      "narration": "顧客の知識を検証できる形で渡す基盤です。使った根拠が残り、案件の説明責任を果たしやすくなります。"
-    },
-    {
-      "rank": 3,
       "fullName": "Leonxlnx/cinetic",
       "name": "cinetic",
       "url": "https://github.com/Leonxlnx/cinetic",
       "language": "TypeScript",
-      "stars": 6746,
-      "todayStars": 1369,
-      "description": "紹介映像の外注を内製化するスキルです",
-      "detail": "コーディングエージェント向けのモーションデザイン用スキルで、台本から音楽に合わせたカット、書き出し確認まで進めます。映像と直せるコードが残るため、製品紹介動画の修正を外注に戻さず社内で回せます。",
-      "narration": "製品紹介映像をコードで作るスキルです。直せるコードが残り、修正の外注費を社内で吸収できます。"
+      "stars": 8713,
+      "todayStars": 1926,
+      "description": "映像もコードで所有する時代です",
+      "detail": "コーディングエージェント向けのモーションデザイン用スキルで、台本、アニメーション、音楽に合わせたカット、書き出し確認まで進めます。完成映像だけでなく直せるコードが手元に残る点が、生成サービス任せとの違いです。",
+      "narration": "製品映像をエージェントとコードで作るスキルです。完成品だけでなく、直せるコードが手元に残ります。"
+    },
+    {
+      "rank": 2,
+      "fullName": "google/GNM",
+      "name": "GNM",
+      "url": "https://github.com/google/GNM",
+      "language": "Python",
+      "stars": 6475,
+      "todayStars": 1839,
+      "description": "3D人体モデルも開かれる流れです",
+      "detail": "Googleのパラメトリック3D人体モデルで、12月21日に頭・体・手を一体で扱うGNM Bodyのプレビューが公開されました。Apache 2.0で商用利用もでき、アバター制作の土台を自社で持てる流れが強まっています。",
+      "narration": "Googleの3D人体モデルに、頭・体・手のプレビューが加わりました。商用利用でき、土台を自社で持てます。"
+    },
+    {
+      "rank": 3,
+      "fullName": "openhackai/OpenHack",
+      "name": "OpenHack",
+      "url": "https://github.com/openhackai/OpenHack",
+      "language": "TypeScript",
+      "stars": 4000,
+      "todayStars": 1134,
+      "description": "攻撃検証まで手元で回す流れです",
+      "detail": "ローカルで動くAIセキュリティ検査で、ソースコードのレビューと、許可を得たWebアプリへのペネトレーションテストを行います。指摘は別のエージェントが再現し、実行できる証拠付きで残るため、確認の手間を減らせます。",
+      "narration": "AIで攻撃検証まで手元で回す検査基盤です。指摘は再現され、実行できる証拠付きで残ります。"
     },
     {
       "rank": 4,
-      "fullName": "ag-ui-protocol/ag-ui",
-      "name": "ag-ui",
-      "url": "https://github.com/ag-ui-protocol/ag-ui",
-      "language": "TypeScript",
-      "stars": 23308,
-      "todayStars": 57,
-      "description": "エージェントと画面をつなぐ共通規格です",
-      "detail": "AIエージェントと利用者向けアプリをつなぐイベント型プロトコルで、1.0仕様が安定版になりました。ストリーミングや人間の承認、共有状態を共通形式にできるため、受託ごとに画面連携を組み直す工数を減らせます。",
-      "narration": "エージェントと画面をつなぐ共通規格です。案件ごとに連携を組み直す工数を減らせます。"
+      "fullName": "debpalash/VoiceStudio",
+      "name": "VoiceStudio",
+      "url": "https://github.com/debpalash/VoiceStudio",
+      "language": "Python",
+      "stars": 133041,
+      "todayStars": 1640,
+      "description": "音声制作も手元で完結する流れです",
+      "detail": "ElevenLabsの代替をうたう完全ローカルの音声制作環境で、声の複製、声の設計、動画の吹き替え、文字起こし、オーディオブック作成を646言語で扱います。ただしモデル重みのライセンスはモデルごとに確認が必要です。",
+      "narration": "音声制作を手元のパソコンで完結させる環境です。声の複製から吹き替えまで646言語で扱えます。"
     },
     {
       "rank": 5,
-      "fullName": "1jehuang/jcode",
-      "name": "jcode",
-      "url": "https://github.com/1jehuang/jcode",
+      "fullName": "fastrepl/anarlog",
+      "name": "anarlog",
+      "url": "https://github.com/fastrepl/anarlog",
       "language": "Rust",
-      "stars": 23024,
-      "todayStars": 180,
-      "description": "並行開発を軽く回すRust製基盤です",
-      "detail": "Rust製のコーディングエージェント基盤で、共有プロセスで複数エージェントを並行実行し、同じリポ内の衝突も調整します。公式測定では10セッションでも62MiBほどで、1台で並行開発を回す費用対効果が狙えます。",
-      "narration": "複数エージェントを軽く並行実行する基盤です。1台の開発機で、並行作業の幅を広げられます。"
+      "stars": 12480,
+      "todayStars": 793,
+      "description": "会議メモも預けないで使う流れです",
+      "detail": "Granolaの代替をうたうローカル優先のAI会議メモで、ボットを会議に入れず端末の音声を取り、メモと文字起こしを手元のSQLiteに残します。使うAIも自分のキーやローカルモデルから選べ、クラウドは任意です。",
+      "narration": "会議にボットを入れないAIメモです。記録は手元のデータベースに残り、預けずに使えます。"
     }
   ]
 }
