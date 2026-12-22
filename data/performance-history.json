@@ -12858,13 +12858,13 @@
           }
         },
         "instagram": {
-          "status": "failed",
-          "phase": "uploading",
-          "safeToRetry": true,
-          "reason": "failed_before_publish",
-          "attemptId": "b507964d-c851-427b-8c7c-b656b515de7a",
-          "attempts": 2,
-          "updatedAt": "2026-12-22T03:10:56.865Z",
+          "status": "in_progress",
+          "phase": "preparing",
+          "safeToRetry": false,
+          "reason": null,
+          "attemptId": "1fd00d9a-961f-4068-86be-8fdcf020126c",
+          "attempts": 3,
+          "updatedAt": "2026-12-22T05:07:50.192Z",
           "containerId": "18103976945460294",
           "containerIds": [
             "18103958276460294",
