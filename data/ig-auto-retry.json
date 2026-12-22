@@ -156,10 +156,10 @@
     "lastAttemptAt": "2026-12-20T05:07:53.295Z"
   },
   "20261222": {
-    "attempts": 1,
+    "attempts": 2,
     "failures": [
       "ProcessingFailedError"
     ],
-    "lastAttemptAt": "2026-12-22T03:07:39.429Z"
+    "lastAttemptAt": "2026-12-22T05:07:48.813Z"
   }
 }
