@@ -163,5 +163,10 @@
     ],
     "lastAttemptAt": "2026-12-22T05:07:48.813Z",
     "stopped": "ProcessingFailedError on the last 2 automatic attempts — the video or the account, not a passing glitch. Not retried automatically."
+  },
+  "20261223": {
+    "attempts": 1,
+    "failures": [],
+    "lastAttemptAt": "2026-12-23T03:07:41.333Z"
   }
 }
