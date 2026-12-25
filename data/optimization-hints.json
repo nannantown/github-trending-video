@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25",
+  "updatedAt": "2026-12-26",
   "basedOnVideos": 13,
   "summary": {
     "avgViewsByDay": {
@@ -132,11 +132,11 @@
     ]
   },
   "todayRecommendations": {
-    "date": "2026-12-25",
-    "dayOfWeek": "Thu",
+    "date": "2026-12-26",
+    "dayOfWeek": "Sat",
     "recommendedTemplate": "standard",
-    "method": "comparison",
-    "methodReason": "直近14日 Meta-PDCA (12-11..12-24、IG有効 n=10) で trend-pattern が IG平均1,625・saved平均15.0で首位、comparison 1,287が2位、business-angle 863が3位。直近2日 (12-22 / 12-23) がともに trend-pattern のため連続を避け、Exploit 枠で2位の comparison (柱①) を選定。5本すべて類似の仕組みや従来のやり方との違いで切る。YT配信死亡モード継続のため IG指標のみで選定。",
+    "method": "trend-pattern",
+    "methodReason": "直近14日 Meta-PDCA (12-12..12-25、IG有効 n=9) で trend-pattern が IG平均1,625・saved平均15.0で首位。昨日 12-25 は comparison で連続にもならず、Exploit 枠で trend-pattern (柱①) を選定。今日の5本は全てAIエージェント関連で、個人の情報収集から本番運用までの流れで統一できる。YT配信死亡モード継続のため IG指標のみで選定。今週は 12-21 に business-angle (柱②) を投入済み。",
     "suggestedExtraHashtags": [
       "OSS",
       "AI",
@@ -145,15 +145,16 @@
       "技術選定",
       "GitHub",
       "Trending",
-      "AgentSkills",
-      "ui-ux-pro-max-skill",
+      "Agent",
+      "Horizon",
+      "dsh-Go",
       "demolab",
-      "skills",
-      "NOCA",
-      "pi",
+      "open-code-review",
+      "mlflow",
       "Python",
+      "Dart",
       "JavaScript",
-      "TypeScript"
+      "Go"
     ]
   }
 }
