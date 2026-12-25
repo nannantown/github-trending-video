@@ -13052,7 +13052,7 @@
           "safeToRetry": false,
           "attemptId": "4f7e465d-a893-4580-b884-8e93e786ca0c",
           "attempts": 1,
-          "updatedAt": "2026-12-25T23:05:19.620Z",
+          "updatedAt": "2026-12-25T23:05:21.196Z",
           "date": "2026-12-26",
           "videoId": "b_V1kXlou_4",
           "videoUrl": "https://youtube.com/shorts/b_V1kXlou_4",
@@ -13060,13 +13060,17 @@
           "title": "Horizon — AIが毎朝届ける自分専用のニュースレーダーです｜GitHub Trending TOP5 12/26",
           "titleTemplate": "top1",
           "openingVariant": "top1",
-          "thumbnail": null
+          "thumbnail": {
+            "error": "The authenticated user doesn't have permissions to upload and set custom video thumbnails.",
+            "reasons": "forbidden"
+          }
         },
         "instagram": {
           "status": "not_started"
         }
       },
-      "ytOpening": "top1"
+      "ytOpening": "top1",
+      "ytThumbnail": "error:forbidden"
     }
   ],
   "optimizationLog": [
