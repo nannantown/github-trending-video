@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-22",
-  "basedOnVideos": 12,
+  "updatedAt": "2026-12-25",
+  "basedOnVideos": 13,
   "summary": {
     "avgViewsByDay": {
       "Mon": 61,
@@ -132,11 +132,11 @@
     ]
   },
   "todayRecommendations": {
-    "date": "2026-12-22",
-    "dayOfWeek": "Tue",
+    "date": "2026-12-25",
+    "dayOfWeek": "Thu",
     "recommendedTemplate": "standard",
-    "method": "trend-pattern",
-    "methodReason": "直近14日 Meta-PDCA (12-08..12-21、IG有効 n=9) で trend-pattern が IG平均1,592・saved平均16.50 (IG有効 n=2) で首位、comparison 1,021 n=4 が2位、business-angle 833 n=3 が3位。直近2日 (12-20 comparison / 12-21 business-angle) と重ならないため Exploit 枠で trend-pattern (柱④) を選定。5本すべてAIをクラウド任せにせず手元で所有・運用できる形に寄せる流れで切る。YT配信死亡モード継続のため IG指標のみで選定。",
+    "method": "comparison",
+    "methodReason": "直近14日 Meta-PDCA (12-11..12-24、IG有効 n=10) で trend-pattern が IG平均1,625・saved平均15.0で首位、comparison 1,287が2位、business-angle 863が3位。直近2日 (12-22 / 12-23) がともに trend-pattern のため連続を避け、Exploit 枠で2位の comparison (柱①) を選定。5本すべて類似の仕組みや従来のやり方との違いで切る。YT配信死亡モード継続のため IG指標のみで選定。",
     "suggestedExtraHashtags": [
       "OSS",
       "AI",
@@ -145,15 +145,15 @@
       "技術選定",
       "GitHub",
       "Trending",
-      "ローカルAI",
-      "cinetic",
-      "GNM",
-      "OpenHack",
-      "VoiceStudio",
-      "anarlog",
-      "TypeScript",
+      "AgentSkills",
+      "ui-ux-pro-max-skill",
+      "demolab",
+      "skills",
+      "NOCA",
+      "pi",
       "Python",
-      "Rust"
+      "JavaScript",
+      "TypeScript"
     ]
   }
 }
