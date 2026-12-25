@@ -1,15 +1,15 @@
 {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "discovery": {
-    "method": "comparison",
-    "description": "5本を類似の仕組みや従来のやり方と比べ、選び分けの目安で切る",
+    "method": "trend-pattern",
+    "description": "5本ともAIエージェントが日常と実務に入る流れで切り、個人の情報収集から本番運用までを並べる",
     "sources": [
       "https://github.com/trending",
-      "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "https://github.com/Thysrael/Horizon",
+      "https://github.com/ccch1mneyyy/dsh-Go",
       "https://github.com/google-gemini/demolab",
-      "https://github.com/google/skills",
-      "https://github.com/NVIDIA/NOCA",
-      "https://github.com/earendil-works/pi"
+      "https://github.com/alibaba/open-code-review",
+      "https://github.com/mlflow/mlflow"
     ],
     "query": "",
     "freshness_hours": 1
@@ -17,63 +17,63 @@
   "projects": [
     {
       "rank": 1,
-      "fullName": "nextlevelbuilder/ui-ux-pro-max-skill",
-      "name": "ui-ux-pro-max-skill",
-      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "fullName": "Thysrael/Horizon",
+      "name": "Horizon",
+      "url": "https://github.com/Thysrael/Horizon",
       "language": "Python",
-      "stars": 170034,
-      "todayStars": 1251,
-      "description": "似たスキルとの違いは業種別の判断です",
-      "detail": "AIにデザインの判断材料を与えるスキルで、194業種の推論ルールや80種のスタイルから、配色や書体まで設計システム一式を出します。汎用プロンプトとの違いは、業種ごとに避けるべき型まで決めている点です。",
-      "narration": "デザイン判断をAIに渡すスキルです。汎用の頼み方と違い、業種別の避ける型まで決めています。"
+      "stars": 17938,
+      "todayStars": 950,
+      "description": "AIが毎朝届ける自分専用のニュースレーダーです",
+      "detail": "RSSやHacker Newsなど多方面の情報を集め、関心に合わせた評価基準で選び直して毎朝のブリーフィングにまとめます。情報源が増えるほど選別をAIに任せる流れを映す1本だと言えます。",
+      "narration": "AIが毎朝届ける自分専用のニュースレーダーです。集めるより、関心で選び直す仕組みが今の流れです。"
     },
     {
       "rank": 2,
+      "fullName": "ccch1mneyyy/dsh-Go",
+      "name": "dsh-Go",
+      "url": "https://github.com/ccch1mneyyy/dsh-Go",
+      "language": "Dart",
+      "stars": 77526,
+      "todayStars": 2375,
+      "description": "スマホでエージェントを動かすクライアントです",
+      "detail": "DeepSeek HarnessやClaude Codeなどをスマホで動かし、PCのエージェントも遠隔で操作できるコミュニティ製クライアントです。エージェントが机の前からポケットへ移る流れを示します。",
+      "narration": "スマホでコーディングエージェントを動かすアプリです。PCを遠隔操作でき、持ち歩く流れが進んでいます。"
+    },
+    {
+      "rank": 3,
       "fullName": "google-gemini/demolab",
       "name": "demolab",
       "url": "https://github.com/google-gemini/demolab",
       "language": "JavaScript",
-      "stars": 9393,
-      "todayStars": 560,
-      "description": "大規模カタログと違う少数精鋭の実験場です",
-      "detail": "Geminiチームが作ったスキルの実験場で、深い調査やフロントエンドデザインなど4本に絞っています。Googleの大規模カタログと違い、デモを再現する用途に磨いた少数精鋭で、フロントエンドデザインはスキル無しより好まれたと評価されています。",
-      "narration": "Geminiチームのスキル実験場です。大規模カタログと違い、デモ再現用に磨いた少数に絞っています。"
-    },
-    {
-      "rank": 3,
-      "fullName": "google/skills",
-      "name": "skills",
-      "url": "https://github.com/google/skills",
-      "language": "Python",
-      "stars": 27449,
-      "todayStars": 267,
-      "description": "単発スキルと違う製品横断のカタログです",
-      "detail": "Google製品とGoogle Cloud向けのAgent Skillsを集めた公式カタログで、認証からGKE、BigQueryまで分野別に大量のスキルを並べます。単発のスキル配布と違い、必要な1本だけ選んで入れられる点が導入の目安です。",
-      "narration": "Google製品向けスキルの公式カタログです。単発配布と違い、必要な1本だけ選んで入れられます。"
+      "stars": 10137,
+      "todayStars": 870,
+      "description": "Geminiのデモを再現するスキルの実験場です",
+      "detail": "Geminiチームがデモを作る過程で使ったスキルやプロンプト、スクリプトを公開し、同じ結果を再現できるようにした実験場です。モデルの凄さより再現手順を配る流れが広がっていると言えます。",
+      "narration": "Geminiのデモを再現するスキルの実験場です。結果だけでなく、手順まで配る流れが広がっています。"
     },
     {
       "rank": 4,
-      "fullName": "NVIDIA/NOCA",
-      "name": "NOCA",
-      "url": "https://github.com/NVIDIA/NOCA",
-      "language": "Python",
-      "stars": 12310,
-      "todayStars": 1669,
-      "description": "隔離して動かす点が従来方式と違う基盤です",
-      "detail": "NVIDIAのコンピュータ操作エージェントで、対象マシンを隔離し、OpenShellサンドボックス内のエージェントが画面や端末を操作します。自分のPCで直接動かす方式と違い、権限の承認や記録を残しながら実験できる点が比較の軸です。",
-      "narration": "隔離したマシンでPC操作を試す基盤です。直接動かす方式と違い、承認や記録を残せます。"
+      "fullName": "alibaba/open-code-review",
+      "name": "open-code-review",
+      "url": "https://github.com/alibaba/open-code-review",
+      "language": "Go",
+      "stars": 61244,
+      "todayStars": 469,
+      "description": "決まった工程とAIを組み合わせるコードレビューです",
+      "detail": "Alibabaの大規模運用で鍛えたレビュー道具で、決定的なパイプラインとLLMエージェントを組み合わせ、行単位で指摘します。自由に任せるより工程で縛る設計が、実務の主流になりつつあります。",
+      "narration": "工程で縛りながらAIがレビューする道具です。自由に任せるより、決まった工程と組む流れが広がっています。"
     },
     {
       "rank": 5,
-      "fullName": "earendil-works/pi",
-      "name": "pi",
-      "url": "https://github.com/earendil-works/pi",
-      "language": "TypeScript",
-      "stars": 129399,
-      "todayStars": 422,
-      "description": "全部入りのエージェントと違う最小構成です",
-      "detail": "最小で拡張できるエージェント基盤で、統一LLM APIやCLIを含みつつ、サブエージェントや計画モードはあえて省いています。全部入りのエージェントと違い、必要な機能を拡張やスキルで自分で足す使い方が向いています。",
-      "narration": "最小構成のエージェント基盤です。全部入りと違い、必要な機能を自分で足して育てられます。"
+      "fullName": "mlflow/mlflow",
+      "name": "mlflow",
+      "url": "https://github.com/mlflow/mlflow",
+      "language": "Python",
+      "stars": 30281,
+      "todayStars": 69,
+      "description": "AIを本番で回し続けるための基盤です",
+      "detail": "エージェントやLLM、MLモデルのデバッグ、評価、監視、最適化を担う基盤で、費用やモデルへのアクセス管理まで扱います。作る段階を過ぎて、本番で回し続けるための運用基盤が求められていると言えます。",
+      "narration": "AIを本番で回し続けるための基盤です。作る段階を過ぎ、本番で回し続ける運用へ流れが移っています。"
     }
   ]
 }
