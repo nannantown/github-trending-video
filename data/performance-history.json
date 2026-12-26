@@ -13166,13 +13166,13 @@
           }
         },
         "instagram": {
-          "status": "in_progress",
+          "status": "failed",
           "phase": "uploading",
-          "safeToRetry": false,
-          "reason": null,
+          "safeToRetry": true,
+          "reason": "failed_before_publish",
           "attemptId": "9207312d-e205-4fe3-a495-f7e082c9b3a6",
           "attempts": 1,
-          "updatedAt": "2026-12-26T23:09:14.959Z",
+          "updatedAt": "2026-12-26T23:09:47.290Z",
           "containerId": "18104622650460294",
           "containerIds": [
             "18104622575460294",
