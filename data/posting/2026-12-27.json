@@ -11,7 +11,7 @@
       "safeToRetry": false,
       "attemptId": "40077b76-d495-4f8c-bc95-a6bf612c5b4d",
       "attempts": 1,
-      "updatedAt": "2026-12-26T23:06:28.338Z",
+      "updatedAt": "2026-12-26T23:06:30.141Z",
       "date": "2026-12-27",
       "videoId": "_ItOHjVhbVU",
       "videoUrl": "https://youtube.com/shorts/_ItOHjVhbVU",
@@ -19,11 +19,14 @@
       "title": "Horizon — 関心に合わせて選ぶニュースレーダーです｜GitHub Trending TOP5 12/27",
       "titleTemplate": "top1",
       "openingVariant": "top1",
-      "thumbnail": null
+      "thumbnail": {
+        "error": "The authenticated user doesn't have permissions to upload and set custom video thumbnails.",
+        "reasons": "forbidden"
+      }
     },
     "instagram": {
       "status": "not_started"
     }
   },
-  "updatedAt": "2026-12-26T23:06:28.338Z"
+  "updatedAt": "2026-12-26T23:06:30.141Z"
 }
