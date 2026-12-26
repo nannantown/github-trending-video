@@ -1,15 +1,15 @@
 {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "discovery": {
-    "method": "trend-pattern",
-    "description": "5本ともAIエージェントが日常と実務に入る流れで切り、個人の情報収集から本番運用までを並べる",
+    "method": "comparison",
+    "description": "5本とも従来の手作業や汎用生成との違いで切り、選び分けの目安を並べる",
     "sources": [
       "https://github.com/trending",
       "https://github.com/Thysrael/Horizon",
-      "https://github.com/ccch1mneyyy/dsh-Go",
-      "https://github.com/google-gemini/demolab",
-      "https://github.com/alibaba/open-code-review",
-      "https://github.com/mlflow/mlflow"
+      "https://github.com/0x0funky/agent-sprite-forge",
+      "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "https://github.com/google/or-tools",
+      "https://github.com/kalil0321/reverse-api-engineer"
     ],
     "query": "",
     "freshness_hours": 1
@@ -21,59 +21,59 @@
       "name": "Horizon",
       "url": "https://github.com/Thysrael/Horizon",
       "language": "Python",
-      "stars": 17938,
-      "todayStars": 950,
-      "description": "AIが毎朝届ける自分専用のニュースレーダーです",
-      "detail": "RSSやHacker Newsなど多方面の情報を集め、関心に合わせた評価基準で選び直して毎朝のブリーフィングにまとめます。情報源が増えるほど選別をAIに任せる流れを映す1本だと言えます。",
-      "narration": "AIが毎朝届ける自分専用のニュースレーダーです。集めるより、関心で選び直す仕組みが今の流れです。"
+      "stars": 19510,
+      "todayStars": 1276,
+      "description": "関心に合わせて選ぶニュースレーダーです",
+      "detail": "RSSやHacker Newsなど多方面の情報を集め、関心に合わせて決めた評価基準で選び直して毎朝のブリーフィングにまとめます。新しい順に流すだけのフィードと比べると、読む価値の高いものから読める点で選びやすくなります。",
+      "narration": "関心に合わせて選ぶ自分専用のニュースレーダーです。新しい順ではなく、読む価値の高い順に届きます。"
     },
     {
       "rank": 2,
-      "fullName": "ccch1mneyyy/dsh-Go",
-      "name": "dsh-Go",
-      "url": "https://github.com/ccch1mneyyy/dsh-Go",
-      "language": "Dart",
-      "stars": 77526,
-      "todayStars": 2375,
-      "description": "スマホでエージェントを動かすクライアントです",
-      "detail": "DeepSeek HarnessやClaude Codeなどをスマホで動かし、PCのエージェントも遠隔で操作できるコミュニティ製クライアントです。エージェントが机の前からポケットへ移る流れを示します。",
-      "narration": "スマホでコーディングエージェントを動かすアプリです。PCを遠隔操作でき、持ち歩く流れが進んでいます。"
+      "fullName": "0x0funky/agent-sprite-forge",
+      "name": "agent-sprite-forge",
+      "url": "https://github.com/0x0funky/agent-sprite-forge",
+      "language": "Python",
+      "stars": 7985,
+      "todayStars": 512,
+      "description": "1枚絵からゲーム素材を一式作るスキルです",
+      "detail": "1枚の主役絵を承認すると、動きごとの映像を作り、背景を透明にする処理やループ調整まで決まった工程で進めてゲーム用素材にまとめます。画像1枚だけの生成と比べると、そのままゲームに入れられる形で出てくる点が強みです。",
+      "narration": "1枚の絵からゲームの動きを一式作るエージェントスキルです。作って終わりではなく、遊べる形まで仕上げます。"
     },
     {
       "rank": 3,
-      "fullName": "google-gemini/demolab",
-      "name": "demolab",
-      "url": "https://github.com/google-gemini/demolab",
-      "language": "JavaScript",
-      "stars": 10137,
-      "todayStars": 870,
-      "description": "Geminiのデモを再現するスキルの実験場です",
-      "detail": "Geminiチームがデモを作る過程で使ったスキルやプロンプト、スクリプトを公開し、同じ結果を再現できるようにした実験場です。モデルの凄さより再現手順を配る流れが広がっていると言えます。",
-      "narration": "Geminiのデモを再現するスキルの実験場です。結果だけでなく、手順まで配る流れが広がっています。"
+      "fullName": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "name": "ui-ux-pro-max-skill",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "language": "Python",
+      "stars": 172914,
+      "todayStars": 1299,
+      "description": "業種に合わせてデザインを決めるスキルです",
+      "detail": "194業種の推論ルールで、配色や書体、レイアウトのパターンまで根拠付きで選び、デザインシステムとして一式を出します。どの業種にも同じ見た目を当てる汎用生成と比べると、避けるべき型まで示してくれるので判断しやすくなります。",
+      "narration": "業種ごとの特徴に合わせてUIを決めるデザインスキルです。どの業種でも同じ見た目になる生成とは一味違います。"
     },
     {
       "rank": 4,
-      "fullName": "alibaba/open-code-review",
-      "name": "open-code-review",
-      "url": "https://github.com/alibaba/open-code-review",
-      "language": "Go",
-      "stars": 61244,
-      "todayStars": 469,
-      "description": "決まった工程とAIを組み合わせるコードレビューです",
-      "detail": "Alibabaの大規模運用で鍛えたレビュー道具で、決定的なパイプラインとLLMエージェントを組み合わせ、行単位で指摘します。自由に任せるより工程で縛る設計が、実務の主流になりつつあります。",
-      "narration": "工程で縛りながらAIがレビューする道具です。自由に任せるより、決まった工程と組む流れが広がっています。"
+      "fullName": "google/or-tools",
+      "name": "or-tools",
+      "url": "https://github.com/google/or-tools",
+      "language": "C++",
+      "stars": 15260,
+      "todayStars": 207,
+      "description": "組み合わせ問題を解くGoogleの道具です",
+      "detail": "配送ルートや人員配置のような組み合わせ問題を、制約プログラミングや線形計画のソルバーで解くGoogleの最適化の道具一式です。勘や近似で当たりを探すやり方と比べると、条件を満たす解を計算で求められます。",
+      "narration": "配送や配置の組み合わせ問題を解くGoogleの道具です。勘に頼らず、条件を満たす解を計算で求めます。"
     },
     {
       "rank": 5,
-      "fullName": "mlflow/mlflow",
-      "name": "mlflow",
-      "url": "https://github.com/mlflow/mlflow",
+      "fullName": "kalil0321/reverse-api-engineer",
+      "name": "reverse-api-engineer",
+      "url": "https://github.com/kalil0321/reverse-api-engineer",
       "language": "Python",
-      "stars": 30281,
-      "todayStars": 69,
-      "description": "AIを本番で回し続けるための基盤です",
-      "detail": "エージェントやLLM、MLモデルのデバッグ、評価、監視、最適化を担う基盤で、費用やモデルへのアクセス管理まで扱います。作る段階を過ぎて、本番で回し続けるための運用基盤が求められていると言えます。",
-      "narration": "AIを本番で回し続けるための基盤です。作る段階を過ぎ、本番で回し続ける運用へ流れが移っています。"
+      "stars": 12794,
+      "todayStars": 1380,
+      "description": "サイトを型付きAPIに変える道具です",
+      "detail": "サイトをブラウザで操作した通信を記録し、実際に使われたエンドポイントから型付きのAPIクライアントを生成します。開発者ツールで通信を1件ずつ写していく手作業と比べると、記録からそのまま使える形で出てくるので手間が大きく減ります。",
+      "narration": "サイトを型付きAPIクライアントに変える道具です。通信を手で写す手間なく、記録からそのまま生成します。"
     }
   ]
 }
