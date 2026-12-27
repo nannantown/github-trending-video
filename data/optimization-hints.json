@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27",
+  "updatedAt": "2026-12-28",
   "basedOnVideos": 13,
   "summary": {
     "avgViewsByDay": {
@@ -132,24 +132,26 @@
     ]
   },
   "todayRecommendations": {
-    "date": "2026-12-27",
-    "dayOfWeek": "Sun",
+    "date": "2026-12-28",
+    "dayOfWeek": "Mon",
     "recommendedTemplate": "standard",
-    "method": "comparison",
-    "methodReason": "直近14日 Meta-PDCA (12-13..12-26、IG有効 n=9) で trend-pattern が IG平均1,637・saved平均15.0で首位、comparison 1,299が2位、business-angle 1,014が3位。昨日 12-26 が trend-pattern のため連続を避け、Exploit 枠で2位の comparison (柱①) を選定。5本すべて従来の手作業や汎用生成との違いで切る。YT配信死亡モード継続のため IG指標のみで選定。今週は 12-21 に business-angle (柱②) を投入済み。",
+    "method": "business-angle",
+    "methodReason": "直近14日 Meta-PDCA (12-14..12-27、IG有効 n=9) で trend-pattern が IG平均1,354・saved平均12.8で首位、comparison 1,114が2位、business-angle 1,017が3位。直近2日が 12-26 trend-pattern / 12-27 comparison のため連続を避け、Exploit 枠で残るTOP3の business-angle (柱②) を選定。新しい週の初日に週1回の柱②も確保。YT配信死亡モード継続のため IG指標のみで選定。",
     "suggestedExtraHashtags": [
       "OSS",
       "AI",
       "tech",
       "CTO",
       "技術選定",
+      "受託",
+      "ビジネス視点",
       "GitHub",
       "Trending",
       "Horizon",
       "agent-sprite-forge",
-      "ui-ux-pro-max-skill",
+      "Agent-Reach",
+      "linkedin-skills",
       "or-tools",
-      "reverse-api-engineer",
       "Python",
       "C++"
     ]
