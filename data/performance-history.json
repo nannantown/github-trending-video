@@ -13270,12 +13270,12 @@
         },
         "instagram": {
           "status": "in_progress",
-          "phase": "uploading",
+          "phase": "publishing",
           "safeToRetry": false,
           "reason": null,
           "attemptId": "52ba0e12-a4ab-4c9a-a9f0-650fb7a10eaf",
           "attempts": 1,
-          "updatedAt": "2026-12-27T23:09:44.002Z",
+          "updatedAt": "2026-12-27T23:10:14.421Z",
           "containerId": "18104777084460294",
           "containerIds": [
             "18104776778460294",
