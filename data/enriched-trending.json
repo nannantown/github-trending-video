@@ -1,15 +1,15 @@
 {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "discovery": {
-    "method": "comparison",
-    "description": "5本とも従来の手作業や汎用生成との違いで切り、選び分けの目安を並べる",
+    "method": "business-angle",
+    "description": "5本とも受託や事業の現場で使う場面に置き換え、削れる手間と費用で並べる",
     "sources": [
       "https://github.com/trending",
       "https://github.com/Thysrael/Horizon",
       "https://github.com/0x0funky/agent-sprite-forge",
-      "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
-      "https://github.com/google/or-tools",
-      "https://github.com/kalil0321/reverse-api-engineer"
+      "https://github.com/Panniantong/Agent-Reach",
+      "https://github.com/sergebulaev/linkedin-skills",
+      "https://github.com/google/or-tools"
     ],
     "query": "",
     "freshness_hours": 1
@@ -21,11 +21,11 @@
       "name": "Horizon",
       "url": "https://github.com/Thysrael/Horizon",
       "language": "Python",
-      "stars": 19510,
-      "todayStars": 1276,
-      "description": "関心に合わせて選ぶニュースレーダーです",
-      "detail": "RSSやHacker Newsなど多方面の情報を集め、関心に合わせて決めた評価基準で選び直して毎朝のブリーフィングにまとめます。新しい順に流すだけのフィードと比べると、読む価値の高いものから読める点で選びやすくなります。",
-      "narration": "関心に合わせて選ぶ自分専用のニュースレーダーです。新しい順ではなく、読む価値の高い順に届きます。"
+      "stars": 20937,
+      "todayStars": 1579,
+      "description": "毎朝の情報収集を自動化するレーダーです",
+      "detail": "RSSやHacker Newsなど多方面の情報を集め、あらかじめ決めた基準で評価して選び、毎朝のブリーフィングにまとめます。受託の技術調査では、案件ごとに追う話題を絞ることで毎朝の情報収集と共有の手間を減らせます。",
+      "narration": "関心に合わせて情報を集める自分専用のニュースレーダーです。受託案件の技術調査で、毎朝かかる手間を減らせます。"
     },
     {
       "rank": 2,
@@ -33,47 +33,47 @@
       "name": "agent-sprite-forge",
       "url": "https://github.com/0x0funky/agent-sprite-forge",
       "language": "Python",
-      "stars": 7985,
-      "todayStars": 512,
-      "description": "1枚絵からゲーム素材を一式作るスキルです",
-      "detail": "1枚の主役絵を承認すると、動きごとの映像を作り、背景を透明にする処理やループ調整まで決まった工程で進めてゲーム用素材にまとめます。画像1枚だけの生成と比べると、そのままゲームに入れられる形で出てくる点が強みです。",
-      "narration": "1枚の絵からゲームの動きを一式作るエージェントスキルです。作って終わりではなく、遊べる形まで仕上げます。"
+      "stars": 8892,
+      "todayStars": 770,
+      "description": "2Dゲーム素材から遊べるゲームまで作るスキルです",
+      "detail": "指示するとキャラクターや動き、マップまで作り、ブラウザで遊べるゲームに仕上げるエージェントスキルです。小規模なゲーム案件では、素材づくりを内製化でき、外注費と試作にかかる時間を抑えられます。",
+      "narration": "指示すると2Dゲーム素材を作るエージェントスキルです。小規模なゲーム案件の素材づくりの外注費を抑えられます。"
     },
     {
       "rank": 3,
-      "fullName": "nextlevelbuilder/ui-ux-pro-max-skill",
-      "name": "ui-ux-pro-max-skill",
-      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "fullName": "Panniantong/Agent-Reach",
+      "name": "Agent-Reach",
+      "url": "https://github.com/Panniantong/Agent-Reach",
       "language": "Python",
-      "stars": 172914,
-      "todayStars": 1299,
-      "description": "業種に合わせてデザインを決めるスキルです",
-      "detail": "194業種の推論ルールで、配色や書体、レイアウトのパターンまで根拠付きで選び、デザインシステムとして一式を出します。どの業種にも同じ見た目を当てる汎用生成と比べると、避けるべき型まで示してくれるので判断しやすくなります。",
-      "narration": "業種ごとの特徴に合わせてUIを決めるデザインスキルです。どの業種でも同じ見た目になる生成とは一味違います。"
+      "stars": 126552,
+      "todayStars": 1913,
+      "description": "AIに複数のサービスを読ませる無料の道具です",
+      "detail": "XやReddit、YouTube、GitHubなど多くのサービスを1つのCLIから読み、API料金なしでAIエージェントに調べさせられます。受託の市場調査では、利用者の声や競合の動きを集める工程を安く早く回せます。",
+      "narration": "AIエージェントにXやRedditなどを読ませる無料の道具です。API料金なしで市場の声を集め、調査案件に使えます。"
     },
     {
       "rank": 4,
+      "fullName": "sergebulaev/linkedin-skills",
+      "name": "linkedin-skills",
+      "url": "https://github.com/sergebulaev/linkedin-skills",
+      "language": "Python",
+      "stars": 7978,
+      "todayStars": 675,
+      "description": "LinkedIn発信を助ける12のスキル集です",
+      "detail": "LinkedInの投稿やコメント、プロフィール改善までを担う12のスキル集で、自分の声で下書きし、公開前に本人が確認します。創業者の発信を外注せずに続けられるため、B2Bの見込み客づくりの運用費を抑えられます。",
+      "narration": "LinkedInの投稿を自分の声で書く12のスキル集です。創業者の発信を外注せずに回し、見込み客づくりに使えます。"
+    },
+    {
+      "rank": 5,
       "fullName": "google/or-tools",
       "name": "or-tools",
       "url": "https://github.com/google/or-tools",
       "language": "C++",
-      "stars": 15260,
-      "todayStars": 207,
-      "description": "組み合わせ問題を解くGoogleの道具です",
-      "detail": "配送ルートや人員配置のような組み合わせ問題を、制約プログラミングや線形計画のソルバーで解くGoogleの最適化の道具一式です。勘や近似で当たりを探すやり方と比べると、条件を満たす解を計算で求められます。",
-      "narration": "配送や配置の組み合わせ問題を解くGoogleの道具です。勘に頼らず、条件を満たす解を計算で求めます。"
-    },
-    {
-      "rank": 5,
-      "fullName": "kalil0321/reverse-api-engineer",
-      "name": "reverse-api-engineer",
-      "url": "https://github.com/kalil0321/reverse-api-engineer",
-      "language": "Python",
-      "stars": 12794,
-      "todayStars": 1380,
-      "description": "サイトを型付きAPIに変える道具です",
-      "detail": "サイトをブラウザで操作した通信を記録し、実際に使われたエンドポイントから型付きのAPIクライアントを生成します。開発者ツールで通信を1件ずつ写していく手作業と比べると、記録からそのまま使える形で出てくるので手間が大きく減ります。",
-      "narration": "サイトを型付きAPIクライアントに変える道具です。通信を手で写す手間なく、記録からそのまま生成します。"
+      "stars": 15914,
+      "todayStars": 649,
+      "description": "組み合わせ問題の解を計算するGoogleの道具です",
+      "detail": "配送ルートや人員配置のような組み合わせ問題を、制約プログラミングや線形計画のソルバーで解くGoogleの最適化の道具一式です。物流や製造の案件では、手作業の計画の改善案を計算で示せるため、提案の説得力が上がります。",
+      "narration": "配送や配置の組み合わせ問題を解くGoogleの道具です。物流案件で計画の改善案を計算で出せます。"
     }
   ]
 }
