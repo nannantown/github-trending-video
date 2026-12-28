@@ -1,15 +1,15 @@
 {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "discovery": {
-    "method": "business-angle",
-    "description": "5本とも受託や事業の現場で使う場面に置き換え、削れる手間と費用で並べる",
+    "method": "trend-pattern",
+    "description": "エージェントがコードの外へ広がる流れと、それを支える計算基盤が同時に伸びる今日の並びで切る",
     "sources": [
       "https://github.com/trending",
-      "https://github.com/Thysrael/Horizon",
       "https://github.com/0x0funky/agent-sprite-forge",
-      "https://github.com/Panniantong/Agent-Reach",
-      "https://github.com/sergebulaev/linkedin-skills",
-      "https://github.com/google/or-tools"
+      "https://github.com/Thysrael/Horizon",
+      "https://github.com/thisnick/agent-wechat",
+      "https://github.com/BitterSecurity/Decepticon",
+      "https://github.com/NVIDIA/warp"
     ],
     "query": "",
     "freshness_hours": 1
@@ -17,63 +17,63 @@
   "projects": [
     {
       "rank": 1,
-      "fullName": "Thysrael/Horizon",
-      "name": "Horizon",
-      "url": "https://github.com/Thysrael/Horizon",
-      "language": "Python",
-      "stars": 20937,
-      "todayStars": 1579,
-      "description": "毎朝の情報収集を自動化するレーダーです",
-      "detail": "RSSやHacker Newsなど多方面の情報を集め、あらかじめ決めた基準で評価して選び、毎朝のブリーフィングにまとめます。受託の技術調査では、案件ごとに追う話題を絞ることで毎朝の情報収集と共有の手間を減らせます。",
-      "narration": "関心に合わせて情報を集める自分専用のニュースレーダーです。受託案件の技術調査で、毎朝かかる手間を減らせます。"
-    },
-    {
-      "rank": 2,
       "fullName": "0x0funky/agent-sprite-forge",
       "name": "agent-sprite-forge",
       "url": "https://github.com/0x0funky/agent-sprite-forge",
       "language": "Python",
-      "stars": 8892,
-      "todayStars": 770,
-      "description": "2Dゲーム素材から遊べるゲームまで作るスキルです",
-      "detail": "指示するとキャラクターや動き、マップまで作り、ブラウザで遊べるゲームに仕上げるエージェントスキルです。小規模なゲーム案件では、素材づくりを内製化でき、外注費と試作にかかる時間を抑えられます。",
-      "narration": "指示すると2Dゲーム素材を作るエージェントスキルです。小規模なゲーム案件の素材づくりの外注費を抑えられます。"
+      "stars": 10629,
+      "todayStars": 1492,
+      "description": "言葉で2Dゲーム素材とゲームを作るスキルです",
+      "detail": "指示するとキャラクターや動き、マップまで作り、ブラウザで遊べるゲームに仕上げるエージェントスキルです。追加のAPIキーは要らず、今使っているAIのプランだけで始められます。エージェントの仕事がコードから創作へ広がる流れを映します。",
+      "narration": "エージェントがゲーム素材まで作る時代の象徴です。指示ひとつでキャラやマップを作り、遊べるゲームに仕上げます。"
+    },
+    {
+      "rank": 2,
+      "fullName": "Thysrael/Horizon",
+      "name": "Horizon",
+      "url": "https://github.com/Thysrael/Horizon",
+      "language": "Python",
+      "stars": 22572,
+      "todayStars": 1853,
+      "description": "毎朝の情報収集を自動化するレーダーです",
+      "detail": "RSSやHacker Newsなど多方面の情報を集め、あらかじめ決めた基準で選び抜き、毎朝のブリーフィングにまとめます。昨日まで上位に残り続けた人気で、情報が増えるほど選別をAIに任せる流れを示しています。",
+      "narration": "増え続ける情報をAIが選び直す時代の象徴です。関心に合わせて集め、毎朝の要約にまとめます。"
     },
     {
       "rank": 3,
-      "fullName": "Panniantong/Agent-Reach",
-      "name": "Agent-Reach",
-      "url": "https://github.com/Panniantong/Agent-Reach",
-      "language": "Python",
-      "stars": 126552,
-      "todayStars": 1913,
-      "description": "AIに複数のサービスを読ませる無料の道具です",
-      "detail": "XやReddit、YouTube、GitHubなど多くのサービスを1つのCLIから読み、API料金なしでAIエージェントに調べさせられます。受託の市場調査では、利用者の声や競合の動きを集める工程を安く早く回せます。",
-      "narration": "AIエージェントにXやRedditなどを読ませる無料の道具です。API料金なしで市場の声を集め、調査案件に使えます。"
+      "fullName": "thisnick/agent-wechat",
+      "name": "agent-wechat",
+      "url": "https://github.com/thisnick/agent-wechat",
+      "language": "Rust",
+      "stars": 3427,
+      "todayStars": 841,
+      "description": "公式アプリなしで使うWeChatの代替品です",
+      "detail": "公式アプリを動かさず、RustでWeChatのサーバーに直接つないで使うオープンソースの代替クライアントです。デスクトップ、CLI、APIに加え、AIエージェントからも操作できます。エージェントが日常の連絡手段にも入る流れを示します。",
+      "narration": "エージェントが連絡手段にも入り始めた証拠です。WeChatをCLIやAPIから直接操作できます。"
     },
     {
       "rank": 4,
-      "fullName": "sergebulaev/linkedin-skills",
-      "name": "linkedin-skills",
-      "url": "https://github.com/sergebulaev/linkedin-skills",
+      "fullName": "BitterSecurity/Decepticon",
+      "name": "Decepticon",
+      "url": "https://github.com/BitterSecurity/Decepticon",
       "language": "Python",
-      "stars": 7978,
-      "todayStars": 675,
-      "description": "LinkedIn発信を助ける12のスキル集です",
-      "detail": "LinkedInの投稿やコメント、プロフィール改善までを担う12のスキル集で、自分の声で下書きし、公開前に本人が確認します。創業者の発信を外注せずに続けられるため、B2Bの見込み客づくりの運用費を抑えられます。",
-      "narration": "LinkedInの投稿を自分の声で書く12のスキル集です。創業者の発信を外注せずに回し、見込み客づくりに使えます。"
+      "stars": 28032,
+      "todayStars": 1546,
+      "description": "攻撃の連鎖を実行する自律型レッドチームです",
+      "detail": "スキャンで終わらず、偵察から侵入、権限の拡大まで実際の攻撃の連鎖を自律で実行するレッドチーム用エージェントです。隔離したサンドボックスの中で動き、公開ベンチマークでは高い通過率を示しています。専門職の実務に入っていく流れを象徴します。",
+      "narration": "エージェントが専門職の実務に入る流れを示します。偵察から侵入まで、攻撃の連鎖を自律で実行します。"
     },
     {
       "rank": 5,
-      "fullName": "google/or-tools",
-      "name": "or-tools",
-      "url": "https://github.com/google/or-tools",
-      "language": "C++",
-      "stars": 15914,
-      "todayStars": 649,
-      "description": "組み合わせ問題の解を計算するGoogleの道具です",
-      "detail": "配送ルートや人員配置のような組み合わせ問題を、制約プログラミングや線形計画のソルバーで解くGoogleの最適化の道具一式です。物流や製造の案件では、手作業の計画の改善案を計算で示せるため、提案の説得力が上がります。",
-      "narration": "配送や配置の組み合わせ問題を解くGoogleの道具です。物流案件で計画の改善案を計算で出せます。"
+      "fullName": "NVIDIA/warp",
+      "name": "warp",
+      "url": "https://github.com/NVIDIA/warp",
+      "language": "Python",
+      "stars": 8651,
+      "todayStars": 680,
+      "description": "PythonをGPUで高速化する基盤です",
+      "detail": "普通のPython関数をそのままGPU向けの高速なカーネルに変換し、物理シミュレーションやロボット工学、機械学習に使うNVIDIAの基盤です。微分可能なためPyTorchなどと組み合わせられます。AIの学習を支える計算基盤への注目です。",
+      "narration": "AIの学習を支える計算基盤が注目を集めています。PythonをGPUで高速化し、ロボット工学にも使えます。"
     }
   ]
 }
