@@ -13400,8 +13400,8 @@
     },
     {
       "date": "2026-12-30",
-      "videoId": null,
-      "videoUrl": null,
+      "videoId": "THkr9LiIOBE",
+      "videoUrl": "https://youtube.com/shorts/THkr9LiIOBE",
       "title": "agent-sprite-forge — 言葉で2Dゲーム素材とゲームを作るスキルです｜GitHub Trending TOP5 12/30",
       "titleTemplate": "top1",
       "hashtags": [
@@ -13454,17 +13454,26 @@
       "instagramThumbOffsetMs": 14866,
       "posting": {
         "youtube": {
-          "status": "in_progress",
-          "phase": "uploading",
+          "status": "succeeded",
+          "phase": "published",
           "safeToRetry": false,
           "attemptId": "4339317b-c76b-4d9f-a351-969996ddecce",
           "attempts": 1,
-          "updatedAt": "2026-12-29T23:06:58.602Z"
+          "updatedAt": "2026-12-29T23:07:03.979Z",
+          "date": "2026-12-30",
+          "videoId": "THkr9LiIOBE",
+          "videoUrl": "https://youtube.com/shorts/THkr9LiIOBE",
+          "uploadedAt": "2026-12-29T23:07:03.979Z",
+          "title": "agent-sprite-forge — 言葉で2Dゲーム素材とゲームを作るスキルです｜GitHub Trending TOP5 12/30",
+          "titleTemplate": "top1",
+          "openingVariant": "top1",
+          "thumbnail": null
         },
         "instagram": {
           "status": "not_started"
         }
-      }
+      },
+      "ytOpening": "top1"
     }
   ],
   "optimizationLog": [
