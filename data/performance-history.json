@@ -13502,8 +13502,8 @@
     },
     {
       "date": "2026-12-31",
-      "videoId": null,
-      "videoUrl": null,
+      "videoId": "2fGVy3avyqc",
+      "videoUrl": "https://youtube.com/shorts/2fGVy3avyqc",
       "title": "plugins — 公式プラグインでCursorを拡張する基盤です｜GitHub Trending TOP5 12/31",
       "titleTemplate": "top1",
       "hashtags": [
@@ -13560,17 +13560,26 @@
       "instagramThumbOffsetMs": 14966,
       "posting": {
         "youtube": {
-          "status": "in_progress",
-          "phase": "uploading",
+          "status": "succeeded",
+          "phase": "published",
           "safeToRetry": false,
           "attemptId": "ec0c7494-bc21-461a-91ff-b5c432e3ab65",
           "attempts": 1,
-          "updatedAt": "2026-12-30T23:04:42.228Z"
+          "updatedAt": "2026-12-30T23:04:46.707Z",
+          "date": "2026-12-31",
+          "videoId": "2fGVy3avyqc",
+          "videoUrl": "https://youtube.com/shorts/2fGVy3avyqc",
+          "uploadedAt": "2026-12-30T23:04:46.707Z",
+          "title": "plugins — 公式プラグインでCursorを拡張する基盤です｜GitHub Trending TOP5 12/31",
+          "titleTemplate": "top1",
+          "openingVariant": "top1",
+          "thumbnail": null
         },
         "instagram": {
           "status": "not_started"
         }
-      }
+      },
+      "ytOpening": "top1"
     }
   ],
   "optimizationLog": [
