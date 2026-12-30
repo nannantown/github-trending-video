@@ -13579,7 +13579,13 @@
           }
         },
         "instagram": {
-          "status": "not_started"
+          "status": "in_progress",
+          "phase": "preparing",
+          "safeToRetry": false,
+          "reason": null,
+          "attemptId": "a1deb96b-5b2f-4806-bfaf-421809b8dbf1",
+          "attempts": 1,
+          "updatedAt": "2026-12-30T23:04:51.038Z"
         }
       },
       "ytOpening": "top1",
