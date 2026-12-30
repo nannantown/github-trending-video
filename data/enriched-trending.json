@@ -1,15 +1,15 @@
 {
-  "date": "2026-12-29",
+  "date": "2026-12-31",
   "discovery": {
-    "method": "trend-pattern",
-    "description": "エージェントがコードの外へ広がる流れと、それを支える計算基盤が同時に伸びる今日の並びで切る",
+    "method": "comparison",
+    "description": "今日の5本を、従来の方式や代替のやり方と比べたときの違いで切る",
     "sources": [
       "https://github.com/trending",
+      "https://github.com/cursor/plugins",
       "https://github.com/0x0funky/agent-sprite-forge",
-      "https://github.com/Thysrael/Horizon",
-      "https://github.com/thisnick/agent-wechat",
-      "https://github.com/BitterSecurity/Decepticon",
-      "https://github.com/NVIDIA/warp"
+      "https://github.com/mattpocock/skills",
+      "https://github.com/OpenBMB/VoxCPM",
+      "https://github.com/pbakaus/impeccable"
     ],
     "query": "",
     "freshness_hours": 1
@@ -17,63 +17,63 @@
   "projects": [
     {
       "rank": 1,
+      "fullName": "cursor/plugins",
+      "name": "plugins",
+      "url": "https://github.com/cursor/plugins",
+      "language": "TypeScript",
+      "stars": 32533,
+      "todayStars": 2574,
+      "description": "公式プラグインでCursorを拡張する基盤です",
+      "detail": "プラグインの仕様と公式の連携集をまとめた基盤です。外部サービスとの接続やルール、コマンドを個別に入れる方式と違い、決まったマニフェストで1つに包んで配れます。AWSやFigmaなど多くの連携が公式の見本として揃います。",
+      "narration": "公式の型でCursorを広げる基盤です。連携やルールを1つのプラグインにまとめられます。"
+    },
+    {
+      "rank": 2,
       "fullName": "0x0funky/agent-sprite-forge",
       "name": "agent-sprite-forge",
       "url": "https://github.com/0x0funky/agent-sprite-forge",
       "language": "Python",
-      "stars": 10629,
-      "todayStars": 1492,
-      "description": "言葉で2Dゲーム素材とゲームを作るスキルです",
-      "detail": "指示するとキャラクターや動き、マップまで作り、ブラウザで遊べるゲームに仕上げるエージェントスキルです。追加のAPIキーは要らず、今使っているAIのプランだけで始められます。エージェントの仕事がコードから創作へ広がる流れを映します。",
-      "narration": "エージェントがゲーム素材まで作る時代の象徴です。指示ひとつでキャラやマップを作り、遊べるゲームに仕上げます。"
-    },
-    {
-      "rank": 2,
-      "fullName": "Thysrael/Horizon",
-      "name": "Horizon",
-      "url": "https://github.com/Thysrael/Horizon",
-      "language": "Python",
-      "stars": 22572,
-      "todayStars": 1853,
-      "description": "毎朝の情報収集を自動化するレーダーです",
-      "detail": "RSSやHacker Newsなど多方面の情報を集め、あらかじめ決めた基準で選び抜き、毎朝のブリーフィングにまとめます。昨日まで上位に残り続けた人気で、情報が増えるほど選別をAIに任せる流れを示しています。",
-      "narration": "増え続ける情報をAIが選び直す時代の象徴です。関心に合わせて集め、毎朝の要約にまとめます。"
+      "stars": 14700,
+      "todayStars": 2326,
+      "description": "言葉から、実際に使えるゲーム素材を作るスキルです",
+      "detail": "依頼の言葉から2Dゲームのキャラクターや動き、マップを作るエージェント向けスキルです。画像を出すだけでは終わらず、切り抜きや分割、配置、検証までスクリプトで進め、ブラウザで遊べるゲームに使える素材へ整える点が特徴です。",
+      "narration": "画像生成で終わらない点が強みです。素材を切り分け、実際に使える形まで丁寧に整えます。"
     },
     {
       "rank": 3,
-      "fullName": "thisnick/agent-wechat",
-      "name": "agent-wechat",
-      "url": "https://github.com/thisnick/agent-wechat",
-      "language": "Rust",
-      "stars": 3427,
-      "todayStars": 841,
-      "description": "公式アプリなしで使うWeChatの代替品です",
-      "detail": "公式アプリを動かさず、RustでWeChatのサーバーに直接つないで使うオープンソースの代替クライアントです。デスクトップ、CLI、APIに加え、AIエージェントからも操作できます。エージェントが日常の連絡手段にも入る流れを示します。",
-      "narration": "エージェントが連絡手段にも入り始めた証拠です。WeChatをCLIやAPIから直接操作できます。"
+      "fullName": "mattpocock/skills",
+      "name": "skills",
+      "url": "https://github.com/mattpocock/skills",
+      "language": "Shell",
+      "stars": 362290,
+      "todayStars": 1689,
+      "description": "実務の進め方をエージェントに渡すスキル集です",
+      "detail": "要件のすり合わせやテスト駆動、設計といった実務の進め方を、小さなスキルとしてエージェントに渡す集まりです。長い指示文を1つ渡す方式と違い、必要な手順だけを組み合わせられ、モデルや道具が変わっても使い回しやすくなります。",
+      "narration": "進め方そのものを渡すスキル集です。小さなスキルを組み合わせ、開発の手順をそろえます。"
     },
     {
       "rank": 4,
-      "fullName": "BitterSecurity/Decepticon",
-      "name": "Decepticon",
-      "url": "https://github.com/BitterSecurity/Decepticon",
+      "fullName": "OpenBMB/VoxCPM",
+      "name": "VoxCPM",
+      "url": "https://github.com/OpenBMB/VoxCPM",
       "language": "Python",
-      "stars": 28032,
-      "todayStars": 1546,
-      "description": "攻撃の連鎖を実行する自律型レッドチームです",
-      "detail": "スキャンで終わらず、偵察から侵入、権限の拡大まで実際の攻撃の連鎖を自律で実行するレッドチーム用エージェントです。隔離したサンドボックスの中で動き、公開ベンチマークでは高い通過率を示しています。専門職の実務に入っていく流れを象徴します。",
-      "narration": "エージェントが専門職の実務に入る流れを示します。偵察から侵入まで、攻撃の連鎖を自律で実行します。"
+      "stars": 46639,
+      "todayStars": 495,
+      "description": "トークン化なしで声を作る音声モデルです",
+      "detail": "離散的なトークンへ変換せず、連続した音声表現を直接作る多言語の読み上げモデルです。言葉で声の特徴を指定する設計や、参照音声からの声の再現を同じモデルで扱える点が新しいところです。30言語に対応し、商用利用できる形で公開されています。",
+      "narration": "声をトークンに分けずに作る音声モデルです。声の設計や複製を1つのモデルで扱えます。"
     },
     {
       "rank": 5,
-      "fullName": "NVIDIA/warp",
-      "name": "warp",
-      "url": "https://github.com/NVIDIA/warp",
-      "language": "Python",
-      "stars": 8651,
-      "todayStars": 680,
-      "description": "PythonをGPUで高速化する基盤です",
-      "detail": "普通のPython関数をそのままGPU向けの高速なカーネルに変換し、物理シミュレーションやロボット工学、機械学習に使うNVIDIAの基盤です。微分可能なためPyTorchなどと組み合わせられます。AIの学習を支える計算基盤への注目です。",
-      "narration": "AIの学習を支える計算基盤が注目を集めています。PythonをGPUで高速化し、ロボット工学にも使えます。"
+      "fullName": "pbakaus/impeccable",
+      "name": "impeccable",
+      "url": "https://github.com/pbakaus/impeccable",
+      "language": "Rust",
+      "stars": 133931,
+      "todayStars": 1065,
+      "description": "デザインの言葉でエージェントを導く道具です",
+      "detail": "デザインの改善を、磨く、大胆にするといった具体的な言葉と手順でエージェントに指示できる道具です。漠然と整えてと頼むのではなく、63の規則で見た目や使い勝手の粗さを機械的に検出し、出荷前に直せます。複数のコーディング道具で使えます。",
+      "narration": "デザインの指示を言葉に変える道具です。具体的な言葉と規則で、仕上がりを点検できます。"
     }
   ]
 }
