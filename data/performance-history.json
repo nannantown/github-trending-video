@@ -13565,7 +13565,7 @@
           "safeToRetry": false,
           "attemptId": "ec0c7494-bc21-461a-91ff-b5c432e3ab65",
           "attempts": 1,
-          "updatedAt": "2026-12-30T23:04:46.707Z",
+          "updatedAt": "2026-12-30T23:04:48.495Z",
           "date": "2026-12-31",
           "videoId": "2fGVy3avyqc",
           "videoUrl": "https://youtube.com/shorts/2fGVy3avyqc",
@@ -13573,13 +13573,17 @@
           "title": "plugins — 公式プラグインでCursorを拡張する基盤です｜GitHub Trending TOP5 12/31",
           "titleTemplate": "top1",
           "openingVariant": "top1",
-          "thumbnail": null
+          "thumbnail": {
+            "error": "The authenticated user doesn't have permissions to upload and set custom video thumbnails.",
+            "reasons": "forbidden"
+          }
         },
         "instagram": {
           "status": "not_started"
         }
       },
-      "ytOpening": "top1"
+      "ytOpening": "top1",
+      "ytThumbnail": "error:forbidden"
     }
   ],
   "optimizationLog": [
