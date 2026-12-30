@@ -13560,7 +13560,12 @@
       "instagramThumbOffsetMs": 14966,
       "posting": {
         "youtube": {
-          "status": "not_started"
+          "status": "in_progress",
+          "phase": "uploading",
+          "safeToRetry": false,
+          "attemptId": "ec0c7494-bc21-461a-91ff-b5c432e3ab65",
+          "attempts": 1,
+          "updatedAt": "2026-12-30T23:04:42.228Z"
         },
         "instagram": {
           "status": "not_started"
