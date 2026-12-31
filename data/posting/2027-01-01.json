@@ -11,7 +11,7 @@
       "safeToRetry": false,
       "attemptId": "f838019b-728d-4841-8033-8f00ffdcdeb4",
       "attempts": 1,
-      "updatedAt": "2026-12-31T23:06:30.788Z",
+      "updatedAt": "2026-12-31T23:06:32.132Z",
       "date": "2027-01-01",
       "videoId": "EkqoZ78dtCg",
       "videoUrl": "https://youtube.com/shorts/EkqoZ78dtCg",
@@ -28,5 +28,5 @@
       "status": "not_started"
     }
   },
-  "updatedAt": "2026-12-31T23:06:30.788Z"
+  "updatedAt": "2026-12-31T23:06:32.132Z"
 }
