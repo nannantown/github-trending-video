@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31",
+  "updatedAt": "2027-01-01",
   "basedOnVideos": 13,
   "summary": {
     "avgViewsByDay": {
@@ -132,11 +132,11 @@
     ]
   },
   "todayRecommendations": {
-    "date": "2026-12-31",
-    "dayOfWeek": "Thu",
+    "date": "2027-01-01",
+    "dayOfWeek": "Fri",
     "recommendedTemplate": "standard",
-    "method": "comparison",
-    "methodReason": "直近14日 Meta-PDCA (12-17..12-30、IG有効 n=9) で comparison が IG平均1,634で首位、trend-pattern 1,313が2位、business-angle 719が3位。直近2日 (12-29 / 12-30) がともに trend-pattern のため連続を避け、Exploit 枠で comparison (柱①) を選定。週1回の柱②は 12-28 の business-angle で確保済み。YT配信死亡モード継続のため IG指標のみで選定。",
+    "method": "business-angle",
+    "methodReason": "直近14日 Meta-PDCA (12-18..12-31、IG有効 n=9) で comparison が IG平均1,645で首位、trend-pattern 1,171、business-angle 824。ただし直近2日が 12-30 trend-pattern / 12-31 comparison のため連続回避ルールで両方を選べず、TOP3で唯一選べる business-angle (柱②) を選定。今週の柱②もこれで確保。YT配信死亡モード継続のため IG指標のみで選定。",
     "suggestedExtraHashtags": [
       "OSS",
       "AI",
@@ -146,13 +146,14 @@
       "GitHub",
       "Trending",
       "エージェント",
-      "plugins",
       "agent-sprite-forge",
       "skills",
-      "VoxCPM",
-      "impeccable",
+      "shannon",
+      "MinerU",
+      "maigret",
       "Python",
-      "TypeScript"
+      "TypeScript",
+      "Shell"
     ]
   }
 }

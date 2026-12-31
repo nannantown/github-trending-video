@@ -1,79 +1,79 @@
 {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "discovery": {
-    "method": "comparison",
-    "description": "今日の5本を、従来の方式や代替のやり方と比べたときの違いで切る",
+    "description": "今日の5本を、実案件や事業の現場で使う場面に置き換え、削れる費用と工数で切る",
+    "freshness_hours": 1,
+    "method": "business-angle",
+    "query": "",
     "sources": [
       "https://github.com/trending",
-      "https://github.com/cursor/plugins",
       "https://github.com/0x0funky/agent-sprite-forge",
       "https://github.com/mattpocock/skills",
-      "https://github.com/OpenBMB/VoxCPM",
-      "https://github.com/pbakaus/impeccable"
-    ],
-    "query": "",
-    "freshness_hours": 1
+      "https://github.com/KeygraphHQ/shannon",
+      "https://github.com/opendatalab/MinerU",
+      "https://github.com/soxoj/maigret"
+    ]
   },
   "projects": [
     {
-      "rank": 1,
-      "fullName": "cursor/plugins",
-      "name": "plugins",
-      "url": "https://github.com/cursor/plugins",
-      "language": "TypeScript",
-      "stars": 32533,
-      "todayStars": 2574,
-      "description": "公式プラグインでCursorを拡張する基盤です",
-      "detail": "プラグインの仕様と公式の連携集をまとめた基盤です。外部サービスとの接続やルール、コマンドを個別に入れる方式と違い、決まったマニフェストで1つに包んで配れます。AWSやFigmaなど多くの連携が公式の見本として揃います。",
-      "narration": "公式の型でCursorを広げる基盤です。連携やルールを1つのプラグインにまとめられます。"
-    },
-    {
-      "rank": 2,
+      "description": "言葉で2D素材と遊べるゲームを作るスキルです",
+      "detail": "言葉で指示するだけで、2Dゲームのキャラクターや動き、マップ、遊べるゲームまで作るエージェント向けスキルです。小規模な開発で素材制作を外注する代わりに、試作の絵を短時間で揃えられ、企画の検証にかける費用と期間を抑えられます。",
       "fullName": "0x0funky/agent-sprite-forge",
+      "language": "Python",
       "name": "agent-sprite-forge",
-      "url": "https://github.com/0x0funky/agent-sprite-forge",
-      "language": "Python",
-      "stars": 14700,
-      "todayStars": 2326,
-      "description": "言葉から、実際に使えるゲーム素材を作るスキルです",
-      "detail": "依頼の言葉から2Dゲームのキャラクターや動き、マップを作るエージェント向けスキルです。画像を出すだけでは終わらず、切り抜きや分割、配置、検証までスクリプトで進め、ブラウザで遊べるゲームに使える素材へ整える点が特徴です。",
-      "narration": "画像生成で終わらない点が強みです。素材を切り分け、実際に使える形まで丁寧に整えます。"
+      "narration": "ゲーム素材の試作を言葉で進めるスキルです。外注前に動きまで確かめられ、検証の費用を抑えられます。",
+      "rank": 1,
+      "stars": 15888,
+      "todayStars": 1260,
+      "url": "https://github.com/0x0funky/agent-sprite-forge"
     },
     {
-      "rank": 3,
-      "fullName": "mattpocock/skills",
-      "name": "skills",
-      "url": "https://github.com/mattpocock/skills",
-      "language": "Shell",
-      "stars": 362290,
-      "todayStars": 1689,
       "description": "実務の進め方をエージェントに渡すスキル集です",
-      "detail": "要件のすり合わせやテスト駆動、設計といった実務の進め方を、小さなスキルとしてエージェントに渡す集まりです。長い指示文を1つ渡す方式と違い、必要な手順だけを組み合わせられ、モデルや道具が変わっても使い回しやすくなります。",
-      "narration": "進め方そのものを渡すスキル集です。小さなスキルを組み合わせ、開発の手順をそろえます。"
+      "detail": "要件のすり合わせやテスト駆動、設計といった実務の進め方を、小さなスキルとしてエージェントに渡す集まりです。チームで手順をそろえると手戻りが減り、レビューや教育にかかる工数を抑えながら開発の品質を保てます。",
+      "fullName": "mattpocock/skills",
+      "language": "Shell",
+      "name": "skills",
+      "narration": "実務の手順をエージェントへ渡すスキル集です。進め方をそろえ、手戻りと教育の工数を減らせます。",
+      "rank": 2,
+      "stars": 363542,
+      "todayStars": 1489,
+      "url": "https://github.com/mattpocock/skills"
     },
     {
-      "rank": 4,
-      "fullName": "OpenBMB/VoxCPM",
-      "name": "VoxCPM",
-      "url": "https://github.com/OpenBMB/VoxCPM",
+      "description": "Webアプリの弱点を実際に試すAI診断役です",
+      "detail": "WebアプリとAPIを対象に、ソースコードから侵入経路を探し、実際に試して弱点を確認するAIペンテスターです。年1回の外部診断の合間を埋められ、深刻な弱点の見落としによる事故対応の費用を抑えられます。",
+      "fullName": "KeygraphHQ/shannon",
+      "language": "TypeScript",
+      "name": "shannon",
+      "narration": "実際に攻撃して弱さを確かめるAI診断役です。外部診断の合間を埋め、事故対応の費用を抑えられます。",
+      "rank": 3,
+      "stars": 55966,
+      "todayStars": 207,
+      "url": "https://github.com/KeygraphHQ/shannon"
+    },
+    {
+      "description": "複雑な文書をAI向けのデータに変える道具です",
+      "detail": "PDFやOffice文書を、AIが読みやすいMarkdownやJSONへ変換する道具です。表や数式、図も取り出せるため、手作業で資料を起こす工数を削れます。社内の文書検索や自動化の土台として案件に組み込めます。",
+      "fullName": "opendatalab/MinerU",
       "language": "Python",
-      "stars": 46639,
-      "todayStars": 495,
-      "description": "トークン化なしで声を作る音声モデルです",
-      "detail": "離散的なトークンへ変換せず、連続した音声表現を直接作る多言語の読み上げモデルです。言葉で声の特徴を指定する設計や、参照音声からの声の再現を同じモデルで扱える点が新しいところです。30言語に対応し、商用利用できる形で公開されています。",
-      "narration": "声をトークンに分けずに作る音声モデルです。声の設計や複製を1つのモデルで扱えます。"
+      "name": "MinerU",
+      "narration": "複雑な文書をAI向けに変換する道具です。資料起こしの手作業を削り、検索や自動化に使えます。",
+      "rank": 4,
+      "stars": 90519,
+      "todayStars": 968,
+      "url": "https://github.com/opendatalab/MinerU"
     },
     {
+      "description": "ユーザー名から公開情報を集める調査道具です",
+      "detail": "ユーザー名だけを手がかりに、3万件規模のサイトでアカウントを探し、公開情報を集める調査道具です。なりすまし確認や公開情報の点検を手作業で回す工数を抑えられます。公開されている情報だけを対象とする道具です。",
+      "fullName": "soxoj/maigret",
+      "language": "Python",
+      "name": "maigret",
+      "narration": "同じユーザー名の公開アカウントを横断して探す調査道具です。なりすまし確認の手作業を減らせます。",
       "rank": 5,
-      "fullName": "pbakaus/impeccable",
-      "name": "impeccable",
-      "url": "https://github.com/pbakaus/impeccable",
-      "language": "Rust",
-      "stars": 133931,
-      "todayStars": 1065,
-      "description": "デザインの言葉でエージェントを導く道具です",
-      "detail": "デザインの改善を、磨く、大胆にするといった具体的な言葉と手順でエージェントに指示できる道具です。漠然と整えてと頼むのではなく、63の規則で見た目や使い勝手の粗さを機械的に検出し、出荷前に直せます。複数のコーディング道具で使えます。",
-      "narration": "デザインの指示を言葉に変える道具です。具体的な言葉と規則で、仕上がりを点検できます。"
+      "stars": 42879,
+      "todayStars": 152,
+      "url": "https://github.com/soxoj/maigret"
     }
   ]
 }
