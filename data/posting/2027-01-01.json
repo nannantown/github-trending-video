@@ -6,16 +6,24 @@
   "metadataSha256": "65ef39151f4354643477631cd2d90b96d66cda5b1d24edb2d30fb66063dd4e6b",
   "platforms": {
     "youtube": {
-      "status": "in_progress",
-      "phase": "uploading",
+      "status": "succeeded",
+      "phase": "published",
       "safeToRetry": false,
       "attemptId": "f838019b-728d-4841-8033-8f00ffdcdeb4",
       "attempts": 1,
-      "updatedAt": "2026-12-31T23:06:24.259Z"
+      "updatedAt": "2026-12-31T23:06:29.025Z",
+      "date": "2027-01-01",
+      "videoId": "EkqoZ78dtCg",
+      "videoUrl": "https://youtube.com/shorts/EkqoZ78dtCg",
+      "uploadedAt": "2026-12-31T23:06:29.025Z",
+      "title": "agent-sprite-forge — 言葉で2D素材と遊べるゲームを作るスキルです｜GitHub Trending TOP5 1/1",
+      "titleTemplate": "top1",
+      "openingVariant": "top1",
+      "thumbnail": null
     },
     "instagram": {
       "status": "not_started"
     }
   },
-  "updatedAt": "2026-12-31T23:06:26.379Z"
+  "updatedAt": "2026-12-31T23:06:29.025Z"
 }
