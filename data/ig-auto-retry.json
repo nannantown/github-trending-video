@@ -1,16 +1,4 @@
 {
-  "20261030": {
-    "attempts": 2,
-    "failures": [
-      "ProcessingFailedError"
-    ],
-    "lastAttemptAt": "2026-10-30T11:18:57.064Z"
-  },
-  "20261031": {
-    "attempts": 1,
-    "failures": [],
-    "lastAttemptAt": "2026-10-31T09:31:02.131Z"
-  },
   "20261101": {
     "attempts": 2,
     "failures": [
@@ -173,5 +161,10 @@
     "attempts": 1,
     "failures": [],
     "lastAttemptAt": "2026-12-27T03:07:38.698Z"
+  },
+  "20261231": {
+    "attempts": 1,
+    "failures": [],
+    "lastAttemptAt": "2026-12-31T03:07:41.911Z"
   }
 }
