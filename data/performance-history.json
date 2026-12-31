@@ -13671,7 +13671,7 @@
           "safeToRetry": false,
           "attemptId": "f838019b-728d-4841-8033-8f00ffdcdeb4",
           "attempts": 1,
-          "updatedAt": "2026-12-31T23:06:29.025Z",
+          "updatedAt": "2026-12-31T23:06:30.788Z",
           "date": "2027-01-01",
           "videoId": "EkqoZ78dtCg",
           "videoUrl": "https://youtube.com/shorts/EkqoZ78dtCg",
@@ -13679,13 +13679,17 @@
           "title": "agent-sprite-forge — 言葉で2D素材と遊べるゲームを作るスキルです｜GitHub Trending TOP5 1/1",
           "titleTemplate": "top1",
           "openingVariant": "top1",
-          "thumbnail": null
+          "thumbnail": {
+            "error": "The authenticated user doesn't have permissions to upload and set custom video thumbnails.",
+            "reasons": "forbidden"
+          }
         },
         "instagram": {
           "status": "not_started"
         }
       },
-      "ytOpening": "top1"
+      "ytOpening": "top1",
+      "ytThumbnail": "error:forbidden"
     }
   ],
   "optimizationLog": [
