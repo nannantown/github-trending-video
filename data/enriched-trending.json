@@ -1,79 +1,79 @@
 {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "discovery": {
-    "description": "今日の5本を、実案件や事業の現場で使う場面に置き換え、削れる費用と工数で切る",
-    "freshness_hours": 1,
-    "method": "business-angle",
-    "query": "",
+    "method": "trend-pattern",
+    "description": "エージェントの手が、コードを書く場面からGPUやWeb、サーバー、手元の機械へ広がる流れで5本を読む",
     "sources": [
       "https://github.com/trending",
-      "https://github.com/0x0funky/agent-sprite-forge",
+      "https://github.com/physicsdolphin/nv-uefi-unlocker",
       "https://github.com/mattpocock/skills",
-      "https://github.com/KeygraphHQ/shannon",
-      "https://github.com/opendatalab/MinerU",
-      "https://github.com/soxoj/maigret"
-    ]
+      "https://github.com/firecrawl/firecrawl",
+      "https://github.com/t8y2/motty",
+      "https://github.com/AlexsJones/llmfit"
+    ],
+    "query": "",
+    "freshness_hours": 1
   },
   "projects": [
     {
-      "description": "言葉で2D素材と遊べるゲームを作るスキルです",
-      "detail": "言葉で指示するだけで、2Dゲームのキャラクターや動き、マップ、遊べるゲームまで作るエージェント向けスキルです。小規模な開発で素材制作を外注する代わりに、試作の絵を短時間で揃えられ、企画の検証にかける費用と期間を抑えられます。",
-      "fullName": "0x0funky/agent-sprite-forge",
-      "language": "Python",
-      "name": "agent-sprite-forge",
-      "narration": "ゲーム素材の試作を言葉で進めるスキルです。外注前に動きまで確かめられ、検証の費用を抑えられます。",
       "rank": 1,
-      "stars": 15888,
-      "todayStars": 1260,
-      "url": "https://github.com/0x0funky/agent-sprite-forge"
+      "fullName": "physicsdolphin/nv-uefi-unlocker",
+      "name": "nv-uefi-unlocker",
+      "url": "https://github.com/physicsdolphin/nv-uefi-unlocker",
+      "language": "Rust",
+      "stars": 9409,
+      "todayStars": 1564,
+      "description": "起動前にGPUの制限を外すUEFIドライバです",
+      "detail": "UEFIから起動し、ドライバが読まれる前にNVIDIA製GPUのTensor性能の制限や止められた演算単位を解放する道具です。VBIOSは書き換えず、電源を切ると元に戻ります。RTX 20から40とGTX 16に対応します。",
+      "narration": "眠っていたGPUの計算力を、起動前に解き放つ道具です。ドライバを読み込む前に制限を外し、AIの処理を速めます。"
     },
     {
-      "description": "実務の進め方をエージェントに渡すスキル集です",
-      "detail": "要件のすり合わせやテスト駆動、設計といった実務の進め方を、小さなスキルとしてエージェントに渡す集まりです。チームで手順をそろえると手戻りが減り、レビューや教育にかかる工数を抑えながら開発の品質を保てます。",
-      "fullName": "mattpocock/skills",
-      "language": "Shell",
-      "name": "skills",
-      "narration": "実務の手順をエージェントへ渡すスキル集です。進め方をそろえ、手戻りと教育の工数を減らせます。",
       "rank": 2,
-      "stars": 363542,
-      "todayStars": 1489,
-      "url": "https://github.com/mattpocock/skills"
+      "fullName": "mattpocock/skills",
+      "name": "skills",
+      "url": "https://github.com/mattpocock/skills",
+      "language": "Shell",
+      "stars": 364716,
+      "todayStars": 1051,
+      "description": "実務の進め方をエージェントに渡すスキル集です",
+      "detail": "要件のすり合わせやテスト駆動、設計といった実務の進め方を、小さく組み合わせられるスキルとしてエージェントに渡す集まりです。手順をそろえることで、指示のずれや作り直しを減らし、開発の進め方を安定させます。",
+      "narration": "実務の進め方を、エージェントへ渡すスキル集です。小さく組み合わせられる手順で、開発の失敗を減らします。"
     },
     {
-      "description": "Webアプリの弱点を実際に試すAI診断役です",
-      "detail": "WebアプリとAPIを対象に、ソースコードから侵入経路を探し、実際に試して弱点を確認するAIペンテスターです。年1回の外部診断の合間を埋められ、深刻な弱点の見落としによる事故対応の費用を抑えられます。",
-      "fullName": "KeygraphHQ/shannon",
-      "language": "TypeScript",
-      "name": "shannon",
-      "narration": "実際に攻撃して弱さを確かめるAI診断役です。外部診断の合間を埋め、事故対応の費用を抑えられます。",
       "rank": 3,
-      "stars": 55966,
-      "todayStars": 207,
-      "url": "https://github.com/KeygraphHQ/shannon"
+      "fullName": "firecrawl/firecrawl",
+      "name": "firecrawl",
+      "url": "https://github.com/firecrawl/firecrawl",
+      "language": "TypeScript",
+      "stars": 228266,
+      "todayStars": 909,
+      "description": "エージェントをWebにつなぐ知識基盤です",
+      "detail": "エージェントをWebにつなぎ、検索やページ取得、操作までを担う知識基盤です。ページをMarkdownや構造化データで返し、企業情報や論文などの一次資料にも当たれます。集めた材料でエージェントの答えを強くします。",
+      "narration": "エージェントをWebと外部資料へつなぐ基盤です。検索から取得、操作までを担い、答えの材料を集めます。"
     },
     {
-      "description": "複雑な文書をAI向けのデータに変える道具です",
-      "detail": "PDFやOffice文書を、AIが読みやすいMarkdownやJSONへ変換する道具です。表や数式、図も取り出せるため、手作業で資料を起こす工数を削れます。社内の文書検索や自動化の土台として案件に組み込めます。",
-      "fullName": "opendatalab/MinerU",
-      "language": "Python",
-      "name": "MinerU",
-      "narration": "複雑な文書をAI向けに変換する道具です。資料起こしの手作業を削り、検索や自動化に使えます。",
       "rank": 4,
-      "stars": 90519,
-      "todayStars": 968,
-      "url": "https://github.com/opendatalab/MinerU"
+      "fullName": "t8y2/motty",
+      "name": "motty",
+      "url": "https://github.com/t8y2/motty",
+      "language": "Go",
+      "stars": 6867,
+      "todayStars": 124,
+      "description": "SSHと遠隔操作を1つの窓にまとめた道具です",
+      "detail": "SSHとSFTP、ポート転送、VNCやRDPによる遠隔画面を、1つのネイティブな窓にまとめたGo製の道具です。AI助手とMCPも同じ窓に入り、ファイル移動からサーバー操作までを別の道具へ移らずに進められます。",
+      "narration": "SSHとファイル転送、遠隔画面を1つの窓にまとめた道具です。AI助手とMCPも入り、サーバー作業が完結します。"
     },
     {
-      "description": "ユーザー名から公開情報を集める調査道具です",
-      "detail": "ユーザー名だけを手がかりに、3万件規模のサイトでアカウントを探し、公開情報を集める調査道具です。なりすまし確認や公開情報の点検を手作業で回す工数を抑えられます。公開されている情報だけを対象とする道具です。",
-      "fullName": "soxoj/maigret",
-      "language": "Python",
-      "name": "maigret",
-      "narration": "同じユーザー名の公開アカウントを横断して探す調査道具です。なりすまし確認の手作業を減らせます。",
       "rank": 5,
-      "stars": 42879,
-      "todayStars": 152,
-      "url": "https://github.com/soxoj/maigret"
+      "fullName": "AlexsJones/llmfit",
+      "name": "llmfit",
+      "url": "https://github.com/AlexsJones/llmfit",
+      "language": "Rust",
+      "stars": 42443,
+      "todayStars": 45,
+      "description": "自分の機械で動くLLMを探す道具です",
+      "detail": "CPUやメモリ、GPUとVRAMを調べ、数百のモデルと提供元の中から自分の機械で快適に動くLLMを探す道具です。量子化ごとの必要量や速度を見積もり、端末画面やWeb画面で比べられます。複数の機械向けの計画もできます。",
+      "narration": "自分の機械で動くLLMを、1つの命令で探す道具です。CPUやGPU、メモリを見て、合うモデルを示します。"
     }
   ]
 }
