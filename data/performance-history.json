@@ -13711,8 +13711,8 @@
     },
     {
       "date": "2027-01-02",
-      "videoId": null,
-      "videoUrl": null,
+      "videoId": "IRuIAGZiFfY",
+      "videoUrl": "https://youtube.com/shorts/IRuIAGZiFfY",
       "title": "nv-uefi-unlocker — 起動前にGPUの制限を外すUEFIドライバです｜GitHub Trending TOP5 1/2",
       "titleTemplate": "top1",
       "hashtags": [
@@ -13767,17 +13767,26 @@
       "instagramThumbOffsetMs": 14366,
       "posting": {
         "youtube": {
-          "status": "in_progress",
-          "phase": "uploading",
+          "status": "succeeded",
+          "phase": "published",
           "safeToRetry": false,
           "attemptId": "86778016-1f11-4a27-a1d2-49d27364347f",
           "attempts": 1,
-          "updatedAt": "2027-01-01T23:05:10.958Z"
+          "updatedAt": "2027-01-01T23:05:16.289Z",
+          "date": "2027-01-02",
+          "videoId": "IRuIAGZiFfY",
+          "videoUrl": "https://youtube.com/shorts/IRuIAGZiFfY",
+          "uploadedAt": "2027-01-01T23:05:16.289Z",
+          "title": "nv-uefi-unlocker — 起動前にGPUの制限を外すUEFIドライバです｜GitHub Trending TOP5 1/2",
+          "titleTemplate": "top1",
+          "openingVariant": "top1",
+          "thumbnail": null
         },
         "instagram": {
           "status": "not_started"
         }
-      }
+      },
+      "ytOpening": "top1"
     }
   ],
   "optimizationLog": [
