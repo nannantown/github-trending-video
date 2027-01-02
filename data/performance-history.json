@@ -13787,17 +13787,18 @@
         },
         "instagram": {
           "status": "in_progress",
-          "phase": "preparing",
+          "phase": "uploading",
           "safeToRetry": false,
           "reason": null,
           "attemptId": "1996c50f-7275-42ca-8c21-85933c5ec28d",
           "attempts": 2,
-          "updatedAt": "2027-01-02T03:07:38.422Z",
-          "containerId": "18105587033460294",
+          "updatedAt": "2027-01-02T03:07:41.463Z",
+          "containerId": "18105609155460294",
           "containerIds": [
             "18105586868460294",
             "18105586880460294",
-            "18105587033460294"
+            "18105587033460294",
+            "18105609155460294"
           ]
         }
       },
